@@ -214,6 +214,32 @@ export async function identify(text: string): Promise<Identified> {
   if (url && /(maps\.app\.goo\.gl|goo\.gl\/maps|google\.[a-z.]+\/maps|maps\.google\.)/i.test(url)) {
     source = 'maps';
     details = await fromMaps(url);
+  } else if (url && /(share\.google|g\.co\/|goo\.gl\/|google\.[a-z.]+\/search)/i.test(url)) {
+    // Links de "Compartir" de Google (share.google/...): llevan a Maps o a una búsqueda de Google
+    source = 'maps';
+    let full = await expandUrl(url);
+    try {
+      // Página de consentimiento de Google: el destino real viene en "continue"
+      const cont = new URL(full).searchParams.get('continue');
+      if (cont) full = cont;
+    } catch {
+      /* nada */
+    }
+    if (/google\.[a-z.]+\/maps|maps\.google\./i.test(full)) {
+      details = await fromMaps(full);
+    } else {
+      let q: string | null = null;
+      try {
+        q = new URL(full).searchParams.get('q');
+      } catch {
+        /* nada */
+      }
+      const query = [q, cleanQuery(text.replace(url, ''))].filter(Boolean).join(' ').trim();
+      if (query.length >= 3) {
+        const id = await searchPlace(query);
+        details = id ? await placeDetails(id) : null;
+      }
+    }
   } else if (url && /instagram\.com/i.test(url)) {
     source = 'instagram';
     // Link a un perfil (instagram.com/usuario) en vez de a una publicación
