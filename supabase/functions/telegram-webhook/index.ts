@@ -44,6 +44,38 @@ const HELP =
   'Mandame:\n• Un link de <b>Google Maps</b>\n• Una publicación de <b>Instagram</b>\n• O el <b>nombre y la ciudad</b> de un lugar\n\n' +
   'Podés sumar la categoría (desayuno, almuerzo, merienda, cena o evento) y etiquetas con #, por ejemplo: <i>cena #cita</i>.';
 
+/** Bienvenida al vincularse. Ale tiene un mensaje especial. */
+async function welcome(profileId: string) {
+  const { data } = await db.auth.admin.getUserById(profileId);
+  const email = data?.user?.email?.toLowerCase() ?? '';
+  if (email === 'alecarballeyra@gmail.com') {
+    return (
+      '¡Hola Ale! 🐾 Bienvenido a <b>¿Dónde vamos?</b>\n\n' +
+      'Naza armó esto para que guarden juntos todos los lugares a los que tienen ganas de ir. ' +
+      'Cada vez que veas algo que te tiente, mandámelo y lo guardo en la app. ' +
+      'Después pueden puntuarlo, anotar qué comieron y, cuando no sepan a dónde ir, tocar <b>Sorprendeme</b>. 💜\n\n' +
+      HELP
+    );
+  }
+  return `¡Listo, ya te reconozco! 🎉\n\n${HELP}`;
+}
+
+const APP_HOST = APP_URL.replace('https://', '');
+
+const INSTALL =
+  '📲 <b>Cómo tener la app en tu iPhone</b>\n\n' +
+  `1. Abrí <a href="${APP_URL}">${APP_HOST}</a> en <b>Safari</b> e ingresá con tu mail y contraseña.\n` +
+  '2. Tocá el botón <b>Compartir</b> (el cuadrado con la flechita para arriba; si no lo ves, tocá los tres puntitos <b>⋯</b>).\n' +
+  '3. Elegí <b>Agregar a pantalla de inicio</b> y después <b>Agregar</b>.\n\n' +
+  'Te queda el ícono de la patita en tu iPhone y se abre como una app más. 🐾';
+
+const SIGN_UP =
+  'Para usar el bot primero necesitás tu cuenta en la app:\n\n' +
+  `1. Entrá a <a href="${APP_URL}/login">${APP_HOST}</a> y tocá <b>Crear cuenta</b> con tu mail y una contraseña.\n` +
+  '2. Confirmá el mail que te llega.\n' +
+  '3. En <b>Perfil</b>, cargá tu número de celular.\n' +
+  '4. Volvé acá y tocá <b>Compartir mi número</b>.';
+
 function askContact(chat: number) {
   return say(
     chat,
@@ -119,14 +151,17 @@ async function handle(update: any) {
     const { data: linked } = await db.rpc('link_telegram', { p_phone: contact.phone_number, p_chat_id: chat });
     await log({ status: linked ? 'procesado' : 'no_identificado' }, linked ?? null, 'contacto');
     if (!linked) {
-      await say(
-        chat,
-        `No encontré ese número en ¿Dónde vamos?. Cargalo en tu perfil (<a href="${APP_URL}/perfil">${APP_URL.replace('https://', '')}/perfil</a>) y volvé a compartirlo.`,
-        { reply_markup: { remove_keyboard: true } },
-      );
+      await say(chat, `No encontré ese número en ¿Dónde vamos?.\n\n${SIGN_UP}`, {
+        reply_markup: {
+          keyboard: [[{ text: '📱 Compartir mi número', request_contact: true }]],
+          one_time_keyboard: true,
+          resize_keyboard: true,
+        },
+      });
       return;
     }
-    await say(chat, `¡Listo, ya te reconozco! 🎉\n\n${HELP}`, { reply_markup: { remove_keyboard: true } });
+    await say(chat, await welcome(linked), { reply_markup: { remove_keyboard: true } });
+    await say(chat, INSTALL);
     return;
   }
 
@@ -157,6 +192,11 @@ async function handle(update: any) {
   }
 
   const text: string = (update.message?.text ?? update.message?.caption ?? '').trim();
+  if (/^\/app\b/i.test(text)) {
+    await log({ status: 'recibido' }, profileId, text);
+    await say(chat, INSTALL);
+    return;
+  }
   if (!text || /^\/(start|ayuda|help)\b/i.test(text) || /^(hola|ayuda|help|\?)\b/i.test(text)) {
     await log({ status: 'recibido' }, profileId, text);
     await say(chat, `¡Hola! ${HELP}`);
@@ -222,7 +262,10 @@ Deno.serve(async (req) => {
       allowed_updates: ['message', 'callback_query'],
       drop_pending_updates: true,
     });
-    await tg('setMyCommands', { commands: [{ command: 'ayuda', description: 'Cómo guardar un lugar' }] });
+    await tg('setMyCommands', { commands: [
+        { command: 'ayuda', description: 'Cómo guardar un lugar' },
+        { command: 'app', description: 'Cómo tener la app en el celular' },
+      ] });
     await tg('setMyDescription', {
       description: 'Mandame un link de Google Maps, una publicación de Instagram o el nombre de un lugar y lo guardo en ¿Dónde vamos?',
     });
