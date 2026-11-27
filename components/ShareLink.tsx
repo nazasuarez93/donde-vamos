@@ -60,7 +60,7 @@ export default function ShareLink({ collectionId, userId, link }: { collectionId
     <div className="form" style={{ gap: 10 }}>
       {link.is_active ? (
         <>
-          <input className="input" readOnly value={url} aria-label="Link para compartir" onFocus={(e) => e.currentTarget.select()} style={{ fontSize: 13 }} />
+          <input className="input" readOnly value={url} aria-label="Link para compartir" onFocus={(e) => e.currentTarget.select()} style={{ fontSize: 16 }} />
           <div className="row">
             <button type="button" className="btn btn-chico" onClick={share}>{copied ? '¡Copiado!' : 'Compartir'}</button>
             <button type="button" className="btn btn-chico btn-peligro" disabled={busy} onClick={() => setActive(false)}>Desactivar link</button>

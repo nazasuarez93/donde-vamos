@@ -107,7 +107,7 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
         <label className="sr-only" htmlFor="buscar">Buscar</label>
         <input id="buscar" className="input" placeholder="Buscar por nombre o barrio" value={q} onChange={(e) => setQ(e.target.value)} style={{ flex: '1 1 180px' }} />
       </div>
-      <div className="row" style={{ marginTop: 10 }}>
+      <div className="filtros">
         <label className="sr-only" htmlFor="estado">Estado</label>
         <select id="estado" className="select" value={status} onChange={(e) => setStatus(e.target.value as StatusFilter)} style={{ flex: 1 }}>
           <option value="todos">Todos</option>

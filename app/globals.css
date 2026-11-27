@@ -73,7 +73,7 @@ img { max-width: 100%; display: block; }
 
 /* Chips y estados */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--crema); border: 2px solid var(--borde); white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--crema); border: 2px solid var(--borde); white-space: nowrap; }
 .chip-pendiente { background: var(--lila); border-color: var(--lila); }
 .chip-fuimos { background: var(--menta); border-color: var(--menta); }
 .chip-instagram { background: var(--rosa); border-color: var(--rosa); }
@@ -94,7 +94,14 @@ img { max-width: 100%; display: block; }
   width: 100%; min-height: 50px; padding: 0 18px; border-radius: 999px;
   border: 2px solid var(--borde); background: #fff; color: var(--ciruela);
   font-family: var(--font-texto); font-weight: 600; font-size: 16px;
+  min-width: 0; max-width: 100%;
 }
+/* Selects: el texto largo se corta con "…" y deja lugar a la flecha */
+.select { padding-right: 36px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+/* Fechas: en iPhone el campo de fecha ignora el ancho y se sale de la tarjeta */
+input[type='date'].input { -webkit-appearance: none; appearance: none; display: block; width: 100%; line-height: 46px; text-align: left; }
+input[type='date'].input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+input[type='date'].input::-webkit-calendar-picker-indicator { margin-left: auto; }
 .textarea { border-radius: 20px; padding: 12px 18px; min-height: 92px; resize: vertical; }
 .input:focus, .select:focus, .textarea:focus, .btn:focus-visible, .tab:focus-visible { outline: 3px solid var(--lavanda); outline-offset: 2px; }
 .form { display: flex; flex-direction: column; gap: 14px; }
@@ -108,7 +115,8 @@ img { max-width: 100%; display: block; }
 /* Navegación inferior */
 .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2px solid var(--borde); padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); }
 .bottom-nav ul { list-style: none; margin: 0 auto; padding: 0; max-width: 520px; display: flex; justify-content: space-around; }
-.bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; text-decoration: none; min-width: 64px; }
+.bottom-nav li { flex: 1 1 0; min-width: 0; }
+.bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; text-decoration: none; min-width: 0; }
 .bottom-nav a[aria-current='page'] { color: var(--violeta-borde); }
 .bottom-nav img { width: 36px; height: 36px; }
 .nav-plus { width: 36px; height: 36px; border-radius: 50%; background: var(--rosa); border: 2px solid var(--rosa-borde); display: flex; align-items: center; justify-content: center; }
@@ -116,6 +124,12 @@ img { max-width: 100%; display: block; }
 /* Varios */
 .section { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row > * { min-width: 0; max-width: 100%; }
+/* Filtros del inicio: en pantallas angostas pasan a dos columnas */
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 10px; }
+/* Red de seguridad: nada puede ensanchar la página más que la pantalla */
+html, body { overflow-x: hidden; }
+.card, .place-info, .section { overflow-wrap: anywhere; }
 .spread { justify-content: space-between; }
 .empty { text-align: center; padding: 28px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .empty img { width: 180px; }

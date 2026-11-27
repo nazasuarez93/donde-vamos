@@ -51,7 +51,7 @@ export default function ReviewForm({ placeId, userId, review }: { placeId: strin
       </fieldset>
       <label className="field">
         Qué pedimos / qué comimos
-        <input className="input" value={ordered} onChange={(e) => setOrdered(e.target.value)} placeholder="Ej: medialunas y café con leche" />
+        <input className="input" value={ordered} onChange={(e) => setOrdered(e.target.value)} placeholder="Ej: medialunas y café" />
       </label>
       <label className="field">
         Comentario

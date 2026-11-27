@@ -70,7 +70,7 @@ export default function AddToCollection({
       {available.length > 0 && (
         <div className="row">
           <label className="sr-only" htmlFor={`col-${placeId}`}>Colección</label>
-          <select id={`col-${placeId}`} className="select" value={selected} onChange={(e) => setSelected(e.target.value)} style={{ flex: '1 1 160px' }}>
+          <select id={`col-${placeId}`} className="select" value={selected} onChange={(e) => setSelected(e.target.value)} style={{ flex: '1 1 210px' }}>
             <option value="">Elegí una colección</option>
             {available.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
