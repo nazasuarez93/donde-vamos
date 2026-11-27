@@ -5,7 +5,7 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
-const APP_URL = env('APP_URL') || 'https://donde-vamos-gules.vercel.app';
+const APP_URL = env('APP_URL') || 'https://donde-vamos-app.vercel.app';
 const GRAPH = `https://graph.facebook.com/${env('WHATSAPP_API_VERSION') || 'v23.0'}`;
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
 

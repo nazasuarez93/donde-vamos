@@ -3,7 +3,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 export const env = (k: string) => Deno.env.get(k) ?? '';
-export const APP_URL = env('APP_URL') || 'https://donde-vamos-gules.vercel.app';
+export const APP_URL = env('APP_URL') || 'https://donde-vamos-app.vercel.app';
 export const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'));
 
 export type Category = 'desayuno' | 'almuerzo' | 'merienda' | 'cena' | 'evento';
