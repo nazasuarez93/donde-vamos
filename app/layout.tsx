@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import RegisterSW from '@/components/RegisterSW';
+
+export const metadata: Metadata = {
+  title: '¿Dónde vamos?',
+  description: 'Los lugares que queremos conocer y donde queremos comer, en un solo lugar.',
+  appleWebApp: { capable: true, title: '¿Dónde vamos?', statusBarStyle: 'default' },
+  icons: { icon: '/icons/app-192.png', apple: '/icons/apple-touch-icon.png' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#AF96CF',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        {children}
+        <RegisterSW />
+      </body>
+    </html>
+  );
+}

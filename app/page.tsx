@@ -1,0 +1,32 @@
+import { getSession } from '@/lib/session';
+import NotMember from '@/components/NotMember';
+import Topbar from '@/components/Topbar';
+import BottomNav from '@/components/BottomNav';
+import PlacesList from '@/components/PlacesList';
+import type { Place, PlaceRating, Profile } from '@/lib/types';
+
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const { supabase, user, isMember } = await getSession();
+  if (!isMember) return <NotMember email={user.email} />;
+
+  const [placesRes, ratingsRes, profilesRes] = await Promise.all([
+    supabase.from('places').select('*').order('created_at', { ascending: false }),
+    supabase.from('place_ratings').select('place_id, avg_rating, ratings_count'),
+    supabase.from('profiles').select('id, display_name, whatsapp_phone, avatar_url, is_member'),
+  ]);
+
+  return (
+    <main className="app">
+      <Topbar />
+      <PlacesList
+        places={(placesRes.data ?? []) as Place[]}
+        ratings={(ratingsRes.data ?? []) as PlaceRating[]}
+        profiles={(profilesRes.data ?? []) as Profile[]}
+        meId={user.id}
+      />
+      <BottomNav active="inicio" />
+    </main>
+  );
+}
