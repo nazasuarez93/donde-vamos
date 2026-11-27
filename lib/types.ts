@@ -25,6 +25,8 @@ export type Place = {
   website: string | null;
   phone: string | null;
   price_level: number | null;
+  opening_hours: string[] | null;
+  google_place_id: string | null;
   status: PlaceStatus;
   visited_on: string | null;
   added_by: string | null;

@@ -95,6 +95,7 @@ export default async function PlacePage({
         <div className="row">
           {avg ? <Stars value={avg} size={20} /> : <span className="muted">Todavía sin puntaje</span>}
           {avg ? <span className="muted">{avg.toFixed(1)} de 5</span> : null}
+          {place.price_level ? <span className="chip">{'$'.repeat(place.price_level)}</span> : null}
         </div>
         <div className="row">
           <a className="btn btn-chico" href={mapsLink} target="_blank" rel="noreferrer">Ver en Maps</a>
@@ -102,6 +103,17 @@ export default async function PlacePage({
           {place.phone && <a className="btn btn-chico btn-suave" href={`tel:${place.phone}`}>Llamar</a>}
         </div>
       </section>
+
+      {place.opening_hours && place.opening_hours.length > 0 && (
+        <details className="section card" style={{ padding: 16 }}>
+          <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>Horarios</summary>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
+            {place.opening_hours.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       <section className="section card" style={{ padding: 16 }}>
         <h2 style={{ fontSize: 20 }}>¿Ya fueron?</h2>

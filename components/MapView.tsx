@@ -1,0 +1,108 @@
+'use client';
+
+import 'leaflet/dist/leaflet.css';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import L from 'leaflet';
+import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { CATEGORY_LABEL, CATEGORY_ORDER, type CategoryId } from '@/lib/types';
+
+export type MapPlace = {
+  id: string;
+  name: string;
+  category_id: CategoryId | null;
+  city: string | null;
+  address: string | null;
+  lat: number;
+  lng: number;
+  status: 'pendiente' | 'fuimos';
+};
+
+const COLOR: Record<CategoryId, string> = {
+  desayuno: '#FFC0CB',
+  almuerzo: '#D8BFD8',
+  merienda: '#98FB98',
+  cena: '#AF96CF',
+  evento: '#D9A3A8',
+};
+
+function icon(cat: CategoryId | null, fuimos: boolean) {
+  const fill = cat ? COLOR[cat] : '#FFFFFF';
+  return L.divIcon({
+    className: '',
+    iconSize: [30, 38],
+    iconAnchor: [15, 36],
+    popupAnchor: [0, -32],
+    html: `<svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37s13-12.5 13-22A13 13 0 0 0 2 15c0 9.5 13 22 13 22z" fill="${fill}" stroke="#523354" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="${fuimos ? '#523354' : '#FFFFFF'}" stroke="#523354" stroke-width="1.5"/></svg>`,
+  });
+}
+
+function FitBounds({ places }: { places: MapPlace[] }) {
+  const map = useMap();
+  const key = places.map((p) => p.id).join(',');
+  useEffect(() => {
+    if (!places.length) return;
+    const b = L.latLngBounds(places.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(b, { padding: [40, 40], maxZoom: 15 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, map]);
+  return null;
+}
+
+export default function MapView({ places }: { places: MapPlace[] }) {
+  const [cat, setCat] = useState<CategoryId | 'todas'>('todas');
+  const [city, setCity] = useState('todas');
+  const cities = useMemo(
+    () => Array.from(new Set(places.map((p) => p.city).filter(Boolean) as string[])).sort((a, b) => a.localeCompare(b, 'es')),
+    [places],
+  );
+  const visible = places.filter((p) => (cat === 'todas' || p.category_id === cat) && (city === 'todas' || p.city === city));
+  const center: [number, number] = visible.length ? [visible[0].lat, visible[0].lng] : [-38.0055, -57.5426];
+
+  return (
+    <>
+      <div className="tabs" role="group" aria-label="Categoría">
+        <button type="button" className="tab" aria-pressed={cat === 'todas'} onClick={() => setCat('todas')}>Todas</button>
+        {CATEGORY_ORDER.map((c) => (
+          <button key={c} type="button" className="tab" aria-pressed={cat === c} onClick={() => setCat(c)}>
+            {CATEGORY_LABEL[c]}
+          </button>
+        ))}
+      </div>
+      {cities.length > 1 && (
+        <div className="row" style={{ marginTop: 10 }}>
+          <label className="sr-only" htmlFor="ciudad-mapa">Ciudad</label>
+          <select id="ciudad-mapa" className="select" value={city} onChange={(e) => setCity(e.target.value)} style={{ flex: 1 }}>
+            <option value="todas">Todas las ciudades</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div className="card" style={{ marginTop: 12, overflow: 'hidden', padding: 0, height: '62dvh', minHeight: 360 }}>
+        <MapContainer center={center} zoom={13} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          <FitBounds places={visible} />
+          {visible.map((p) => (
+            <Marker key={p.id} position={[p.lat, p.lng]} icon={icon(p.category_id, p.status === 'fuimos')}>
+              <Popup>
+                <strong style={{ fontFamily: 'Quicksand, sans-serif' }}>{p.name}</strong>
+                <br />
+                <span>{[p.category_id && CATEGORY_LABEL[p.category_id], p.status === 'fuimos' ? '¡Fuimos!' : 'Pendiente'].filter(Boolean).join(' · ')}</span>
+                <br />
+                <Link href={`/lugares/${p.id}`}>Ver ficha</Link>
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      </div>
+      <p className="muted" style={{ marginTop: 8 }}>
+        Pin con centro oscuro = ya fueron. {places.length === 0 ? 'Los lugares aparecen acá cuando se cargan con la búsqueda de Google.' : ''}
+      </p>
+    </>
+  );
+}
