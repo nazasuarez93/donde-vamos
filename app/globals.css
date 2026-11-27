@@ -135,3 +135,4 @@ html, body { overflow-x: hidden; }
 .empty img { width: 180px; }
 .hero-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; background: var(--rosa); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.filtros .select { padding: 0 30px 0 16px; }
