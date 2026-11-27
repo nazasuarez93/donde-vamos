@@ -225,7 +225,7 @@ async function handle(update: any) {
     await say(
       chat,
       source === 'instagram'
-        ? 'No pude identificar el lugar de esa publicación. ¿Me decís el nombre y la ciudad?'
+        ? 'Instagram no me deja leer esa publicación 😕 ¿Me decís el nombre y la ciudad del lugar?\n\n<i>Tip: la próxima mandá el link con el nombre al lado, por ejemplo: link + "Manolo Mar del Plata".</i>'
         : 'No encontré ese lugar. ¿Me mandás el nombre y la ciudad?',
     );
     return;

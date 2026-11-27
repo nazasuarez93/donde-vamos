@@ -195,6 +195,14 @@ export type Identified = {
   tags: string[];
 };
 
+/** Saca etiquetas y categorías del texto para usarlo como búsqueda. */
+const cleanQuery = (text: string) =>
+  text
+    .replace(/#[\p{L}\p{N}_-]+/gu, '')
+    .replace(new RegExp(`\\b(${Object.keys(CATEGORIES).join('|')})\\b`, 'gi'), '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /** Identifica el lugar a partir de un mensaje: link de Maps, de Instagram o nombre + ciudad. */
 export async function identify(text: string): Promise<Identified> {
   const url = text.match(/https?:\/\/\S+/)?.[0] ?? null;
@@ -218,6 +226,8 @@ export async function identify(text: string): Promise<Identified> {
       found ? [found.name, found.city].filter(Boolean).join(' ') : null,
       // Sin datos de la publicación: buscar por el nombre de la cuenta (de.lirio.cafe → "de lirio cafe")
       username ? [username.replace(/[._]+/g, ' ').trim(), hint].filter(Boolean).join(' ') : null,
+      // Publicación que no se pudo leer: usar lo que escribió junto al link (nombre y ciudad)
+      cleanQuery(hint).length >= 3 ? cleanQuery(hint) : null,
     ].filter((q): q is string => !!q);
     for (const q of queries) {
       const id = await searchPlace(q);
@@ -227,10 +237,7 @@ export async function identify(text: string): Promise<Identified> {
       }
     }
   } else if (!url) {
-    const query = text
-      .replace(/#[\p{L}\p{N}_-]+/gu, '')
-      .replace(new RegExp(`\\b(${Object.keys(CATEGORIES).join('|')})\\b`, 'gi'), '')
-      .trim();
+    const query = cleanQuery(text);
     if (query.length >= 3) {
       const id = await searchPlace(query);
       details = id ? await placeDetails(id) : null;
