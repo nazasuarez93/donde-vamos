@@ -208,11 +208,23 @@ export async function identify(text: string): Promise<Identified> {
     details = await fromMaps(url);
   } else if (url && /instagram\.com/i.test(url)) {
     source = 'instagram';
+    // Link a un perfil (instagram.com/usuario) en vez de a una publicación
+    const account = new URL(url).pathname.split('/').filter(Boolean);
+    const username = account.length === 1 && !['p', 'reel', 'reels', 'tv', 'stories'].includes(account[0]) ? account[0] : null;
+    const hint = text.replace(url, '').trim();
     const post = await instagramText(url);
-    const found = await extractPlace(post, text.replace(url, ''));
-    if (found) {
-      const id = await searchPlace([found.name, found.city].filter(Boolean).join(' '));
-      details = id ? await placeDetails(id) : null;
+    const found = await extractPlace(post, `${hint}${username ? `\nCuenta de Instagram: @${username}` : ''}`);
+    const queries = [
+      found ? [found.name, found.city].filter(Boolean).join(' ') : null,
+      // Sin datos de la publicación: buscar por el nombre de la cuenta (de.lirio.cafe → "de lirio cafe")
+      username ? [username.replace(/[._]+/g, ' ').trim(), hint].filter(Boolean).join(' ') : null,
+    ].filter((q): q is string => !!q);
+    for (const q of queries) {
+      const id = await searchPlace(q);
+      if (id) {
+        details = await placeDetails(id);
+        break;
+      }
     }
   } else if (!url) {
     const query = text
