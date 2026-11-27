@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-type Tab = 'inicio' | 'agregar' | 'perfil';
+type Tab = 'inicio' | 'viajes' | 'agregar' | 'perfil';
 
 export default function BottomNav({ active }: { active: Tab }) {
   return (
@@ -10,6 +10,12 @@ export default function BottomNav({ active }: { active: Tab }) {
           <Link href="/" aria-current={active === 'inicio' ? 'page' : undefined}>
             <img src="/icons/casa.png" alt="" />
             Inicio
+          </Link>
+        </li>
+        <li>
+          <Link href="/colecciones" aria-current={active === 'viajes' ? 'page' : undefined}>
+            <img src="/icons/hoja.png" alt="" />
+            Viajes
           </Link>
         </li>
         <li>

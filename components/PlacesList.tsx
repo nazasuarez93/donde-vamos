@@ -14,17 +14,32 @@ import {
   type Profile,
 } from '@/lib/types';
 
-type Props = { places: Place[]; ratings: PlaceRating[]; profiles: Profile[]; meId: string };
+type Props = {
+  places: Place[];
+  ratings: PlaceRating[];
+  profiles: Profile[];
+  meId: string;
+  tags: { id: string; name: string }[];
+  placeTags: { place_id: string; tag_id: string }[];
+};
 type StatusFilter = 'todos' | 'pendiente' | 'fuimos';
 type Sort = 'recientes' | 'puntaje';
 
-export default function PlacesList({ places, ratings, profiles, meId }: Props) {
+export default function PlacesList({ places, ratings, profiles, meId, tags, placeTags }: Props) {
   const router = useRouter();
   const [cat, setCat] = useState<CategoryId | 'todas'>('todas');
   const [status, setStatus] = useState<StatusFilter>('todos');
   const [city, setCity] = useState('todas');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<Sort>('recientes');
+  const [tag, setTag] = useState('todas');
+
+  const tagName = useMemo(() => new Map(tags.map((t) => [t.id, t.name])), [tags]);
+  const tagsByPlace = useMemo(() => {
+    const m = new Map<string, string[]>();
+    for (const pt of placeTags) m.set(pt.place_id, [...(m.get(pt.place_id) ?? []), pt.tag_id]);
+    return m;
+  }, [placeTags]);
 
   const ratingBy = useMemo(() => new Map(ratings.map((r) => [r.place_id, r])), [ratings]);
   const nameBy = useMemo(
@@ -48,13 +63,14 @@ export default function PlacesList({ places, ratings, profiles, meId }: Props) {
         (cat === 'todas' || p.category_id === cat) &&
         (status === 'todos' || p.status === status) &&
         (city === 'todas' || p.city === city) &&
+        (tag === 'todas' || (tagsByPlace.get(p.id) ?? []).includes(tag)) &&
         (!text || `${p.name} ${p.address ?? ''} ${p.city ?? ''}`.toLowerCase().includes(text)),
     );
     if (sort === 'puntaje') {
       list.sort((a, b) => (ratingBy.get(b.id)?.avg_rating ?? 0) - (ratingBy.get(a.id)?.avg_rating ?? 0));
     }
     return list;
-  }, [places, cat, status, city, q, sort, ratingBy]);
+  }, [places, cat, status, city, q, sort, ratingBy, tag, tagsByPlace]);
 
   function sorprendeme() {
     const pendientes = filtered.filter((p) => p.status === 'pendiente');
@@ -111,6 +127,17 @@ export default function PlacesList({ places, ratings, profiles, meId }: Props) {
           <option value="puntaje">Mejor puntaje</option>
         </select>
       </div>
+      {tags.length > 0 && (
+        <div className="row" style={{ marginTop: 10 }}>
+          <label className="sr-only" htmlFor="etiqueta">Etiqueta</label>
+          <select id="etiqueta" className="select" value={tag} onChange={(e) => setTag(e.target.value)} style={{ flex: 1 }}>
+            <option value="todas">Todas las etiquetas</option>
+            {tags.map((t) => (
+              <option key={t.id} value={t.id}>#{t.name}</option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div className="row" style={{ marginTop: 12, justifyContent: 'center' }}>
         <button type="button" className="btn" onClick={sorprendeme} disabled={!filtered.some((p) => p.status === 'pendiente')}>
@@ -142,6 +169,9 @@ export default function PlacesList({ places, ratings, profiles, meId }: Props) {
                         {p.status === 'fuimos' ? '¡Fuimos!' : 'Pendiente'}
                       </span>
                       {p.source === 'instagram' && <span className="chip chip-instagram">Instagram</span>}
+                      {(tagsByPlace.get(p.id) ?? []).slice(0, 2).map((tid) => (
+                        <span key={tid} className="chip">#{tagName.get(tid)}</span>
+                      ))}
                     </div>
                     <span className="muted" style={{ fontSize: 12 }}>
                       {r?.avg_rating ? <Stars value={Number(r.avg_rating)} size={13} /> : null} Lo agregó{' '}

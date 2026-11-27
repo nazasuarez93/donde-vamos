@@ -11,10 +11,12 @@ export default async function HomePage() {
   const { supabase, user, isMember } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
 
-  const [placesRes, ratingsRes, profilesRes] = await Promise.all([
+  const [placesRes, ratingsRes, profilesRes, tagsRes, placeTagsRes] = await Promise.all([
     supabase.from('places').select('*').order('created_at', { ascending: false }),
     supabase.from('place_ratings').select('place_id, avg_rating, ratings_count'),
     supabase.from('profiles').select('id, display_name, whatsapp_phone, avatar_url, is_member'),
+    supabase.from('tags').select('id, name').order('name'),
+    supabase.from('place_tags').select('place_id, tag_id'),
   ]);
 
   return (
@@ -25,6 +27,8 @@ export default async function HomePage() {
         ratings={(ratingsRes.data ?? []) as PlaceRating[]}
         profiles={(profilesRes.data ?? []) as Profile[]}
         meId={user.id}
+        tags={(tagsRes.data ?? []) as { id: string; name: string }[]}
+        placeTags={(placeTagsRes.data ?? []) as { place_id: string; tag_id: string }[]}
       />
       <BottomNav active="inicio" />
     </main>

@@ -8,6 +8,8 @@ import Stars from '@/components/Stars';
 import StatusToggle from '@/components/StatusToggle';
 import ReviewForm from '@/components/ReviewForm';
 import DeletePlace from '@/components/DeletePlace';
+import TagEditor from '@/components/TagEditor';
+import AddToCollection from '@/components/AddToCollection';
 import { CATEGORY_LABEL, SOURCE_LABEL, type Place, type Profile, type Review } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -24,12 +26,27 @@ export default async function PlacePage({
   const { supabase, user, isMember } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
 
-  const [{ data: place }, { data: reviews }, { data: profiles }] = await Promise.all([
+  const [
+    { data: place },
+    { data: reviews },
+    { data: profiles },
+    { data: placeTags },
+    { data: allTags },
+    { data: collections },
+    { data: placeCollections },
+  ] = await Promise.all([
     supabase.from('places').select('*').eq('id', id).maybeSingle<Place>(),
     supabase.from('reviews').select('*').eq('place_id', id),
     supabase.from('profiles').select('id, display_name, whatsapp_phone, avatar_url, is_member'),
+    supabase.from('place_tags').select('tag_id').eq('place_id', id),
+    supabase.from('tags').select('id, name').order('name'),
+    supabase.from('collections').select('id, name').order('created_at', { ascending: false }),
+    supabase.from('collection_places').select('collection_id').eq('place_id', id),
   ]);
   if (!place) notFound();
+  const tagList = (allTags ?? []) as { id: string; name: string }[];
+  const myTagIds = new Set((placeTags ?? []).map((t) => t.tag_id as string));
+  const tagsOfPlace = tagList.filter((t) => myTagIds.has(t.id));
 
   const people = (profiles ?? []) as Profile[];
   const nameOf = (uid: string | null) =>
@@ -89,6 +106,20 @@ export default async function PlacePage({
       <section className="section card" style={{ padding: 16 }}>
         <h2 style={{ fontSize: 20 }}>¿Ya fueron?</h2>
         <StatusToggle placeId={place.id} status={place.status} visitedOn={place.visited_on} />
+      </section>
+
+      <section className="section card" style={{ padding: 16 }}>
+        <h2 style={{ fontSize: 20 }}>Etiquetas</h2>
+        <TagEditor placeId={place.id} userId={user.id} tags={tagsOfPlace} allTags={tagList} />
+      </section>
+
+      <section className="section card" style={{ padding: 16 }}>
+        <h2 style={{ fontSize: 20 }}>Colecciones</h2>
+        <AddToCollection
+          placeId={place.id}
+          collections={(collections ?? []) as { id: string; name: string }[]}
+          inCollections={(placeCollections ?? []).map((c) => c.collection_id as string)}
+        />
       </section>
 
       <section className="section card" style={{ padding: 16 }}>
