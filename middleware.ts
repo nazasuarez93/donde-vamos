@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
-const PUBLIC_PATHS = ['/login', '/compartido', '/auth', '/privacidad', '/eliminar-datos', '/unirse'];
+const PUBLIC_PATHS = ['/login', '/compartido', '/auth', '/privacidad', '/eliminar-datos', '/unirse', '/como-usar'];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -46,5 +46,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|img/|icons/|sw.js|manifest.webmanifest).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|img/|icons/|video/|sw.js|manifest.webmanifest).*)'],
 };

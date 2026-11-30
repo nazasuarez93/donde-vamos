@@ -4,6 +4,8 @@ import BottomNav from '@/components/BottomNav';
 import ProfileForm from '@/components/ProfileForm';
 import SignOutButton from '@/components/SignOutButton';
 import GroupPanel from '@/components/GroupPanel';
+import BotSection from '@/components/BotSection';
+import type { BotStatus } from '@/lib/bot';
 import type { Group } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -12,7 +14,7 @@ export default async function ProfilePage() {
   const { supabase, user, profile, group } = await getSession();
   if (!profile || !group) return null;
 
-  const [{ data: myGroups }, { data: memberRows }, { data: invite }, { data: phone }] = await Promise.all([
+  const [{ data: myGroups }, { data: memberRows }, { data: invite }, { data: phone }, { data: bot }] = await Promise.all([
     supabase.from('group_members').select('joined_at, groups(id, name)').eq('user_id', user.id).order('joined_at'),
     supabase.from('group_members').select('user_id, role, joined_at').eq('group_id', group.id).order('joined_at'),
     supabase
@@ -25,6 +27,7 @@ export default async function ProfilePage() {
       .limit(1)
       .maybeSingle(),
     supabase.rpc('my_phone'),
+    supabase.rpc('my_bot_status'),
   ]);
 
   const ids = (memberRows ?? []).map((m) => m.user_id);
@@ -51,6 +54,11 @@ export default async function ProfilePage() {
         <GroupPanel group={group} groups={groups} members={members} isAdmin={isAdmin} inviteToken={invite?.token ?? null} />
       </div>
 
+      <div className="section">
+        <div className="card" style={{ padding: 18 }}>
+          <BotSection status={(bot as BotStatus | null) ?? { has_phone: false, linked: false }} />
+        </div>
+      </div>
       <div className="section">
         <div className="card" style={{ padding: 18 }}>
           <ProfileForm profile={profile} phone={(phone as string | null) ?? null} />
