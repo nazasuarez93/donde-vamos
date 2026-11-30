@@ -51,6 +51,13 @@ img { max-width: 100%; display: block; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand img { width: 44px; height: 44px; }
 .brand span { font-family: var(--font-titulo); font-weight: 700; font-size: 24px; }
+.topbar-saludo { justify-content: flex-start; gap: 12px; padding-top: 20px; }
+.saludo-logo { width: 56px; height: 56px; flex-shrink: 0; }
+.saludo-textos { display: flex; flex-direction: column; min-width: 0; }
+.saludo-hola { font-size: 14px; font-weight: 700; color: var(--ciruela-suave); }
+.saludo-pregunta { font-size: 25px; line-height: 1.15; }
+.saludo-grupo { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 32px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ciruela-suave); max-width: 100%; }
+.saludo-grupo strong { color: var(--ciruela); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; min-height: 44px; }
 
 /* Botones */

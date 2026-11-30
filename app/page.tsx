@@ -10,7 +10,7 @@ import type { Place, PlaceRating, Profile } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const { supabase, user, isMember, group } = await getSession();
+  const { supabase, user, profile, isMember, group } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
 
   const [placesRes, ratingsRes, profilesRes, tagsRes, placeTagsRes, botRes] = await Promise.all([
@@ -25,7 +25,7 @@ export default async function HomePage() {
 
   return (
     <main className="app">
-      <Topbar groupName={group?.name} />
+      <Topbar groupName={group?.name} greetName={profile?.display_name ?? null} />
       {bot && !bot.linked && <BotHomeCard hasPhone={bot.has_phone} />}
       <PlacesList
         places={(placesRes.data ?? []) as Place[]}
