@@ -16,7 +16,7 @@ export default async function NewPlacePage() {
       <Topbar backHref="/" backLabel="Lugares" />
       <h1 style={{ fontSize: 28, marginBottom: 14 }}>Agregar un lugar</h1>
       <div className="card bot-card" style={{ marginBottom: 14 }}>
-        <img src="/img/saludo.png" alt="" className="bot-card-img" style={{ width: 70 }} />
+        <img src="/img/saludo-transparente.png" alt="" className="bot-card-img" style={{ width: 70 }} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
           <strong>¿Lo viste en Maps o Instagram?</strong>
           <span className="muted">Es más rápido compartírselo al bot de Telegram: lo encuentra y lo guarda solo.</span>

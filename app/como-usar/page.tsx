@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Cómo usar el bot · ¿Dónde vamos?
 const STEPS: { title: string; img: string; body: React.ReactNode }[] = [
   {
     title: 'Conectate una sola vez',
-    img: '/img/saludo.png',
+    img: '/img/saludo-transparente.png',
     body: (
       <>
         Cargá tu celular en <strong>Perfil</strong>. Después abrí <a href={BOT_URL} target="_blank" rel="noreferrer">@dondevamosbot</a> en Telegram, tocá{' '}
@@ -36,7 +36,7 @@ const STEPS: { title: string; img: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Sin link',
-    img: '/img/saludo.png',
+    img: '/img/saludo-transparente.png',
     body: (
       <>
         Escribile el nombre y la ciudad, por ejemplo <em>“Manolo Mar del Plata”</em>, y lo busca en Google.
