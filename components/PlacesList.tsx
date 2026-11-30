@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Stars from './Stars';
+import { BOT_URL } from '@/lib/bot';
 import {
   CATEGORY_LABEL,
   CATEGORY_ORDER,
@@ -84,7 +85,10 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
       <div className="empty card" style={{ marginTop: 12 }}>
         <img src="/img/ventana.png" alt="" />
         <h2 style={{ fontSize: 22 }}>Todavía no guardaron lugares</h2>
-        <p className="muted">Agregá el primero a mano. Muy pronto también se van a poder mandar por WhatsApp.</p>
+        <p className="muted">
+          Mandale al <a href={BOT_URL} target="_blank" rel="noopener noreferrer">bot de Telegram</a> un link de Maps o de Instagram, o
+          agregá el primero a mano.
+        </p>
         <Link href="/lugares/nuevo" className="btn btn-primario">Agregar un lugar</Link>
       </div>
     );
