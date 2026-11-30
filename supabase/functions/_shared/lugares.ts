@@ -59,6 +59,55 @@ export async function searchPlace(query: string, bias?: { lat: number; lng: numb
   return data.places?.[0]?.id ?? null;
 }
 
+export type Candidate = { id: string; name: string; address: string | null };
+
+/** Hasta `max` lugares posibles para una búsqueda, con nombre y dirección para elegir. */
+export async function searchCandidates(query: string, bias?: { lat: number; lng: number }, max = 3): Promise<Candidate[]> {
+  const body: Record<string, unknown> = { textQuery: query, languageCode: 'es', regionCode: 'AR', pageSize: max };
+  if (bias) body.locationBias = { circle: { center: { latitude: bias.lat, longitude: bias.lng }, radius: 2000 } };
+  const res = await fetch(`${PLACES}/places:searchText`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': env('GOOGLE_PLACES_API_KEY'),
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.shortFormattedAddress,places.formattedAddress',
+    },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    console.error('Places candidates', res.status, await res.text());
+    return [];
+  }
+  const data = await res.json();
+  // deno-lint-ignore no-explicit-any
+  return (data.places ?? []).map((p: any) => ({
+    id: p.id,
+    name: p.displayName?.text ?? 'Sin nombre',
+    address: p.shortFormattedAddress ?? p.formattedAddress ?? null,
+  }));
+}
+
+export const norm = (s: string) =>
+  s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+const GENERIC = new Set(['the', 'las', 'los', 'del', 'de', 'la', 'el', 'cafe', 'bar', 'resto', 'restaurante', 'restaurant', 'y', 'and']);
+
+/** El nombre del lugar aparece completo en lo que escribió la persona (ej: "Manolo Mar del Plata" → "Manolo"). */
+export function strongMatch(c: Candidate, query: string) {
+  const q = norm(query);
+  const words = norm(c.name).split(' ').filter((w) => w.length > 1 && !GENERIC.has(w));
+  return words.length > 0 && words.every((w) => q.includes(w));
+}
+
+/** Decide si con la búsqueda alcanza para elegir un lugar o hay que preguntar. */
+async function resolve(query: string, bias?: { lat: number; lng: number }): Promise<{ details: Details | null; candidates?: Candidate[] }> {
+  const cands = await searchCandidates(query, bias);
+  if (!cands.length) return { details: null };
+  const sure = cands.length === 1 || (strongMatch(cands[0], query) && !(cands[1] && strongMatch(cands[1], query)));
+  if (sure) return { details: await placeDetails(cands[0].id) };
+  return { details: null, candidates: cands };
+}
+
 export async function placeDetails(id: string): Promise<Details | null> {
   const res = await fetch(`${PLACES}/places/${encodeURIComponent(id)}?languageCode=es&regionCode=AR`, {
     headers: {
@@ -194,6 +243,7 @@ export const tagsFrom = (text: string) => Array.from(new Set((text.match(/#([\p{
 
 export type Identified = {
   details: Details | null;
+  candidates?: Candidate[];
   source: Pending['source'];
   url: string | null;
   category: Category | null;
@@ -209,7 +259,7 @@ const cleanQuery = (text: string) =>
     .trim();
 
 /** Identifica el lugar a partir de un mensaje: link de Maps, de Instagram o nombre + ciudad. */
-export async function identify(text: string): Promise<Identified> {
+export async function identify(text: string, bias?: { lat: number; lng: number }): Promise<Identified> {
   const url = text.match(/https?:\/\/\S+/)?.[0] ?? null;
   const category = categoryFrom(text);
   const tags = tagsFrom(text);
@@ -253,25 +303,27 @@ export async function identify(text: string): Promise<Identified> {
     const hint = text.replace(url, '').trim();
     const post = await instagramText(url);
     const found = await extractPlace(post, `${hint}${username ? `\nCuenta de Instagram: @${username}` : ''}`);
-    const queries = [
-      found ? [found.name, found.city].filter(Boolean).join(' ') : null,
-      // Sin datos de la publicación: buscar por el nombre de la cuenta (de.lirio.cafe → "de lirio cafe")
-      username ? [username.replace(/[._]+/g, ' ').trim(), hint].filter(Boolean).join(' ') : null,
-      // Publicación que no se pudo leer: usar lo que escribió junto al link (nombre y ciudad)
-      cleanQuery(hint).length >= 3 ? cleanQuery(hint) : null,
-    ].filter((q): q is string => !!q);
-    for (const q of queries) {
-      const id = await searchPlace(q);
-      if (id) {
-        details = await placeDetails(id);
-        break;
+    if (found) {
+      const id = await searchPlace([found.name, found.city].filter(Boolean).join(' '));
+      if (id) details = await placeDetails(id);
+    }
+    if (!details) {
+      const queries = [
+        // Sin datos de la publicación: buscar por el nombre de la cuenta (de.lirio.cafe → "de lirio cafe")
+        username ? [username.replace(/[._]+/g, ' ').trim(), cleanQuery(hint)].filter(Boolean).join(' ') : null,
+        // Publicación que no se pudo leer: usar lo que escribió junto al link (nombre y ciudad)
+        cleanQuery(hint).length >= 3 ? cleanQuery(hint) : null,
+      ].filter((q): q is string => !!q);
+      for (const q of queries) {
+        const r = await resolve(q);
+        if (r.details || r.candidates) return { details: r.details, candidates: r.candidates, source, url, category, tags };
       }
     }
   } else if (!url) {
     const query = cleanQuery(text);
     if (query.length >= 3) {
-      const id = await searchPlace(query);
-      details = id ? await placeDetails(id) : null;
+      const r = await resolve(query, bias);
+      return { details: r.details, candidates: r.candidates, source, url, category, tags };
     }
   }
   return { details, source, url, category, tags };
