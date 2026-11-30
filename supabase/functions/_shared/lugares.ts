@@ -162,19 +162,24 @@ export async function extractPlace(text: string, hint: string): Promise<{ name: 
 }
 
 // ---------- Guardado ----------
-export async function savePlace(profileId: string, pending: Pending, category: Category) {
+export async function savePlace(profileId: string, groupId: string, pending: Pending, category: Category) {
   const d = pending.details;
-  const { data: existing } = await db.from('places').select('id, name, category_id').eq('google_place_id', d.google_place_id).maybeSingle();
+  const { data: existing } = await db
+    .from('places')
+    .select('id, name, category_id')
+    .eq('group_id', groupId)
+    .eq('google_place_id', d.google_place_id)
+    .maybeSingle();
   if (existing) return { place: existing, duplicate: true };
   const { data, error } = await db
     .from('places')
-    .insert({ ...d, category_id: category, added_by: profileId, source: pending.source === 'texto' ? 'manual' : pending.source, source_url: pending.source_url })
+    .insert({ ...d, group_id: groupId, category_id: category, added_by: profileId, source: pending.source === 'texto' ? 'manual' : pending.source, source_url: pending.source_url })
     .select('id, name, category_id')
     .single();
   if (error) throw error;
   for (const tag of pending.tags) {
-    let tagId = (await db.from('tags').select('id').ilike('name', tag.replace(/[%_]/g, '\\$&')).limit(1).maybeSingle()).data?.id;
-    if (!tagId) tagId = (await db.from('tags').insert({ name: tag, created_by: profileId }).select('id').single()).data?.id;
+    let tagId = (await db.from('tags').select('id').eq('group_id', groupId).ilike('name', tag.replace(/[%_]/g, '\\$&')).limit(1).maybeSingle()).data?.id;
+    if (!tagId) tagId = (await db.from('tags').insert({ name: tag, group_id: groupId, created_by: profileId }).select('id').single()).data?.id;
     if (tagId) await db.from('place_tags').upsert({ place_id: data.id, tag_id: tagId });
   }
   return { place: data, duplicate: false };

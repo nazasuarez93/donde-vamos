@@ -71,10 +71,30 @@ const INSTALL =
 
 const SIGN_UP =
   'Para usar el bot primero necesitás tu cuenta en la app:\n\n' +
-  `1. Entrá a <a href="${APP_URL}/login">${APP_HOST}</a> y tocá <b>Crear cuenta</b> con tu mail y una contraseña.\n` +
+  `1. Entrá a <a href="${APP_URL}/login?modo=crear">${APP_HOST}</a> y tocá <b>Crear cuenta</b> con tu mail y una contraseña.\n` +
   '2. Confirmá el mail que te llega.\n' +
-  '3. En <b>Perfil</b>, cargá tu número de celular.\n' +
-  '4. Volvé acá y tocá <b>Compartir mi número</b>.';
+  '3. Creá tu grupo, o abrí el link de invitación que te pasaron para sumarte a uno.\n' +
+  '4. En <b>Perfil</b>, cargá tu número de celular.\n' +
+  '5. Volvé acá y tocá <b>Compartir mi número</b>.';
+
+const DAILY_LIMIT = 40;
+
+type BotProfile = { group_id: string | null; group_name: string | null; groups: { id: string; name: string }[]; today: number };
+
+async function botProfile(profileId: string): Promise<BotProfile> {
+  const { data } = await db.rpc('bot_profile', { p_profile: profileId });
+  return (data ?? { group_id: null, group_name: null, groups: [], today: 0 }) as BotProfile;
+}
+
+function askGroup(chat: number, bp: BotProfile, intro: string) {
+  return say(chat, intro, {
+    reply_markup: {
+      inline_keyboard: bp.groups.map((g) => [
+        { text: (g.id === bp.group_id ? '✓ ' : '') + g.name, callback_data: `grp:${g.id}` },
+      ]),
+    },
+  });
+}
 
 function askContact(chat: number) {
   return say(
@@ -102,13 +122,13 @@ function askCategory(chat: number, placeName: string) {
   });
 }
 
-function confirmSaved(chat: number, name: string, category: Category, id: string, duplicate: boolean) {
+function confirmSaved(chat: number, name: string, category: Category, id: string, duplicate: boolean, where = '') {
   const link = `${APP_URL}/lugares/${id}`;
   return say(
     chat,
     duplicate
       ? `<b>${esc(name)}</b> ya estaba guardado. <a href="${link}">Ver en la app</a>`
-      : `¡Listo! Guardé <b>${esc(name)}</b> en <b>${CATEGORIES[category]}</b>.\n<a href="${link}">Ver en la app</a> · si la categoría no es esa, cambiala desde ahí.`,
+      : `¡Listo! Guardé <b>${esc(name)}</b> en <b>${CATEGORIES[category]}</b>${where}.\n<a href="${link}">Ver en la app</a> · si la categoría no es esa, cambiala desde ahí.`,
   );
 }
 
@@ -116,7 +136,7 @@ async function openConversation(key: string) {
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const { data } = await db
     .from('bot_messages')
-    .select('id, status, pending')
+    .select('id, status, pending, group_id')
     .eq('phone', key)
     .in('status', ['esperando_categoria', 'esperando_nombre'])
     .gte('created_at', since)
@@ -128,6 +148,7 @@ async function openConversation(key: string) {
 
 // deno-lint-ignore no-explicit-any
 async function handle(update: any) {
+  let groupId: string | null = null;
   const msg = update.message ?? update.callback_query?.message;
   const chat: number | undefined = msg?.chat?.id;
   if (!chat || msg.chat.type !== 'private') return;
@@ -138,7 +159,7 @@ async function handle(update: any) {
   if (dup) return; // reintento de Telegram
 
   const log = async (row: Record<string, unknown>, profileId: string | null, body: string) => {
-    await db.from('bot_messages').insert({ wa_message_id: updateKey, phone: key, channel: 'telegram', profile_id: profileId, body, ...row });
+    await db.from('bot_messages').insert({ wa_message_id: updateKey, phone: key, channel: 'telegram', profile_id: profileId, group_id: groupId, body, ...row });
   };
 
   // Vincular: comparte su contacto (tiene que ser el propio)
@@ -172,6 +193,41 @@ async function handle(update: any) {
     return;
   }
 
+  const bp = await botProfile(profileId);
+  groupId = bp.group_id;
+  const many = bp.groups.length > 1;
+  const inGroup = many && bp.group_name ? ` (grupo <b>${esc(bp.group_name)}</b>)` : '';
+
+  // Elegir grupo
+  if (update.callback_query?.data?.startsWith('grp:')) {
+    const cq = update.callback_query;
+    await tg('answerCallbackQuery', { callback_query_id: cq.id });
+    const target = cq.data.slice(4);
+    const ok = (await db.rpc('bot_set_group', { p_profile: profileId, p_group: target })).data;
+    const name = bp.groups.find((g) => g.id === target)?.name ?? '';
+    await tg('editMessageReplyMarkup', { chat_id: chat, message_id: msg.message_id, reply_markup: { inline_keyboard: [] } });
+    await say(chat, ok ? `Listo, ahora guardo en <b>${esc(name)}</b>.` : 'No pude cambiar de grupo.');
+    return;
+  }
+  const typed: string = (update.message?.text ?? '').trim();
+  if (/^\/grupo\b/i.test(typed)) {
+    await log({ status: 'recibido' }, profileId, typed);
+    if (!bp.groups.length) {
+      await say(chat, `Todavía no estás en ningún grupo. Creá uno en <a href="${APP_URL}/bienvenida">la app</a> o abrí el link de invitación que te pasaron.`);
+    } else if (!many) {
+      await say(chat, `Guardo todo en <b>${esc(bp.group_name ?? bp.groups[0].name)}</b>. Si te sumás a otro grupo, acá vas a poder elegir.`);
+    } else {
+      await askGroup(chat, bp, '¿En qué grupo guardo los lugares?');
+    }
+    return;
+  }
+  if (!groupId) {
+    await log({ status: 'no_identificado' }, profileId, typed);
+    if (bp.groups.length) await askGroup(chat, bp, 'Elegí en qué grupo guardo los lugares:');
+    else await say(chat, `Todavía no estás en ningún grupo. Creá uno en <a href="${APP_URL}/bienvenida">la app</a> o abrí el link de invitación que te pasaron.`);
+    return;
+  }
+
   // Botón de categoría
   if (update.callback_query) {
     const cq = update.callback_query;
@@ -184,10 +240,11 @@ async function handle(update: any) {
     }
     const chosen = data.slice(4) as Category;
     await tg('editMessageReplyMarkup', { chat_id: chat, message_id: msg.message_id, reply_markup: { inline_keyboard: [] } });
-    const { place, duplicate } = await savePlace(profileId, open.pending as Pending, chosen);
+    groupId = open.group_id ?? groupId;
+    const { place, duplicate } = await savePlace(profileId, groupId!, open.pending as Pending, chosen);
     await db.from('bot_messages').update({ status: duplicate ? 'duplicado' : 'procesado', place_id: place.id, category_id: chosen }).eq('id', open.id);
     await log({ status: 'procesado', place_id: place.id, category_id: chosen }, profileId, data);
-    await confirmSaved(chat, place.name, chosen, place.id, duplicate);
+    await confirmSaved(chat, place.name, chosen, place.id, duplicate, inGroup);
     return;
   }
 
@@ -208,12 +265,19 @@ async function handle(update: any) {
   if (open?.status === 'esperando_categoria' && open.pending && !/https?:\/\//.test(text)) {
     const chosen = categoryFrom(text);
     if (chosen) {
-      const { place, duplicate } = await savePlace(profileId, open.pending as Pending, chosen);
+      groupId = open.group_id ?? groupId;
+      const { place, duplicate } = await savePlace(profileId, groupId!, open.pending as Pending, chosen);
       await db.from('bot_messages').update({ status: duplicate ? 'duplicado' : 'procesado', place_id: place.id, category_id: chosen }).eq('id', open.id);
       await log({ status: 'procesado', place_id: place.id, category_id: chosen }, profileId, text);
-      await confirmSaved(chat, place.name, chosen, place.id, duplicate);
+      await confirmSaved(chat, place.name, chosen, place.id, duplicate, inGroup);
       return;
     }
+  }
+
+  if (bp.today >= DAILY_LIMIT) {
+    await log({ status: 'recibido' }, profileId, text);
+    await say(chat, `Por hoy llegaste al máximo de ${DAILY_LIMIT} lugares. Mañana seguimos 🐾 (también podés cargarlos a mano en la app).`);
+    return;
   }
 
   await tg('sendChatAction', { chat_id: chat, action: 'typing' });
@@ -233,13 +297,18 @@ async function handle(update: any) {
 
   const pending: Pending = { details, source, source_url: source === 'instagram' ? url : null, tags };
   if (category) {
-    const { place, duplicate } = await savePlace(profileId, pending, category);
+    const { place, duplicate } = await savePlace(profileId, groupId, pending, category);
     await log({ status: duplicate ? 'duplicado' : 'procesado', detected_url: url, source, place_id: place.id, category_id: category }, profileId, text);
-    await confirmSaved(chat, place.name, category, place.id, duplicate);
+    await confirmSaved(chat, place.name, category, place.id, duplicate, inGroup);
     return;
   }
 
-  const { data: existing } = await db.from('places').select('id, name').eq('google_place_id', details.google_place_id).maybeSingle();
+  const { data: existing } = await db
+    .from('places')
+    .select('id, name')
+    .eq('group_id', groupId)
+    .eq('google_place_id', details.google_place_id)
+    .maybeSingle();
   if (existing) {
     await log({ status: 'duplicado', detected_url: url, source, place_id: existing.id }, profileId, text);
     await say(chat, `<b>${esc(existing.name)}</b> ya estaba guardado. <a href="${APP_URL}/lugares/${existing.id}">Ver en la app</a>`);
@@ -265,6 +334,7 @@ Deno.serve(async (req) => {
     await tg('setMyCommands', { commands: [
         { command: 'ayuda', description: 'Cómo guardar un lugar' },
         { command: 'app', description: 'Cómo tener la app en el celular' },
+        { command: 'grupo', description: 'Elegir en qué grupo guardo' },
       ] });
     await tg('setMyDescription', {
       description: 'Mandame un link de Google Maps, una publicación de Instagram o el nombre de un lugar y lo guardo en ¿Dónde vamos?',
