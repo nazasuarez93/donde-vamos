@@ -202,7 +202,7 @@ export default function PlaceForm({ userId, place }: Props) {
         <legend className="field" style={{ marginBottom: 6 }}>Categoría *</legend>
         <div className="chips" style={{ gap: 8 }}>
           {CATEGORY_ORDER.map((c) => (
-            <button key={c} type="button" className="tab" aria-pressed={category === c} onClick={() => setCategory(c)} style={{ border: '2px solid var(--borde)', background: category === c ? 'var(--lila)' : '#fff' }}>
+            <button key={c} type="button" className="tab" aria-pressed={category === c} onClick={() => setCategory(c)} style={{ border: '2px solid var(--borde)', background: category === c ? 'var(--lila)' : 'var(--superficie)' }}>
               {CATEGORY_LABEL[c]}
             </button>
           ))}
