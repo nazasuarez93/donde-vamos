@@ -359,3 +359,4 @@ returns text language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.my_phone() from public, anon;
 grant execute on function public.my_phone() to authenticated;
+revoke execute on function public.set_group_default() from authenticated;
