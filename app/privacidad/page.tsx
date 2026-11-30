@@ -13,19 +13,20 @@ export default function PrivacyPage() {
       </header>
       <article className="card" style={{ padding: 22, lineHeight: 1.6 }}>
         <h1 style={{ fontSize: 26, marginBottom: 6 }}>Política de privacidad</h1>
-        <p className="muted" style={{ marginTop: 0 }}>Última actualización: 27 de noviembre de 2026</p>
+        <p className="muted" style={{ marginTop: 0 }}>Última actualización: 30 de noviembre de 2026</p>
 
         <h2 style={{ fontSize: 19, marginTop: 18 }}>Qué es ¿Dónde vamos?</h2>
         <p>
-          ¿Dónde vamos? es una aplicación de uso personal y privado para que sus miembros guarden lugares que quieren visitar
-          (restaurantes, cafés, eventos) y los califiquen. No está abierta al público ni se usa con fines comerciales.
+          ¿Dónde vamos? es una aplicación para que grupos de personas (parejas, amigos, familias) guarden lugares que quieren
+          visitar (restaurantes, cafés, eventos) y los califiquen. Cada grupo solo ve sus propios lugares. No se usa con fines
+          comerciales.
         </p>
 
         <h2 style={{ fontSize: 19, marginTop: 18 }}>Qué datos guardamos</h2>
         <ul>
-          <li>Datos de la cuenta: nombre, mail y número de WhatsApp de cada miembro.</li>
+          <li>Datos de la cuenta: nombre, mail y número de celular de cada persona, y los grupos a los que pertenece.</li>
           <li>Los lugares que cada miembro guarda, con sus puntajes, comentarios y etiquetas.</li>
-          <li>Los mensajes que un miembro le envía al bot de WhatsApp para guardar un lugar (texto y links).</li>
+          <li>Los mensajes que cada persona le envía al bot de Telegram para guardar un lugar (texto y links).</li>
         </ul>
 
         <h2 style={{ fontSize: 19, marginTop: 18 }}>Cómo los usamos</h2>
@@ -36,11 +37,11 @@ export default function PrivacyPage() {
         </p>
 
         <h2 style={{ fontSize: 19, marginTop: 18 }}>Dónde se guardan</h2>
-        <p>En una base de datos de Supabase con acceso restringido a los miembros de la app.</p>
+        <p>En una base de datos de Supabase. Cada grupo solo puede ver sus propios lugares, opiniones y colecciones, y el número de celular de cada persona solo lo ve ella.</p>
 
         <h2 id="eliminar" style={{ fontSize: 19, marginTop: 18 }}>Cómo eliminar tus datos</h2>
         <p>
-          Podés borrar cualquier lugar desde la app. Para eliminar tu cuenta y todos tus datos, escribinos a{' '}
+          Podés borrar cualquier lugar desde la app, y si salís de un grupo en el que no queda nadie más, se borran todos sus datos. Para eliminar tu cuenta y todos tus datos, escribinos a{' '}
           <a href="mailto:suareznazarena93@gmail.com">suareznazarena93@gmail.com</a> y los borramos en un plazo de 30 días.
         </p>
       </article>

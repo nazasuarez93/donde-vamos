@@ -37,7 +37,7 @@ export default async function PlacePage({
   ] = await Promise.all([
     supabase.from('places').select('*').eq('id', id).maybeSingle<Place>(),
     supabase.from('reviews').select('*').eq('place_id', id),
-    supabase.from('profiles').select('id, display_name, whatsapp_phone, avatar_url, is_member'),
+    supabase.from('profiles').select('id, display_name, avatar_url, is_member'),
     supabase.from('place_tags').select('tag_id').eq('place_id', id),
     supabase.from('tags').select('id, name').order('name'),
     supabase.from('collections').select('id, name').order('created_at', { ascending: false }),
@@ -50,7 +50,7 @@ export default async function PlacePage({
 
   const people = (profiles ?? []) as Profile[];
   const nameOf = (uid: string | null) =>
-    uid === user.id ? 'vos' : people.find((p) => p.id === uid)?.display_name ?? 'tu pareja';
+    uid === user.id ? 'vos' : people.find((p) => p.id === uid)?.display_name ?? 'alguien del grupo';
   const all = (reviews ?? []) as Review[];
   const mine = all.find((r) => r.user_id === user.id) ?? null;
   const others = all.filter((r) => r.user_id !== user.id);

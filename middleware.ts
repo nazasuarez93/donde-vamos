@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
-const PUBLIC_PATHS = ['/login', '/compartido', '/auth', '/privacidad', '/eliminar-datos'];
+const PUBLIC_PATHS = ['/login', '/compartido', '/auth', '/privacidad', '/eliminar-datos', '/unirse'];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -36,8 +36,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
   if (user && path.startsWith('/login')) {
+    const next = request.nextUrl.searchParams.get('next') ?? '/';
     const url = request.nextUrl.clone();
-    url.pathname = '/';
+    url.pathname = next.startsWith('/') && !next.startsWith('//') ? next : '/';
+    url.search = '';
     return NextResponse.redirect(url);
   }
   return response;

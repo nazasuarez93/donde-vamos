@@ -48,10 +48,12 @@ export type Review = {
 export type Profile = {
   id: string;
   display_name: string | null;
-  whatsapp_phone: string | null;
   avatar_url: string | null;
   is_member: boolean;
+  current_group_id?: string | null;
 };
+
+export type Group = { id: string; name: string };
 
 export type PlaceRating = {
   place_id: string;

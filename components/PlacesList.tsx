@@ -43,7 +43,7 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
 
   const ratingBy = useMemo(() => new Map(ratings.map((r) => [r.place_id, r])), [ratings]);
   const nameBy = useMemo(
-    () => new Map(profiles.map((p) => [p.id, p.id === meId ? 'vos' : p.display_name ?? 'tu pareja'])),
+    () => new Map(profiles.map((p) => [p.id, p.id === meId ? 'vos' : p.display_name ?? 'alguien del grupo'])),
     [profiles, meId],
   );
   const cities = useMemo(

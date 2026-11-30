@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export default function Topbar({ backHref, backLabel = 'Volver' }: { backHref?: string; backLabel?: string }) {
+export default function Topbar({ backHref, backLabel = 'Volver', groupName }: { backHref?: string; backLabel?: string; groupName?: string }) {
   return (
     <header className="topbar">
       {backHref ? (
@@ -14,6 +14,11 @@ export default function Topbar({ backHref, backLabel = 'Volver' }: { backHref?: 
         <Link href="/" className="brand">
           <img src="/img/logo.png" alt="" />
           <span>¿Dónde vamos?</span>
+        </Link>
+      )}
+      {groupName && (
+        <Link href="/perfil" className="chip" style={{ fontSize: 13, padding: '6px 12px', textDecoration: 'none', maxWidth: '45%' }} title="Cambiar de grupo o invitar">
+          {groupName}
         </Link>
       )}
     </header>

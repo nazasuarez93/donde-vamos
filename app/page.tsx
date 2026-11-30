@@ -8,20 +8,20 @@ import type { Place, PlaceRating, Profile } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const { supabase, user, isMember } = await getSession();
+  const { supabase, user, isMember, group } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
 
   const [placesRes, ratingsRes, profilesRes, tagsRes, placeTagsRes] = await Promise.all([
     supabase.from('places').select('*').order('created_at', { ascending: false }),
     supabase.from('place_ratings').select('place_id, avg_rating, ratings_count'),
-    supabase.from('profiles').select('id, display_name, whatsapp_phone, avatar_url, is_member'),
+    supabase.from('profiles').select('id, display_name, avatar_url, is_member'),
     supabase.from('tags').select('id, name').order('name'),
     supabase.from('place_tags').select('place_id, tag_id'),
   ]);
 
   return (
     <main className="app">
-      <Topbar />
+      <Topbar groupName={group?.name} />
       <PlacesList
         places={(placesRes.data ?? []) as Place[]}
         ratings={(ratingsRes.data ?? []) as PlaceRating[]}

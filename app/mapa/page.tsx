@@ -8,7 +8,7 @@ import type { MapPlace } from '@/components/MapView';
 export const dynamic = 'force-dynamic';
 
 export default async function MapPage() {
-  const { supabase, user, isMember } = await getSession();
+  const { supabase, user, isMember, group } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
   const [{ data }, { count: total }] = await Promise.all([
     supabase
@@ -23,7 +23,7 @@ export default async function MapPage() {
 
   return (
     <main className="app">
-      <Topbar />
+      <Topbar groupName={group?.name} />
       <MapLoader places={places} />
       {missing > 0 && (
         <p className="muted" style={{ marginTop: 0 }}>

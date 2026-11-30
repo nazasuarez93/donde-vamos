@@ -5,10 +5,10 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import type { Profile } from '@/lib/types';
 
-export default function ProfileForm({ profile }: { profile: Profile }) {
+export default function ProfileForm({ profile, phone: initialPhone }: { profile: Profile; phone: string | null }) {
   const router = useRouter();
   const [name, setName] = useState(profile.display_name ?? '');
-  const [phone, setPhone] = useState(profile.whatsapp_phone ?? '');
+  const [phone, setPhone] = useState(initialPhone ?? '');
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error' | 'dup'>('idle');
 
   async function onSubmit(e: React.FormEvent) {
@@ -33,7 +33,7 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
         <input className="input" value={name} onChange={(e) => setName(e.target.value)} />
       </label>
       <label className="field">
-        Tu WhatsApp (para el bot)
+        Tu celular (para el bot)
         <input className="input" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Ej: 5492231234567" />
         <span className="muted" style={{ fontWeight: 600 }}>Con código de país y sin el 15. El bot te reconoce por este número.</span>
       </label>

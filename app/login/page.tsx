@@ -20,7 +20,9 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('error') === 'link') {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('modo') === 'crear') setMode('crear');
+    if (params.get('error') === 'link') {
       setError('El link del mail venció o ya se usó. Pedí uno nuevo.');
     }
   }, []);
@@ -38,22 +40,24 @@ export default function LoginPage() {
     setLoading(true);
     const supabase = createClient();
     const cleanEmail = email.trim().toLowerCase();
+    const rawNext = new URLSearchParams(window.location.search).get('next') ?? '/';
+    const next = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
     const callback = `${window.location.origin}/auth/callback`;
     try {
       if (mode === 'ingresar') {
         const { error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
         if (error) throw error;
-        router.replace('/');
+        router.replace(next);
         router.refresh();
       } else if (mode === 'crear') {
         const { data, error } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
-          options: { data: { display_name: name.trim() || undefined }, emailRedirectTo: callback },
+          options: { data: { display_name: name.trim() || undefined }, emailRedirectTo: `${callback}?next=${encodeURIComponent(next)}` },
         });
         if (error) throw error;
         if (data.session) {
-          router.replace('/');
+          router.replace(next);
           router.refresh();
         } else {
           setInfo('Te mandamos un mail para confirmar la cuenta. Abrilo en este mismo dispositivo.');
