@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import Ilus from '@/components/Ilus';
+import { LogoTexto } from '@/components/Ilus';
+import Pini from '@/components/Pini';
+import Icono from '@/components/Icono';
 
 type Mode = 'ingresar' | 'crear' | 'recuperar';
 
@@ -91,8 +93,31 @@ export default function LoginPage() {
 
   return (
     <main className="app" style={{ paddingBottom: 40 }}>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, paddingTop: 28 }}>
-        <Ilus name="logo" alt="Logo de ¿Dónde vamos?" style={{ width: 200, height: 200 }} />
+      <div className="solo-carpinchos" style={{ flexDirection: 'column', alignItems: 'center', gap: 6, paddingTop: 28 }}>
+        <img src="/img/logo.png" alt="Logo de ¿Dónde vamos?" style={{ width: 200, height: 200, margin: '0 auto' }} />
+      </div>
+      <div className="solo-editorial login-bento">
+        <div className="logo-editorial logo-grande">
+          <Pini style={{ width: 120 }} title="Pini" />
+          <h1 style={{ margin: 0 }}>
+            <LogoTexto />
+          </h1>
+        </div>
+        <div className="login-fila">
+          <p className="bento bento-lima lema">
+            Pinneá,
+            <br />
+            Armá,
+            <br />
+            <span className="lema-corchete">[Salí.]</span>
+          </p>
+          <div className="bento bento-lila stickers" aria-hidden="true">
+            <span className="sticker" style={{ background: '#D8E036', transform: 'rotate(-8deg)' }}><Icono name="pin" /></span>
+            <span className="sticker" style={{ transform: 'rotate(6deg)' }}><Icono name="cubiertos" /></span>
+            <span className="sticker" style={{ transform: 'rotate(4deg)' }}><Icono name="entrada" /></span>
+            <span className="sticker" style={{ background: '#D8E036', transform: 'rotate(-6deg)' }}><Icono name="marcador" /></span>
+          </div>
+        </div>
       </div>
 
       <div className="card" style={{ padding: 20, marginTop: 16 }}>

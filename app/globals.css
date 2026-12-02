@@ -299,3 +299,23 @@ html, body { overflow-x: hidden; }
 .edi-saludo { margin: 0; font-size: 15px; font-weight: 500; }
 .edi-saludo a { text-decoration: none; }
 @media (max-width: 340px) { .logo-pill .logo-texto { font-size: 16px; } }
+
+/* Login editorial: grilla bento */
+.login-bento { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
+.logo-grande { width: 100%; padding: 22px 16px 24px; }
+.logo-editorial .pini { color: #341509; }
+.login-fila { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+.bento { margin: 0; border: 1.5px solid #341509; border-radius: 20px; padding: 18px; color: #341509; }
+.bento-lima { background: #d8e036; }
+.bento-lila { background: #c8b6ff; }
+.lema { font-family: var(--font-titulo); font-weight: 800; font-size: 24px; line-height: 1.08; letter-spacing: -0.03em; }
+.lema-corchete { background: #faf7f2; border-radius: 8px; padding: 0 4px; }
+.stickers { display: grid; grid-template-columns: repeat(2, 48px); gap: 10px; justify-content: center; align-content: center; }
+.sticker { width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; background: #faf7f2; border: 4px solid #faf7f2; box-shadow: 0 0 0 2px #341509; display: flex; align-items: center; justify-content: center; color: #341509; }
+.sticker svg { width: 22px; height: 22px; }
+/* En oscuro, el formulario del login va sobre una superficie que se distingue del fondo */
+:root[data-estilo='editorial'][data-theme='dark'] .card { background: #2a1c15; border-color: #6b5248; }
+:root[data-estilo='editorial'][data-theme='dark'] .input,
+:root[data-estilo='editorial'][data-theme='dark'] .select,
+:root[data-estilo='editorial'][data-theme='dark'] .textarea { background: #1a110d; border-color: #6b5248; }
+:root[data-estilo='editorial'][data-theme='dark'] .tabs { background: #1a110d; border-color: #6b5248; }
