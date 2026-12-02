@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BOT_URL } from '@/lib/bot';
+import Ilus from '@/components/Ilus';
 
 export const metadata: Metadata = { title: 'Cómo usar el bot · ¿Dónde vamos?' };
 
@@ -60,7 +61,7 @@ export default function HowToPage() {
     <main className="app" style={{ paddingTop: 12 }}>
       <header className="topbar">
         <Link href="/" className="brand">
-          <img src="/img/logo.png" alt="" />
+          <Ilus name="logo" alt="" />
           <span>¿Dónde vamos?</span>
         </Link>
       </header>
@@ -79,7 +80,7 @@ export default function HowToPage() {
               <h2 style={{ fontSize: 19, marginBottom: 4 }}>{s.title}</h2>
               <p style={{ margin: 0, lineHeight: 1.5 }}>{s.body}</p>
             </div>
-            <img src={s.img} alt="" className="howto-img" />
+            <Ilus name={s.img} alt="" className="howto-img" />
           </li>
         ))}
       </ol>

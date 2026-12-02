@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import type { PlaceStatus } from '@/lib/types';
+import Ilus from '@/components/Ilus';
 
 export default function StatusToggle({ placeId, status, visitedOn }: { placeId: string; status: PlaceStatus; visitedOn: string | null }) {
   const router = useRouter();
@@ -45,7 +46,7 @@ export default function StatusToggle({ placeId, status, visitedOn }: { placeId: 
         <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
       <button type="button" className="btn btn-bloque" disabled={saving} onClick={() => save('fuimos')}>
-        <img src="/icons/corazon.png" alt="" style={{ width: 28, height: 28 }} />
+        <Ilus name="corazon" alt="" style={{ width: 28, height: 28 }} />
         ¡Fuimos!
       </button>
       {error && <p className="error" role="alert">{error}</p>}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import AcceptInvite from '@/components/AcceptInvite';
+import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +18,7 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
   return (
     <main className="app" style={{ paddingTop: 32 }}>
       <div className="empty card" style={{ marginTop: 24 }}>
-        <img src="/img/logo.png" alt="¿Dónde vamos?" style={{ width: 160 }} />
+        <Ilus name="logo" alt="¿Dónde vamos?" style={{ width: 160 }} />
         {invite ? (
           <>
             <h1 style={{ fontSize: 26 }}>Te invitaron a “{invite.group_name}”</h1>

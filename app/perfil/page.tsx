@@ -6,6 +6,7 @@ import SignOutButton from '@/components/SignOutButton';
 import GroupPanel from '@/components/GroupPanel';
 import BotSection from '@/components/BotSection';
 import ThemePicker from '@/components/ThemePicker';
+import StylePicker from '@/components/StylePicker';
 import type { BotStatus } from '@/lib/bot';
 import type { Group } from '@/lib/types';
 
@@ -58,6 +59,11 @@ export default async function ProfilePage() {
       <div className="section">
         <div className="card" style={{ padding: 18 }}>
           <BotSection status={(bot as BotStatus | null) ?? { has_phone: false, linked: false }} />
+        </div>
+      </div>
+      <div className="section">
+        <div className="card" style={{ padding: 18 }}>
+          <StylePicker />
         </div>
       </div>
       <div className="section">

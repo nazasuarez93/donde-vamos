@@ -1,0 +1,33 @@
+/** Íconos de línea del estilo editorial (trazo grueso, color del texto). */
+const PATHS: Record<string, React.ReactNode> = {
+  casa: <><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9.5h12V10" /><path d="M10 19.5v-5h4v5" /></>,
+  mapa: <><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z" /><path d="M9 4.5v13M15 6.5v13" /></>,
+  mas: <path d="M12 5v14M5 12h14" />,
+  marcador: <path d="M7 3.5h10v17l-5-3.6-5 3.6z" />,
+  usuario: <><circle cx="12" cy="8.5" r="3.8" /><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></>,
+  corazon: <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" />,
+  azar: <path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.5 0 2.5-1.3 3.4-3M14.1 10c.9-1.7 1.9-3 3.4-3H20M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5" />,
+  pin: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
+};
+
+export type IconName = keyof typeof PATHS;
+
+export default function Icono({ name, size = 24, className, style }: { name: string; size?: number; className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      style={style}
+    >
+      {PATHS[name]}
+    </svg>
+  );
+}

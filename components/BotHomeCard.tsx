@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { BOT_URL } from '@/lib/bot';
+import Ilus from '@/components/Ilus';
 
 /** Tarjeta del inicio para quien todavía no conectó el bot. */
 export default function BotHomeCard({ hasPhone }: { hasPhone: boolean }) {
   return (
     <div className="card bot-card" style={{ marginTop: 12 }}>
-      <img src="/img/ventana.png" alt="" className="bot-card-img" />
+      <Ilus name="ventana" alt="" className="bot-card-img" />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
         <strong style={{ fontSize: 16 }}>Guardá lugares sin abrir la app</strong>
         <span className="muted" style={{ fontSize: 13 }}>

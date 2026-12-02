@@ -14,6 +14,7 @@ import {
   type PlaceRating,
   type Profile,
 } from '@/lib/types';
+import Ilus from '@/components/Ilus';
 
 type Props = {
   places: Place[];
@@ -83,7 +84,7 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
   if (!places.length) {
     return (
       <div className="empty card" style={{ marginTop: 12 }}>
-        <img src="/img/ventana.png" alt="" />
+        <Ilus name="ventana" alt="" />
         <h2 style={{ fontSize: 22 }}>Todavía no guardaron lugares</h2>
         <p className="muted">
           Mandale al <a href={BOT_URL} target="_blank" rel="noopener noreferrer">bot de Telegram</a> un link de Maps o de Instagram, o
@@ -145,7 +146,7 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
 
       <div className="row" style={{ marginTop: 12, justifyContent: 'center' }}>
         <button type="button" className="btn" onClick={sorprendeme} disabled={!filtered.some((p) => p.status === 'pendiente')}>
-          <img src="/icons/patita.png" alt="" style={{ width: 28, height: 28 }} />
+          <Ilus name="patita" alt="" style={{ width: 28, height: 28 }} />
           Sorprendeme
         </button>
       </div>

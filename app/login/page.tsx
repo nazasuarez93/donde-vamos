@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import Ilus from '@/components/Ilus';
 
 type Mode = 'ingresar' | 'crear' | 'recuperar';
 
@@ -91,7 +92,7 @@ export default function LoginPage() {
   return (
     <main className="app" style={{ paddingBottom: 40 }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, paddingTop: 28 }}>
-        <img src="/img/logo.png" alt="Logo de ¿Dónde vamos?" style={{ width: 200, height: 200 }} />
+        <Ilus name="logo" alt="Logo de ¿Dónde vamos?" style={{ width: 200, height: 200 }} />
       </div>
 
       <div className="card" style={{ padding: 20, marginTop: 16 }}>

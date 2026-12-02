@@ -184,3 +184,107 @@ html, body { overflow-x: hidden; }
 /* Selector de apariencia (Perfil) */
 .tema { display: flex; gap: 2px; padding: 4px; background: var(--crema-2); border: 2px solid var(--borde); border-radius: 999px; }
 .tema .tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
+
+/* =====================================================================
+   Estilo de la app: "editorial" (por defecto) o "carpinchos".
+   Lo marca data-estilo en <html> (ver lib/theme.ts). Las ilustraciones
+   vienen en las dos versiones y acá se muestra la que corresponde.
+   ===================================================================== */
+:root[data-estilo='editorial'] .solo-carpinchos,
+:root:not([data-estilo='editorial']) .solo-editorial { display: none !important; }
+.marca-corchete { white-space: nowrap; }
+
+:root[data-estilo='editorial'] {
+  --rosa: #d8e036;          /* lima ácido */
+  --rosa-borde: #341509;
+  --lila: #c8b6ff;          /* lila pastel */
+  --lila-borde: #341509;
+  --lavanda: #c8b6ff;
+  --violeta: #341509;
+  --violeta-borde: #341509;
+  --rosa-viejo: #341509;
+  --ciruela: #341509;       /* marrón expreso */
+  --ciruela-suave: #6b5248;
+  --menta: #d8e036;
+  --crema: #faf7f2;         /* blanco hueso */
+  --crema-2: #faf7f2;
+  --borde: #341509;
+  --fondo: #f5efe6;         /* crema cálido */
+  --grilla: transparent;
+  --superficie: #faf7f2;
+  --tinta: #341509;
+  --ok-fondo: #eef3c2;
+  --hover-anillo: #f5efe6;
+  --font-titulo: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --sombra: none;
+  --sombra-btn: none;
+}
+:root[data-estilo='editorial'] body { background-image: none; font-weight: 500; }
+:root[data-estilo='editorial'] h1,
+:root[data-estilo='editorial'] h2,
+:root[data-estilo='editorial'] h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+:root[data-estilo='editorial'] :is(.card, .btn, .input, .select, .textarea, .chip, .tabs, .error, .ok, .howto-video) { border-width: 1.5px; }
+:root[data-estilo='editorial'] .card { border-radius: 20px; }
+:root[data-estilo='editorial'] .btn { font-weight: 600; }
+:root[data-estilo='editorial'] .btn:hover { box-shadow: 0 0 0 3px var(--rosa); }
+:root[data-estilo='editorial'] .btn-primario { color: #faf7f2; }
+:root[data-estilo='editorial'] .tab[aria-pressed='true'] { background: var(--ciruela) !important; border-color: var(--ciruela) !important; color: var(--fondo); }
+:root[data-estilo='editorial'] .chip-cat { background: var(--superficie); border-color: var(--ciruela); }
+:root[data-estilo='editorial'] .chip-instagram { background: var(--lila); border-color: var(--lila); }
+:root[data-estilo='editorial'] .place-thumb { background: var(--lila); border: 1.5px solid var(--ciruela); }
+:root[data-estilo='editorial'] .hero-photo { background: var(--lila); border: 1.5px solid var(--ciruela); border-radius: 20px; }
+
+/* Encabezado: título en minúscula y el corchete como recurso de marca */
+:root[data-estilo='editorial'] .saludo-pregunta,
+:root[data-estilo='editorial'] .brand span { text-transform: lowercase; }
+:root[data-estilo='editorial'] .saludo-pregunta { font-size: 28px; }
+:root[data-estilo='editorial'] .marca-corchete { background: var(--lila); color: var(--tinta); border-radius: 8px; padding: 0 4px; }
+:root[data-estilo='editorial'] .marca-corchete::before { content: '['; }
+:root[data-estilo='editorial'] .marca-corchete::after { content: ']'; }
+:root[data-estilo='editorial'] .saludo-logo { width: 58px; height: auto; }
+
+/* Pini en lugar de los carpinchos */
+.pini { display: block; color: var(--ciruela); }
+:root[data-estilo='editorial'] .brand .pini { width: 40px; }
+:root[data-estilo='editorial'] .empty .pini { width: 140px; }
+:root[data-estilo='editorial'] .bot-card-img.pini { width: 72px; }
+
+/* Barra de navegación: píldora flotante marrón */
+:root[data-estilo='editorial'] .bottom-nav {
+  left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+  max-width: 496px; margin: 0 auto; border: none; border-radius: 999px; background: #341509; padding: 8px 6px;
+}
+:root[data-estilo='editorial'] .bottom-nav a { color: #faf7f2; font-weight: 500; }
+:root[data-estilo='editorial'] .bottom-nav a[aria-current='page'] { color: #d8e036; font-weight: 700; }
+:root[data-estilo='editorial'] .bottom-nav .nav-plus { width: 40px; height: 40px; background: #d8e036; border: 2px solid #faf7f2; }
+:root[data-estilo='editorial'] .bottom-nav .nav-plus path { stroke: #341509; }
+
+/* Editorial + modo oscuro */
+:root[data-estilo='editorial'][data-theme='dark'] {
+  --ciruela: #f5efe6;
+  --ciruela-suave: #cdbfb2;
+  --crema: #2a1c15;
+  --crema-2: #241812;
+  --borde: #6b5248;
+  --fondo: #1a110d;
+  --superficie: #241812;
+  --rosa-borde: #d8e036;
+  --lila-borde: #c8b6ff;
+  --violeta: #d8e036;
+  --violeta-borde: #d8e036;
+  --rosa-viejo: #c8b6ff;
+  --ok-fondo: #2f3410;
+  --hover-anillo: #1a110d;
+}
+:root[data-estilo='editorial'][data-theme='dark'] .btn-primario { color: #341509; }
+:root[data-estilo='editorial'][data-theme='dark'] .btn { color: #341509; }
+:root[data-estilo='editorial'][data-theme='dark'] .btn-suave,
+:root[data-estilo='editorial'][data-theme='dark'] .btn-peligro { color: var(--ciruela); }
+:root[data-estilo='editorial'][data-theme='dark'] .tab[aria-pressed='true'] { background: #d8e036 !important; border-color: #d8e036 !important; color: #341509; }
+:root[data-estilo='editorial'][data-theme='dark'] .bottom-nav { background: #2a1c15; border: 1.5px solid #6b5248; }
+:root[data-estilo='editorial'][data-theme='dark'] img[src*='ventana.png'],
+:root[data-estilo='editorial'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
+
+.logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.logo-texto { font-family: var(--font-titulo); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; line-height: 1; color: var(--ciruela); }

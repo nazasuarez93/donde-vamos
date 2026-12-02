@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Ilus from '@/components/Ilus';
 
 type Props = {
   backHref?: string;
@@ -13,10 +14,10 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
     const first = greetName?.trim().split(/\s+/)[0];
     return (
       <header className="topbar topbar-saludo">
-        <img className="saludo-logo" src="/img/logo.png" alt="¿Dónde vamos?" />
+        <Ilus name="logo" className="saludo-logo" alt="¿Dónde vamos?" />
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
-          <h1 className="saludo-pregunta">¿Dónde vamos hoy?</h1>
+          <h1 className="saludo-pregunta">¿Dónde vamos <span className="marca-corchete">hoy?</span></h1>
           {groupName && (
             <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
               con <strong>{groupName}</strong>
@@ -40,7 +41,7 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
         </Link>
       ) : (
         <Link href="/" className="brand">
-          <img src="/img/logo.png" alt="" />
+          <Ilus name="logo" alt="" />
           <span>¿Dónde vamos?</span>
         </Link>
       )}

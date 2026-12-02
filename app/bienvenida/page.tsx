@@ -4,6 +4,7 @@ import CreateGroupForm from '@/components/CreateGroupForm';
 import EnterGroupButton from '@/components/EnterGroupButton';
 import SignOutButton from '@/components/SignOutButton';
 import type { Group } from '@/lib/types';
+import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +20,7 @@ export default async function WelcomePage() {
   return (
     <main className="app" style={{ paddingTop: 24 }}>
       <div style={{ textAlign: 'center' }}>
-        <img src="/img/logo.png" alt="¿Dónde vamos?" style={{ width: 170, margin: '0 auto' }} />
+        <Ilus name="logo" alt="¿Dónde vamos?" style={{ width: 170, margin: '0 auto' }} />
         <h1 style={{ fontSize: 30, margin: '16px 0 6px' }}>¡Hola{profile?.display_name ? `, ${profile.display_name}` : ''}!</h1>
         <p className="muted" style={{ fontSize: 15, margin: 0 }}>
           En ¿Dónde vamos? los lugares se guardan en un grupo: tu pareja, tus amigas, tu familia. Solo quienes están en el grupo los ven.

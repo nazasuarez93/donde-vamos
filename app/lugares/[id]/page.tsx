@@ -11,6 +11,7 @@ import DeletePlace from '@/components/DeletePlace';
 import TagEditor from '@/components/TagEditor';
 import AddToCollection from '@/components/AddToCollection';
 import { CATEGORY_LABEL, SOURCE_LABEL, type Place, type Profile, type Review } from '@/lib/types';
+import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,7 +69,7 @@ export default async function PlacePage({
 
       {sorpresa && (
         <div className="card row" style={{ padding: 12, marginBottom: 12 }}>
-          <img src="/img/saludo.png" alt="" style={{ width: 64 }} />
+          <Ilus name="saludo" alt="" style={{ width: 64 }} />
           <p style={{ margin: 0, fontWeight: 700 }}>¡Sorpresa! Hoy les toca este lugar.</p>
         </div>
       )}
@@ -77,7 +78,7 @@ export default async function PlacePage({
         <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />
       ) : (
         <div className="hero-photo" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-          <img src="/img/pareja.png" alt="" style={{ width: 140, marginBottom: 12 }} />
+          <Ilus name="pareja" alt="" style={{ width: 140, marginBottom: 12 }} />
         </div>
       )}
 

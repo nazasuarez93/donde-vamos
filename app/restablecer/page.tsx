@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import Ilus from '@/components/Ilus';
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -37,7 +38,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="app" style={{ paddingBottom: 40 }}>
       <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 28 }}>
-        <img src="/img/logo.png" alt="Logo de ¿Dónde vamos?" style={{ width: 160, height: 160 }} />
+        <Ilus name="logo" alt="Logo de ¿Dónde vamos?" style={{ width: 160, height: 160 }} />
       </div>
       <div className="card" style={{ padding: 20, marginTop: 16 }}>
         <h1 style={{ fontSize: 24, marginBottom: 14 }}>Elegí tu nueva contraseña</h1>

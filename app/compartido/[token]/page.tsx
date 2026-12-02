@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import Stars from '@/components/Stars';
 import { CATEGORY_LABEL, type CategoryId } from '@/lib/types';
+import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Lugares compartidos · ¿Dónde vamos?', robots: { index: false } };
@@ -31,7 +32,7 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
     return (
       <main className="app">
         <div className="empty card" style={{ marginTop: 48 }}>
-          <img src="/img/ventana.png" alt="" />
+          <Ilus name="ventana" alt="" />
           <h1 style={{ fontSize: 22 }}>Este link ya no está disponible</h1>
           <p className="muted">Puede que lo hayan desactivado. Pedile uno nuevo a quien te lo mandó.</p>
         </div>
@@ -43,7 +44,7 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
     <main className="app" style={{ paddingBottom: 40 }}>
       <header className="topbar">
         <span className="brand">
-          <img src="/img/logo.png" alt="" />
+          <Ilus name="logo" alt="" />
           <span>¿Dónde vamos?</span>
         </span>
       </header>

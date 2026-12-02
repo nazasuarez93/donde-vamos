@@ -4,6 +4,7 @@ import NotMember from '@/components/NotMember';
 import Topbar from '@/components/Topbar';
 import BottomNav from '@/components/BottomNav';
 import NewCollectionForm from '@/components/NewCollectionForm';
+import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +31,7 @@ export default async function CollectionsPage() {
 
       {rows.length === 0 ? (
         <div className="empty card">
-          <img src="/img/saludo.png" alt="" />
+          <Ilus name="saludo" alt="" />
           <p style={{ margin: 0, fontWeight: 700 }}>Todavía no armaron ninguna colección.</p>
         </div>
       ) : (
@@ -41,7 +42,7 @@ export default async function CollectionsPage() {
             return (
               <li key={c.id}>
                 <Link href={`/colecciones/${c.id}`} className="card place-card">
-                  <img src="/icons/hoja.png" alt="" style={{ width: 56, height: 56 }} />
+                  <Ilus name="hoja" alt="" style={{ width: 56, height: 56 }} />
                   <div className="place-info">
                     <h3>{c.name}</h3>
                     <span className="muted">

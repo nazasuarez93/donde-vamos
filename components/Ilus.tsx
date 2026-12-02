@@ -1,0 +1,44 @@
+import Pini from './Pini';
+import Icono from './Icono';
+
+/**
+ * Ilustración que cambia según el estilo de la app.
+ * Renderiza las dos versiones y el CSS muestra la que corresponde
+ * (html[data-estilo="editorial"] o "carpinchos"), así no hay parpadeo.
+ */
+const SRC: Record<string, string> = {
+  logo: '/img/logo.png',
+  ventana: '/img/ventana.png',
+  saludo: '/img/saludo.png',
+  'saludo-transparente': '/img/saludo-transparente.png',
+  pareja: '/img/pareja.png',
+  patita: '/icons/patita.png',
+  corazon: '/icons/corazon.png',
+  hoja: '/icons/hoja.png',
+  casa: '/icons/casa.png',
+  perfil: '/icons/perfil.png',
+};
+// en el estilo editorial, los íconos de carpinchos pasan a íconos de línea
+const ICONO: Record<string, string> = { patita: 'azar', corazon: 'corazon', hoja: 'marcador', casa: 'casa', perfil: 'usuario' };
+
+type Props = { name: keyof typeof SRC | string; alt?: string; className?: string; style?: React.CSSProperties; saluda?: boolean };
+
+export default function Ilus({ name, alt = '', className, style, saluda = true }: Props) {
+  const cls = (extra: string) => [extra, className].filter(Boolean).join(' ');
+  const icono = ICONO[name];
+  return (
+    <>
+      <img src={SRC[name] ?? name} alt={alt} className={cls('solo-carpinchos')} style={style} />
+      {name === 'logo' && typeof style?.width === 'number' && style.width >= 120 ? (
+        <span className={cls('solo-editorial logo-editorial')} style={{ margin: style.margin }}>
+          <Pini saluda={saluda} style={{ width: Math.round(style.width * 0.62) }} />
+          <span className="logo-texto">¿dónde vamos?</span>
+        </span>
+      ) : icono ? (
+        <Icono name={icono} className={cls('solo-editorial')} size={typeof style?.width === 'number' ? Math.round(style.width * 0.8) : 24} />
+      ) : (
+        <Pini saluda={saluda} className={cls('solo-editorial')} style={style} title={alt || undefined} />
+      )}
+    </>
+  );
+}
