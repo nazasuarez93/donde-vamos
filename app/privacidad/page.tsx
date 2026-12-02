@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Ilus from '@/components/Ilus';
+import Ilus, { LogoTexto } from '@/components/Ilus';
 
 export const metadata: Metadata = { title: 'Política de privacidad · ¿Dónde vamos?' };
 
@@ -9,7 +9,8 @@ export default function PrivacyPage() {
       <header className="topbar">
         <span className="brand">
           <Ilus name="logo" alt="" />
-          <span>¿Dónde vamos?</span>
+          <span className="solo-carpinchos">¿Dónde vamos?</span>
+          <LogoTexto className="solo-editorial sobre-lima" />
         </span>
       </header>
       <article className="card" style={{ padding: 22, lineHeight: 1.6 }}>

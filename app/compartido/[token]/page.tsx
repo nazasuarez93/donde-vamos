@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import Stars from '@/components/Stars';
 import { CATEGORY_LABEL, type CategoryId } from '@/lib/types';
-import Ilus from '@/components/Ilus';
+import Ilus, { LogoTexto } from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Lugares compartidos · ¿Dónde vamos?', robots: { index: false } };
@@ -45,7 +45,8 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
       <header className="topbar">
         <span className="brand">
           <Ilus name="logo" alt="" />
-          <span>¿Dónde vamos?</span>
+          <span className="solo-carpinchos">¿Dónde vamos?</span>
+          <LogoTexto className="solo-editorial sobre-lima" />
         </span>
       </header>
       <h1 style={{ fontSize: 28 }}>{shared.title}</h1>

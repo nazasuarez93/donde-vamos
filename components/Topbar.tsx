@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import Ilus from '@/components/Ilus';
+import Ilus, { LogoTexto } from '@/components/Ilus';
+import Pini from '@/components/Pini';
 
 type Props = {
   backHref?: string;
@@ -13,7 +14,8 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
   if (greetName !== undefined && !backHref) {
     const first = greetName?.trim().split(/\s+/)[0];
     return (
-      <header className="topbar topbar-saludo">
+      <>
+      <header className="topbar topbar-saludo solo-carpinchos">
         <Ilus name="logo" className="saludo-logo" alt="¿Dónde vamos?" />
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
@@ -28,6 +30,26 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
           )}
         </div>
       </header>
+      <header className="topbar topbar-edi solo-editorial">
+        <div className="logo-pill">
+          <Pini saluda={false} style={{ width: 34 }} />
+          <h1 style={{ margin: 0 }}>
+            <LogoTexto className="sobre-lima" />
+          </h1>
+        </div>
+        <p className="edi-saludo">
+          {first ? `Hola, ${first}` : '¡Hola!'}
+          {groupName && (
+            <>
+              {' · con '}
+              <Link href="/perfil" title="Cambiar de grupo o invitar">
+                <strong>{groupName}</strong> ▾
+              </Link>
+            </>
+          )}
+        </p>
+      </header>
+      </>
     );
   }
   return (
@@ -42,7 +64,8 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
       ) : (
         <Link href="/" className="brand">
           <Ilus name="logo" alt="" />
-          <span>¿Dónde vamos?</span>
+          <span className="solo-carpinchos">¿Dónde vamos?</span>
+          <LogoTexto className="solo-editorial sobre-lima" />
         </Link>
       )}
       {groupName && (

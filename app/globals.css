@@ -236,8 +236,9 @@ html, body { overflow-x: hidden; }
 :root[data-estilo='editorial'] .hero-photo { background: var(--lila); border: 1.5px solid var(--ciruela); border-radius: 20px; }
 
 /* Encabezado: título en minúscula y el corchete como recurso de marca */
-:root[data-estilo='editorial'] .saludo-pregunta,
-:root[data-estilo='editorial'] .brand span { text-transform: lowercase; }
+:root[data-estilo='editorial'] .saludo-pregunta { text-transform: lowercase; }
+.brand .logo-texto, .brand .logo-texto span { font-size: 18px; }
+.brand .logo-texto { color: var(--ciruela); }
 :root[data-estilo='editorial'] .saludo-pregunta { font-size: 28px; }
 :root[data-estilo='editorial'] .marca-corchete { background: var(--lila); color: var(--tinta); border-radius: 8px; padding: 0 4px; }
 :root[data-estilo='editorial'] .marca-corchete::before { content: '['; }
@@ -286,5 +287,15 @@ html, body { overflow-x: hidden; }
 :root[data-estilo='editorial'][data-theme='dark'] img[src*='ventana.png'],
 :root[data-estilo='editorial'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
 
-.logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.logo-texto { font-family: var(--font-titulo); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; line-height: 1; color: var(--ciruela); }
+/* Logo editorial: [¿DÓNDE VAMOS?] en mayúscula, DÓNDE resaltado */
+.logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 20px; border-radius: 20px; background: #c8b6ff; border: 1.5px solid #341509; }
+.logo-texto { font-family: var(--font-titulo); font-weight: 800; font-size: 26px; letter-spacing: -0.01em; line-height: 1.1; color: #341509; white-space: nowrap; }
+.logo-corchete { font-weight: 500; }
+.logo-donde { background: #d8e036; color: #341509; border-radius: 6px; padding: 0 4px; }
+.logo-texto.sobre-lima .logo-donde { background: #c8b6ff; }
+.logo-pill { display: flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; padding: 5px 16px 5px 8px; border-radius: 999px; background: #d8e036; border: 1.5px solid #341509; }
+.logo-pill .logo-texto { font-size: 19px; }
+.topbar-edi { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 18px; }
+.edi-saludo { margin: 0; font-size: 15px; font-weight: 500; }
+.edi-saludo a { text-decoration: none; }
+@media (max-width: 340px) { .logo-pill .logo-texto { font-size: 16px; } }

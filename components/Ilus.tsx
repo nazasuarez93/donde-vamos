@@ -1,6 +1,15 @@
 import Pini from './Pini';
 import Icono from './Icono';
 
+/** [¿DÓNDE VAMOS?] con DÓNDE resaltado (lima sobre lila; lila sobre lima con la clase sobre-lima). */
+export function LogoTexto({ className }: { className?: string }) {
+  return (
+    <span className={['logo-texto', className].filter(Boolean).join(' ')}>
+      <span className="logo-corchete">[</span>¿<span className="logo-donde">DÓNDE</span> VAMOS?<span className="logo-corchete">]</span>
+    </span>
+  );
+}
+
 /**
  * Ilustración que cambia según el estilo de la app.
  * Renderiza las dos versiones y el CSS muestra la que corresponde
@@ -31,8 +40,8 @@ export default function Ilus({ name, alt = '', className, style, saluda = true }
       <img src={SRC[name] ?? name} alt={alt} className={cls('solo-carpinchos')} style={style} />
       {name === 'logo' && typeof style?.width === 'number' && style.width >= 120 ? (
         <span className={cls('solo-editorial logo-editorial')} style={{ margin: style.margin }}>
-          <Pini saluda={saluda} style={{ width: Math.round(style.width * 0.62) }} />
-          <span className="logo-texto">¿dónde vamos?</span>
+          <Pini saluda={saluda} style={{ width: Math.round(style.width * 0.6) }} />
+          <LogoTexto />
         </span>
       ) : icono ? (
         <Icono name={icono} className={cls('solo-editorial')} size={typeof style?.width === 'number' ? Math.round(style.width * 0.8) : 24} />

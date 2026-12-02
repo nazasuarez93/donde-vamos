@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BOT_URL } from '@/lib/bot';
-import Ilus from '@/components/Ilus';
+import Ilus, { LogoTexto } from '@/components/Ilus';
 
 export const metadata: Metadata = { title: 'Cómo usar el bot · ¿Dónde vamos?' };
 
@@ -62,7 +62,8 @@ export default function HowToPage() {
       <header className="topbar">
         <Link href="/" className="brand">
           <Ilus name="logo" alt="" />
-          <span>¿Dónde vamos?</span>
+          <span className="solo-carpinchos">¿Dónde vamos?</span>
+          <LogoTexto className="solo-editorial sobre-lima" />
         </Link>
       </header>
 
