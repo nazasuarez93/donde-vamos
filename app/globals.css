@@ -137,7 +137,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator { margin-left: auto;
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .row > * { min-width: 0; max-width: 100%; }
 /* Filtros del inicio: en pantallas angostas pasan a dos columnas */
-.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 10px; }
+.filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 /* Red de seguridad: nada puede ensanchar la página más que la pantalla */
 html, body { overflow-x: hidden; }
 .card, .place-info, .section { overflow-wrap: anywhere; }

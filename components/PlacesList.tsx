@@ -131,19 +131,18 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
           <option value="recientes">Recientes</option>
           <option value="puntaje">Puntaje</option>
         </select>
+        {tags.length > 0 && (
+          <>
+            <label className="sr-only" htmlFor="etiqueta">Etiqueta</label>
+            <select id="etiqueta" className="select" value={tag} onChange={(e) => setTag(e.target.value)} style={{ flex: 1 }}>
+              <option value="todas">Etiquetas</option>
+              {tags.map((t) => (
+                <option key={t.id} value={t.id}>#{t.name}</option>
+              ))}
+            </select>
+          </>
+        )}
       </div>
-      {tags.length > 0 && (
-        <div className="row" style={{ marginTop: 10 }}>
-          <label className="sr-only" htmlFor="etiqueta">Etiqueta</label>
-          <select id="etiqueta" className="select" value={tag} onChange={(e) => setTag(e.target.value)} style={{ flex: 1 }}>
-            <option value="todas">Etiquetas</option>
-            {tags.map((t) => (
-              <option key={t.id} value={t.id}>#{t.name}</option>
-            ))}
-          </select>
-        </div>
-      )}
-
       <div className="row" style={{ marginTop: 12, justifyContent: 'center' }}>
         <button type="button" className="btn" onClick={sorprendeme} disabled={!filtered.some((p) => p.status === 'pendiente')}>
           <Ilus name="patita" alt="" style={{ width: 28, height: 28 }} />
