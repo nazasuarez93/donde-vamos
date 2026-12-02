@@ -30,24 +30,22 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
           )}
         </div>
       </header>
-      <header className="topbar topbar-edi solo-editorial">
-        <div className="logo-pill">
-          <Pini saluda={false} style={{ width: 34 }} />
+      <header className="topbar topbar-saludo topbar-edi solo-editorial">
+        <Pini style={{ width: 60 }} className="saludo-pini" />
+        <div className="saludo-textos">
+          <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
           <h1 style={{ margin: 0 }}>
-            <LogoTexto className="sobre-lima" />
+            <LogoTexto className="sobre-lima logo-titulo" />
           </h1>
-        </div>
-        <p className="edi-saludo">
-          {first ? `Hola, ${first}` : '¡Hola!'}
           {groupName && (
-            <>
-              {' · con '}
-              <Link href="/perfil" title="Cambiar de grupo o invitar">
-                <strong>{groupName}</strong> ▾
-              </Link>
-            </>
+            <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
+              con <strong>{groupName}</strong>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </Link>
           )}
-        </p>
+        </div>
       </header>
       </>
     );

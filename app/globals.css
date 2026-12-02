@@ -295,7 +295,10 @@ html, body { overflow-x: hidden; }
 .logo-texto.sobre-lima .logo-donde { background: #c8b6ff; }
 .logo-pill { display: flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; padding: 5px 16px 5px 8px; border-radius: 999px; background: #d8e036; border: 1.5px solid #341509; }
 .logo-pill .logo-texto { font-size: 19px; }
-.topbar-edi { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 18px; }
+.topbar-edi { padding-top: 18px; }
+.saludo-pini { flex-shrink: 0; }
+.logo-titulo { font-size: 24px; color: var(--ciruela); }
+@media (max-width: 350px) { .logo-titulo { font-size: 20px; } }
 .edi-saludo { margin: 0; font-size: 15px; font-weight: 500; }
 .edi-saludo a { text-decoration: none; }
 @media (max-width: 340px) { .logo-pill .logo-texto { font-size: 16px; } }
