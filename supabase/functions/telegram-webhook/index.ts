@@ -490,7 +490,15 @@ async function handle(update: any) {
   }
 
   await tg('sendChatAction', { chat_id: chat, action: 'typing' });
-  const { details, candidates, source, url, category, tags } = await identify(text, bias);
+  // Ciudad donde el grupo guarda más lugares: ayuda cuando mandan solo un perfil de Instagram
+  let ciudad: string | null = null;
+  if (/instagram\.com/i.test(text) && groupId) {
+    const { data: cs } = await db.from('places').select('city').eq('group_id', groupId).not('city', 'is', null).limit(200);
+    const cuenta = new Map<string, number>();
+    for (const r of cs ?? []) cuenta.set(r.city as string, (cuenta.get(r.city as string) ?? 0) + 1);
+    ciudad = [...cuenta.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  }
+  const { details, candidates, source, url, category, tags } = await identify(text, bias, ciudad);
   if (open && (open.status === 'esperando_nombre' || open.status === 'esperando_eleccion')) {
     await db.from('bot_messages').update({ status: 'cancelado' }).eq('id', open.id).in('status', ['esperando_nombre', 'esperando_eleccion']);
   }

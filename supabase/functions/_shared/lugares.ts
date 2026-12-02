@@ -182,6 +182,30 @@ export async function instagramText(url: string) {
   }
 }
 
+/** Sin poder leer Instagram: Claude separa el nombre de la cuenta en palabras (clubmele → "Club Mele"). */
+export async function nameFromUsername(username: string): Promise<string[]> {
+  if (!env('ANTHROPIC_API_KEY')) return [];
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': env('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: env('ANTHROPIC_MODEL') || 'claude-haiku-5-5',
+        max_tokens: 120,
+        system:
+          'Te paso el nombre de usuario de Instagram de un local (bar, café, restaurante, tienda o evento). Devolvé cómo se escribiría probablemente el nombre del local, separando las palabras y sacando sufijos como "ok", "oficial", "ar", "mdp", "bar" solo si sobran. Respondé SOLO con JSON: {"nombres": [string, string]} con hasta 2 variantes, la más probable primero.',
+        messages: [{ role: 'user', content: `@${username.slice(0, 60)}` }],
+      }),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const j = JSON.parse((data.content?.[0]?.text ?? '').match(/\{[\s\S]*\}/)?.[0] ?? '{}');
+    return Array.isArray(j.nombres) ? j.nombres.map(String).filter((n: string) => n.trim().length >= 2).slice(0, 2) : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Le pide a Claude el nombre y la ciudad del lugar a partir del texto de la publicación. */
 export async function extractPlace(text: string, hint: string): Promise<{ name: string; city: string | null } | null> {
   if (!env('ANTHROPIC_API_KEY') || !text) return null;
@@ -259,7 +283,7 @@ const cleanQuery = (text: string) =>
     .trim();
 
 /** Identifica el lugar a partir de un mensaje: link de Maps, de Instagram o nombre + ciudad. */
-export async function identify(text: string, bias?: { lat: number; lng: number }): Promise<Identified> {
+export async function identify(text: string, bias?: { lat: number; lng: number }, ciudad?: string | null): Promise<Identified> {
   const url = text.match(/https?:\/\/\S+/)?.[0] ?? null;
   const category = categoryFrom(text);
   const tags = tagsFrom(text);
@@ -308,13 +332,20 @@ export async function identify(text: string, bias?: { lat: number; lng: number }
       if (id) details = await placeDetails(id);
     }
     if (!details) {
-      const queries = [
-        // Sin datos de la publicación: buscar por el nombre de la cuenta (de.lirio.cafe → "de lirio cafe")
-        username ? [username.replace(/[._]+/g, ' ').trim(), cleanQuery(hint)].filter(Boolean).join(' ') : null,
-        // Publicación que no se pudo leer: usar lo que escribió junto al link (nombre y ciudad)
-        cleanQuery(hint).length >= 3 ? cleanQuery(hint) : null,
-      ].filter((q): q is string => !!q);
-      for (const q of queries) {
+      const nota = cleanQuery(hint);
+      // Si no escribió ciudad junto al link, uso la ciudad donde el grupo guarda más lugares
+      const lugar = nota || ciudad || '';
+      const conCiudad = (q: string) => [q, lugar].filter(Boolean).join(' ');
+      const queries: string[] = [];
+      if (username) {
+        // de.lirio.cafe → "de lirio cafe"
+        queries.push(conCiudad(username.replace(/[._]+/g, ' ').trim()));
+        // clubmele → "Club Mele" (Instagram no deja leer el perfil desde el servidor)
+        for (const n of await nameFromUsername(username)) queries.push(conCiudad(n));
+      }
+      // Publicación que no se pudo leer: usar lo que escribió junto al link (nombre y ciudad)
+      if (nota.length >= 3) queries.push(nota);
+      for (const q of Array.from(new Set(queries))) {
         const r = await resolve(q);
         if (r.details || r.candidates) return { details: r.details, candidates: r.candidates, source, url, category, tags };
       }
