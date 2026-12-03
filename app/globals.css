@@ -766,7 +766,7 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 @keyframes cargando-aparece { from { opacity: 0; } to { opacity: 1; } }
 .cargando-cabecera { display: flex; align-items: center; gap: 12px; padding: 22px 0 14px; }
 .cargando-textos { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
-.cargando-pin { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0 10px; }
+.cargando-pin { min-height: calc(100dvh - 180px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .cargando-texto { font-size: 14px; font-weight: 600; color: var(--ciruela-suave); }
 .cargando-lista { display: flex; flex-direction: column; gap: 12px; }
 .cargando-tarjeta { display: flex; gap: 12px; padding: 10px; align-items: center; }
