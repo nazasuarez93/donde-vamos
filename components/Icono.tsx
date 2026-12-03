@@ -15,6 +15,16 @@ const PATHS: Record<string, React.ReactNode> = {
   reloj: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
   grupo: <><circle cx="9" cy="9" r="3.2" /><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0" /><circle cx="16.5" cy="8.5" r="2.6" /><path d="M15.5 14.2a4.6 4.6 0 0 1 5 5.3" /></>,
   compartir: <><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.9l7.6-4.2M8.2 13.1l7.6 4.2" /></>,
+  chev: <path d="M9 6l6 6-6 6" />,
+  bot: <><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" /><path d="M9 13l12-9" /></>,
+  paleta: <><circle cx="12" cy="12" r="8.5" /><circle cx="8.5" cy="10" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="15.5" cy="10" r="1.2" /><path d="M12 20.5c-1.5 0-2-1-2-2s1-1.5 2-1.5h2.5a3.5 3.5 0 0 0 3.5-3.5" /></>,
+  lapiz: <path d="M4 20h4L19 9l-4-4L4 16z" />,
+  enlace: <><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1" /><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1" /></>,
+  copiar: <><rect x="8" y="8" width="12" height="12" rx="3" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>,
+  salir: <><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" /><path d="M10 16l-4-4 4-4M6 12h10" /></>,
+  ayuda: <><circle cx="12" cy="12" r="8.5" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  corona: <path d="M4 18h16l-1.5-9-4.5 4-2-6-2 6-4.5-4z" />,
   pin: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
 };
 

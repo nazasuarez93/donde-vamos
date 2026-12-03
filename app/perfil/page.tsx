@@ -1,14 +1,13 @@
 import { getSession } from '@/lib/session';
 import Topbar from '@/components/Topbar';
 import BottomNav from '@/components/BottomNav';
-import ProfileForm from '@/components/ProfileForm';
 import SignOutButton from '@/components/SignOutButton';
-import GroupPanel from '@/components/GroupPanel';
-import BotSection from '@/components/BotSection';
-import ThemePicker from '@/components/ThemePicker';
-import StylePicker from '@/components/StylePicker';
+import Fila from '@/components/Fila';
+import Icono from '@/components/Icono';
+import Link from 'next/link';
 import type { BotStatus } from '@/lib/bot';
 import type { Group } from '@/lib/types';
+import EstiloResumen from '@/components/EstiloResumen';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,65 +15,74 @@ export default async function ProfilePage() {
   const { supabase, user, profile, group } = await getSession();
   if (!profile || !group) return null;
 
-  const [{ data: myGroups }, { data: memberRows }, { data: invite }, { data: phone }, { data: bot }] = await Promise.all([
-    supabase.from('group_members').select('joined_at, groups(id, name)').eq('user_id', user.id).order('joined_at'),
-    supabase.from('group_members').select('user_id, role, joined_at').eq('group_id', group.id).order('joined_at'),
-    supabase
-      .from('group_invites')
-      .select('token')
-      .eq('group_id', group.id)
-      .eq('is_active', true)
-      .gt('expires_at', new Date().toISOString())
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle(),
-    supabase.rpc('my_phone'),
+  const [{ data: myGroups }, { data: bot }] = await Promise.all([
+    supabase.from('group_members').select('role, joined_at, groups(id, name)').eq('user_id', user.id).order('joined_at'),
     supabase.rpc('my_bot_status'),
   ]);
-
-  const ids = (memberRows ?? []).map((m) => m.user_id);
-  const { data: people } = ids.length ? await supabase.from('profiles').select('id, display_name').in('id', ids) : { data: [] };
-  const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name ?? 'Sin nombre']));
-  const members = (memberRows ?? []).map((m) => ({
-    id: m.user_id,
-    name: nameOf.get(m.user_id) ?? 'Sin nombre',
-    role: m.role as 'admin' | 'miembro',
-    isMe: m.user_id === user.id,
-  }));
-  const groups = (myGroups ?? [])
-    .map((r) => (Array.isArray(r.groups) ? r.groups[0] : r.groups) as Group | null)
-    .filter((g): g is Group => Boolean(g));
-  const isAdmin = members.some((m) => m.isMe && m.role === 'admin');
+  const grupos = (myGroups ?? [])
+    .map((r) => ({ role: r.role as string, g: (Array.isArray(r.groups) ? r.groups[0] : r.groups) as Group | null }))
+    .filter((x): x is { role: string; g: Group } => Boolean(x.g));
+  const { data: cuentas } = grupos.length
+    ? await supabase.from('group_members').select('group_id').in('group_id', grupos.map((x) => x.g.id))
+    : { data: [] };
+  const cuantos = new Map<string, number>();
+  for (const c of cuentas ?? []) cuantos.set(c.group_id, (cuantos.get(c.group_id) ?? 0) + 1);
+  const status = (bot as BotStatus | null) ?? { has_phone: false, linked: false };
+  const nombre = profile.display_name || 'Sin nombre';
+  const iniciales = nombre.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const colores = ['var(--menta)', 'var(--lila)', 'var(--rosa)'];
 
   return (
     <main className="app">
-      <Topbar seccion="Perfil" titulo={['todo sobre', 'vos']} bajada={user.email ?? undefined} />
+      <Topbar seccion="Perfil" titulo={['todo sobre', 'vos']} />
 
-      <div className="card" style={{ padding: 18 }}>
-        <GroupPanel group={group} groups={groups} members={members} isAdmin={isAdmin} inviteToken={invite?.token ?? null} />
-      </div>
+      <Link href="/perfil/datos" className="perfil-yo" aria-label="Editar mis datos">
+        <span className="perfil-av">{iniciales}</span>
+        <span className="perfil-yo-txt">
+          <b>{nombre}</b>
+          <small>{user.email}</small>
+        </span>
+        <span className="boton-circulo" aria-hidden="true"><Icono name="lapiz" size={17} /></span>
+      </Link>
 
-      <div className="section">
-        <div className="card" style={{ padding: 18 }}>
-          <BotSection status={(bot as BotStatus | null) ?? { has_phone: false, linked: false }} />
+      <section className="section">
+        <h2 className="lista-titulo">Mis grupos</h2>
+        <div className="lista-ajustes">
+          {grupos.map(({ g, role }, i) => {
+            const n = cuantos.get(g.id) ?? 1;
+            const activo = g.id === group.id;
+            return (
+              <Fila
+                key={g.id}
+                href={activo ? '/perfil/grupo' : `/perfil/grupo?id=${g.id}`}
+                icono="grupo"
+                fondo={colores[i % 3]}
+                titulo={g.name}
+                sub={`${n} ${n === 1 ? 'integrante' : 'integrantes'}${role === 'admin' ? ' · admin' : ''}`}
+                derecha={activo ? <span className="chip chip-pendiente">Activo</span> : null}
+              />
+            );
+          })}
+          <Fila href="/perfil/grupo/nuevo" icono="mas" titulo="Crear o sumarme a un grupo" />
         </div>
-      </div>
-      <div className="section">
-        <div className="card" style={{ padding: 18 }}>
-          <StylePicker />
+      </section>
+
+      <section className="section">
+        <h2 className="lista-titulo">App</h2>
+        <div className="lista-ajustes">
+          <Fila
+            href="/perfil/bot"
+            icono="bot"
+            fondo="var(--lila)"
+            titulo="Bot de Telegram"
+            sub="@dondevamosbot"
+            derecha={<span className={`chip ${status.linked ? 'chip-fuimos' : 'chip-instagram'}`}>{status.linked ? 'Conectado' : 'Sin conectar'}</span>}
+          />
+          <Fila href="/perfil/apariencia" icono="paleta" titulo="Apariencia" sub={null} derecha={<EstiloResumen />} />
         </div>
-      </div>
-      <div className="section">
-        <div className="card" style={{ padding: 18 }}>
-          <ThemePicker />
-        </div>
-      </div>
-      <div className="section">
-        <div className="card" style={{ padding: 18 }}>
-          <ProfileForm profile={profile} phone={(phone as string | null) ?? null} />
-        </div>
-      </div>
-      <div className="section">
+      </section>
+
+      <div className="section perfil-salir">
         <SignOutButton />
       </div>
       <BottomNav active="perfil" />

@@ -16,7 +16,7 @@ export default function BotHomeCard({ hasPhone }: { hasPhone: boolean }) {
           {hasPhone ? (
             <a className="btn btn-chico btn-primario" href={BOT_URL} target="_blank" rel="noreferrer">Abrir el bot</a>
           ) : (
-            <Link className="btn btn-chico btn-primario" href="/perfil#bot">Conectar el bot</Link>
+            <Link className="btn btn-chico btn-primario" href="/perfil/bot">Conectar el bot</Link>
           )}
           <Link className="btn btn-chico btn-suave" href="/como-usar">¿Cómo funciona?</Link>
         </div>

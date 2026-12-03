@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { applyEstilo, ESTILO_KEY, leerEstilo, type EstiloPref } from '@/lib/theme';
-import Pini from './Pini';
 
 export default function StylePicker() {
   const [estilo, setEstilo] = useState<EstiloPref>('fresca');
@@ -19,19 +18,22 @@ export default function StylePicker() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <h2 style={{ fontSize: 20 }}>Estilo de la app</h2>
-      <div className="tema" role="group" aria-label="Estilo de la app">
-        <button type="button" className="tab" aria-pressed={estilo === 'fresca'} onClick={() => choose('fresca')}>
-          <Pini saluda={false} style={{ width: 22 }} />
-          Fresco
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <h2 style={{ fontSize: 17 }}>Estilo</h2>
+      <div className="estilos" role="group" aria-label="Estilo de la app">
+        <button type="button" className="estilo-op" aria-pressed={estilo === 'fresca'} onClick={() => choose('fresca')}>
+          <span className="estilo-mini estilo-mini-fresco" aria-hidden="true">
+            <i /><i /><i /><i />
+          </span>
+          <span className="estilo-nombre">Fresco</span>
         </button>
-        <button type="button" className="tab" aria-pressed={estilo === 'carpinchos'} onClick={() => choose('carpinchos')}>
-          <img src="/img/logo.png" alt="" style={{ width: 24, height: 24 }} />
-          Carpinchos
+        <button type="button" className="estilo-op" aria-pressed={estilo === 'carpinchos'} onClick={() => choose('carpinchos')}>
+          <span className="estilo-mini estilo-mini-carpi" aria-hidden="true">
+            <i /><i /><i /><i />
+          </span>
+          <span className="estilo-nombre">Carpinchos</span>
         </button>
       </div>
-      <p className="muted" style={{ margin: 0 }}>Cambia cómo se ve la app. Se guarda en este dispositivo.</p>
     </div>
   );
 }
