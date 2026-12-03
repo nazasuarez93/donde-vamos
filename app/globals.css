@@ -1076,3 +1076,13 @@ details[open] > .desplegable::after { transform: rotate(-135deg); margin-bottom:
 .integrante-item { list-style: none; }
 .integrante-mas { margin-left: 6px; font-size: 20px; line-height: 1; }
 .integrante-acciones { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 14px 12px 64px; }
+/* Inicio: próximo plan destacado (opción B4) + título de lugares */
+.titulo-seccion { border-top: none; margin: 30px 0 10px; padding-top: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; text-transform: none; color: var(--ciruela); }
+.titulo-cuenta { color: var(--ciruela-suave); font-weight: 600; }
+.proximo-plan { margin-top: 14px; padding: 16px; border-radius: 24px; background: linear-gradient(135deg, #c4dfb2, #a9cee8); }
+.proximo-kicker { margin: 0; font-size: 12px !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #141414; }
+.proximo-plan .row > a.muted { color: #141414 !important; opacity: .72; }
+.proximo-plan .evento-card { background: rgba(255, 255, 255, .92); border: none; box-shadow: none; }
+:root[data-theme='dark'] .proximo-plan { background: linear-gradient(135deg, #3c5233, #2c4a5e); }
+:root[data-theme='dark'] .proximo-kicker, :root[data-theme='dark'] .proximo-plan .row > a.muted { color: #f1f2f4 !important; }
+:root[data-theme='dark'] .proximo-plan .evento-card { background: rgba(20, 20, 20, .55); }

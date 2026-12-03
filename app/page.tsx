@@ -60,13 +60,13 @@ export default async function HomePage() {
       {proximo && (
         <section className="proximo-plan" aria-label="Próximo plan">
           <div className="row spread" style={{ marginBottom: 8 }}>
-            <h2 style={{ fontSize: 16, margin: 0 }}>Próximo plan</h2>
+            <h2 className="proximo-kicker">Próximo plan</h2>
             <Link href="/calendario" className="muted" style={{ textDecoration: 'none' }}>Ver calendario</Link>
           </div>
           <EventCard ev={proximo} meId={user.id} nombres={nombres} />
         </section>
       )}
-      <h2 className="titulo-seccion">Lugares del grupo</h2>
+      <h2 className="titulo-seccion">Lugares del grupo <span className="titulo-cuenta">· {lugares.length}</span></h2>
       <PlacesList
         places={(placesRes.data ?? []) as Place[]}
         ratings={(ratingsRes.data ?? []) as PlaceRating[]}
