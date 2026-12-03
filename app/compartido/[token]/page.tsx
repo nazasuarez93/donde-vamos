@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import Stars from '@/components/Stars';
 import { CATEGORY_LABEL, type CategoryId } from '@/lib/types';
 import Ilus, { LogoTexto } from '@/components/Ilus';
+import ThumbPinPin from '@/components/ThumbPinPin';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Lugares compartidos · ¿Dónde vamos?', robots: { index: false } };
@@ -62,7 +63,7 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
               : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.address, p.city].filter(Boolean).join(', '))}`);
           return (
             <li key={p.id} className="card place-card">
-              {p.photo_url ? <img className="place-thumb" src={p.photo_url} alt="" /> : <div className="place-thumb" />}
+              {p.photo_url ? <img className="place-thumb" src={p.photo_url} alt="" /> : <ThumbPinPin fuimos={p.status === 'fuimos'} semilla={p.name.length} />}
               <div className="place-info">
                 <h3>{p.name}</h3>
                 <span className="muted">{[p.address, p.city].filter(Boolean).join(' · ') || 'Sin dirección'}</span>

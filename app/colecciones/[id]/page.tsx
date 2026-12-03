@@ -7,6 +7,7 @@ import BottomNav from '@/components/BottomNav';
 import ShareLink from '@/components/ShareLink';
 import DeleteCollection from '@/components/DeleteCollection';
 import { CATEGORY_LABEL, type Place } from '@/lib/types';
+import ThumbPinPin from '@/components/ThumbPinPin';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +49,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
             {places.map((p) => (
               <li key={p.id}>
                 <Link href={`/lugares/${p.id}`} className="card place-card">
-                  {p.photo_url ? <img className="place-thumb" src={p.photo_url} alt="" /> : <div className="place-thumb" />}
+                  {p.photo_url ? <img className="place-thumb" src={p.photo_url} alt="" /> : <ThumbPinPin fuimos={p.status === 'fuimos'} semilla={p.name.length} />}
                   <div className="place-info">
                     <h3>{p.name}</h3>
                     <span className="muted">{[p.address, p.city].filter(Boolean).join(' · ') || 'Sin dirección'}</span>

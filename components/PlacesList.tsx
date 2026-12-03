@@ -17,6 +17,7 @@ import {
 import Ilus from '@/components/Ilus';
 import Icono from '@/components/Icono';
 import { pinpin } from '@/components/PinPinReaccion';
+import ThumbPinPin from './ThumbPinPin';
 
 type Props = {
   places: Place[];
@@ -209,7 +210,7 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
                   {p.photo_url ? (
                     <img className="place-thumb" src={p.photo_url} alt="" />
                   ) : (
-                    <div className="place-thumb" style={{ background: p.status === 'fuimos' ? 'var(--lila)' : 'var(--rosa)' }} />
+                    <ThumbPinPin fuimos={p.status === 'fuimos'} semilla={p.name.length} style={{ background: p.status === 'fuimos' ? 'var(--lila)' : 'var(--rosa)' }} />
                   )}
                   <div className="place-info">
                     <h3>{p.name}</h3>
