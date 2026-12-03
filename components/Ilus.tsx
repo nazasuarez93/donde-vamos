@@ -1,11 +1,11 @@
 import Pini from './Pini';
 import Icono from './Icono';
 
-/** ¿dónde vamos? en minúscula, con "vamos" resaltado en lima suave. */
+/** [¿DÓNDE VAMOS?] en mayúscula, con DÓNDE resaltado. */
 export function LogoTexto({ className }: { className?: string }) {
   return (
     <span className={['logo-texto', className].filter(Boolean).join(' ')}>
-      ¿dónde <span className="logo-donde">vamos</span>?
+      <span className="logo-corchete">[</span>¿<span className="logo-donde">DÓNDE</span> VAMOS?<span className="logo-corchete">]</span>
     </span>
   );
 }

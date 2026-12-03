@@ -299,8 +299,12 @@ html, body { overflow-x: hidden; }
 
 /* Logo: ¿dónde vamos? con "vamos" resaltado */
 .logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 20px; border-radius: 28px; background: #cde3b6; }
-.logo-texto { font-family: var(--font-titulo); font-weight: 700; font-size: 28px; letter-spacing: -0.03em; line-height: 1.1; color: #141414; white-space: nowrap; }
-.logo-donde { background: #e8ef9e; color: #141414; border-radius: 8px; padding: 0 5px; }
+.logo-texto { font-family: var(--font-titulo); font-weight: 800; font-size: 26px; letter-spacing: -0.01em; line-height: 1.1; color: #141414; white-space: nowrap; }
+.logo-corchete { font-weight: 500; }
+.logo-donde { background: #e8ef9e; color: #141414; border-radius: 6px; padding: 0 4px; }
+.topbar-edi { padding-top: 18px; }
+.logo-titulo .logo-donde, .brand .logo-donde { background: #e8ef9e; }
+@media (max-width: 350px) { .logo-titulo { font-size: 20px; } }
 .logo-titulo { font-size: 24px; color: var(--ciruela); }
 .saludo-pini { flex-shrink: 0; }
 
@@ -349,3 +353,5 @@ html, body { overflow-x: hidden; }
 :root[data-estilo='fresca'][data-theme='dark'] img[src*='ventana.png'],
 :root[data-estilo='fresca'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
 :root[data-estilo='fresca'] .bot-card .muted, :root[data-estilo='fresca'] .bot-card p { color: #3d4046; }
+:root[data-estilo='fresca'][data-theme='dark'] .logo-titulo { color: var(--ciruela); }
+:root[data-estilo='fresca'] .saludo-hola { font-weight: 500; color: var(--ciruela-suave); }
