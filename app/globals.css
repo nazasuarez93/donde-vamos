@@ -1105,3 +1105,22 @@ input[type='checkbox'] { accent-color: var(--ciruela); }
 :root[data-estilo='fresca'] .bottom-nav a:hover { color: #ffffff; }
 :root[data-estilo='fresca'] .bottom-nav a[aria-current='page'],
 :root[data-estilo='fresca'][data-theme='dark'] .bottom-nav a[aria-current='page'] { background: #e8ec9b; color: #141414; }
+/* Sorprendeme: Pin Pin a pantalla completa y vuelve a su lugar */
+.sorpresa-pantalla { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--fondo, #fff); animation: sp-entra .35s ease-out both; overflow: hidden; }
+.sorpresa-pantalla[data-fase='vuela'] { animation: none; background: transparent; transition: background .6s ease .15s; pointer-events: none; }
+.sorpresa-pantalla-txt { margin: 0; text-align: center; font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--ciruela); animation: sp-texto .5s .25s cubic-bezier(.2,.9,.3,1.3) both; padding: 0 24px; }
+.sorpresa-pantalla[data-fase='vuela'] .sorpresa-pantalla-txt, .sorpresa-pantalla[data-fase='vuela'] .sorpresa-pantalla-confeti { animation: none; opacity: 0; transition: opacity .2s; }
+.sorpresa-pantalla-pin { width: min(62vw, 260px); transform-origin: center; transition: transform .75s cubic-bezier(.6,0,.25,1); }
+.sorpresa-pantalla-pop { animation: sp-pin .6s cubic-bezier(.2,.9,.3,1.4) both; }
+.sorpresa-pantalla-confeti { position: absolute; inset: 0; pointer-events: none; }
+.sorpresa-pantalla-confeti i { position: absolute; top: -20px; left: calc(var(--i) * 3.6%); width: 9px; height: 14px; border-radius: 3px; background: #e8ec9b; animation: sp-cae 1.8s calc(var(--i) * 45ms) ease-in both; }
+.sorpresa-pantalla-confeti i:nth-child(3n) { background: #a9cee8; }
+.sorpresa-pantalla-confeti i:nth-child(3n+1) { background: #c4dfb2; }
+.sorpresa-pantalla-confeti i:nth-child(4n) { width: 7px; height: 7px; border-radius: 50%; }
+/* Mientras Pin Pin está grande, el del cartel espera escondido */
+.sorpresa-intro .sorpresa .pini { visibility: hidden; }
+.sorpresa-intro .bottom-nav, .sorpresa-intro .ayudante { opacity: 0; }
+@keyframes sp-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-texto { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes sp-pin { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 70% { transform: scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes sp-cae { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(540deg); opacity: .8; } }

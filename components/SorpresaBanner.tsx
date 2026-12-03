@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icono from '@/components/Icono';
 import Ilus from '@/components/Ilus';
+import SorpresaIntro from '@/components/SorpresaIntro';
 import type { CategoryId } from '@/lib/types';
 
 const FRASE: Record<CategoryId, [string, string]> = {
@@ -15,6 +16,8 @@ const FRASE: Record<CategoryId, [string, string]> = {
 export default function SorpresaBanner({ placeId, nombre, categoria }: { placeId: string; nombre: string; categoria: CategoryId | null }) {
   const dice = categoria ? FRASE[categoria] : (['¡este!', '¡vamos!'] as [string, string]);
   return (
+    <>
+    <SorpresaIntro key={placeId} nombre={nombre} />
     <section className="sorpresa" aria-label="Lugar elegido por Sorprendeme">
       <span className="sorpresa-confeti" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => (
@@ -40,5 +43,6 @@ export default function SorpresaBanner({ placeId, nombre, categoria }: { placeId
         </a>
       </div>
     </section>
+    </>
   );
 }
