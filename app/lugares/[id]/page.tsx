@@ -12,6 +12,7 @@ import TagEditor from '@/components/TagEditor';
 import AddToCollection from '@/components/AddToCollection';
 import { CATEGORY_LABEL, SOURCE_LABEL, type Place, type Profile, type Review } from '@/lib/types';
 import Ilus from '@/components/Ilus';
+import SorpresaBanner from '@/components/SorpresaBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,12 +68,7 @@ export default async function PlacePage({
     <main className="app">
       <Topbar backHref="/" backLabel="Lugares" />
 
-      {sorpresa && (
-        <div className="card row" style={{ padding: 12, marginBottom: 12 }}>
-          <Ilus name="saludo" alt="" style={{ width: 64 }} accion="baila" dice={['¡sorpresa!', '¡a este!']} />
-          <p style={{ margin: 0, fontWeight: 700 }}>¡Sorpresa! Hoy les toca este lugar.</p>
-        </div>
-      )}
+      {sorpresa && <SorpresaBanner placeId={place.id} nombre={place.name} categoria={place.category_id} />}
 
       {place.photo_url ? (
         <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />
