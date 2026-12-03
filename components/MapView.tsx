@@ -29,22 +29,24 @@ const COLOR: Record<CategoryId, string> = {
 };
 
 const PIN_FRESCO = {
-  pendiente: renderToStaticMarkup(<Pini style={{ width: 40 }} />),
+  come: renderToStaticMarkup(<Pini accion="come" dice={['ñam', '¡acá!']} style={{ width: 40 }} />),
+  baila: renderToStaticMarkup(<Pini accion="baila" dice={['♪', '¡vamos!']} style={{ width: 40 }} />),
   fuimos: renderToStaticMarkup(<Pini estado="visited" style={{ width: 40 }} />),
 };
 
-function iconFresco(fuimos: boolean, i = 0) {
+function iconFresco(cat: CategoryId | null, fuimos: boolean, i = 0) {
+  const tipo = fuimos ? 'fuimos' : cat === 'evento' ? 'baila' : 'come';
   return L.divIcon({
     className: 'pp-marcador',
     iconSize: [40, 44],
     iconAnchor: [20, 40],
     popupAnchor: [0, -38],
-    html: `<span style="--pp-d:-${(i * 3.7) % 11}s;display:block">${PIN_FRESCO[fuimos ? 'fuimos' : 'pendiente'].replace(/--pp-d:[^;"]*;?/, '')}</span>`,
+    html: `<span style="--pp-d:-${(i * 3.7) % 11}s;display:block">${PIN_FRESCO[tipo].replace(/--pp-d:[^;"]*;?/, '')}</span>`,
   });
 }
 
 function icon(cat: CategoryId | null, fuimos: boolean, i = 0) {
-  if (typeof document !== 'undefined' && document.documentElement.dataset.estilo !== 'carpinchos') return iconFresco(fuimos, i);
+  if (typeof document !== 'undefined' && document.documentElement.dataset.estilo !== 'carpinchos') return iconFresco(cat, fuimos, i);
   const fill = cat ? COLOR[cat] : '#FFFFFF';
   return L.divIcon({
     className: '',

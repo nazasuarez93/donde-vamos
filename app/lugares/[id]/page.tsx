@@ -69,7 +69,7 @@ export default async function PlacePage({
 
       {sorpresa && (
         <div className="card row" style={{ padding: 12, marginBottom: 12 }}>
-          <Ilus name="saludo" alt="" style={{ width: 64 }} />
+          <Ilus name="saludo" alt="" style={{ width: 64 }} accion="baila" dice={['¡sorpresa!', '¡a este!']} />
           <p style={{ margin: 0, fontWeight: 700 }}>¡Sorpresa! Hoy les toca este lugar.</p>
         </div>
       )}
@@ -78,7 +78,20 @@ export default async function PlacePage({
         <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />
       ) : (
         <div className="hero-photo" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-          <Ilus name="pareja" alt="" style={{ width: 140, marginBottom: 12 }} />
+          <Ilus
+            name="pareja"
+            alt=""
+            style={{ width: 140, marginBottom: 12 }}
+            accion={place.category_id === 'evento' ? 'baila' : 'come'}
+            dice={
+              place.status === 'fuimos'
+                ? place.category_id === 'evento' ? ['♪ ♫', '¡qué noche!'] : ['ñam ñam', '¡qué rico estuvo!']
+                : place.category_id === 'evento' ? ['♪', '¡vamos!']
+                : place.category_id === 'desayuno' ? ['¿un café?', '¡medialunas!']
+                : place.category_id === 'merienda' ? ['ñam ñam', '¿merendamos?']
+                : ['ñam ñam', '¡tengo hambre!']
+            }
+          />
         </div>
       )}
 

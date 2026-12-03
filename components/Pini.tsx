@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 /**
  * Pin Pin, la mascota del estilo fresco: un pin de mapa negro con la cara en un círculo
  * blanco, una órbita pastel con estrella y un bracito con tenedor.
@@ -5,6 +8,21 @@
  * estrella) y visited (gris, con un tilde en la cara). Las animaciones están en globals.css.
  */
 export type PinPinEstado = 'idle' | 'selected' | 'visited';
+export type PinPinAccion = 'llama' | 'busca' | 'come' | 'baila' | 'marca' | 'saluda';
+
+/** Qué hace Pin Pin en cada pantalla, si no se le indica otra cosa. */
+function porPagina(ruta: string | null): { accion: PinPinAccion; dice: [string, string] } {
+  const r = ruta ?? '';
+  if (/^\/(login|unirse|bienvenida|restablecer)/.test(r)) return { accion: 'llama', dice: ['toc toc', '¡ey!'] };
+  if (r === '/') return { accion: 'busca', dice: ['¿qué hay?', '¡mirá!'] };
+  if (r.startsWith('/mapa')) return { accion: 'marca', dice: ['¡acá!', '¡vamos!'] };
+  if (r.startsWith('/lugares/nuevo')) return { accion: 'marca', dice: ['¡pinneá!', '¡acá!'] };
+  if (r.startsWith('/lugares/')) return { accion: 'come', dice: ['ñam ñam', '¡rico!'] };
+  if (r.startsWith('/colecciones') || r.startsWith('/compartido')) return { accion: 'busca', dice: ['¿un viaje?', '¡armemos!'] };
+  if (r.startsWith('/perfil')) return { accion: 'saluda', dice: ['¡hola!', '¡sos vos!'] };
+  if (r.startsWith('/como-usar')) return { accion: 'llama', dice: ['toc toc', '¡escribime!'] };
+  return { accion: 'saluda', dice: ['¡hola!', '¡ey!'] };
+}
 type Props = {
   /** Se mantiene por compatibilidad; Pin Pin siempre sostiene el tenedor. */
   saluda?: boolean;
@@ -18,9 +36,22 @@ type Props = {
   retraso?: number;
   /** Sin acciones (solo flota). */
   quieto?: boolean;
+  /** Acción que repite cada tanto (si no, depende de la pantalla). */
+  accion?: PinPinAccion;
+  /** Los dos globitos de la acción. */
+  dice?: [string, string];
 };
 
 const CICLO = 11;
+const DICE: Record<PinPinAccion, [string, string]> = {
+  llama: ['toc toc', '¡ey!'],
+  busca: ['¿qué hay?', '¡mirá!'],
+  come: ['ñam ñam', '¡rico!'],
+  baila: ['♪', '♫ ♪'],
+  marca: ['¡acá!', '¡vamos!'],
+  saluda: ['¡hola!', '¡ey!'],
+};
+const ancho = (t: string) => Math.max(40, Math.round(t.length * 8.4 + 24));
 function desfase(semilla: string) {
   let h = 0;
   for (let i = 0; i < semilla.length; i++) h = (h * 31 + semilla.charCodeAt(i)) % 997;
@@ -39,7 +70,11 @@ const Destello = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   />
 );
 
-export default function Pini({ estado = 'idle', cara, className, style, title, retraso, quieto }: Props) {
+export default function Pini({ estado = 'idle', cara, className, style, title, retraso, quieto, accion, dice }: Props) {
+  const ruta = usePathname();
+  const pag = porPagina(ruta);
+  const acc = accion ?? pag.accion;
+  const [d1, d2] = dice ?? (accion ? DICE[accion] : pag.dice);
   const d = retraso ?? desfase(`${className ?? ''}${style?.width ?? ''}${cara ?? ''}`);
   const visitado = cara === 'tilde' || (!cara && estado === 'visited');
   const celebra = cara === 'celebra';
@@ -50,6 +85,7 @@ export default function Pini({ estado = 'idle', cara, className, style, title, r
       className={['pini', 'pinpin', className].filter(Boolean).join(' ')}
       data-estado={estado}
       data-quieto={quieto ? '' : undefined}
+      data-accion={acc}
       style={{ height: 'auto', overflow: 'visible', ['--pp-d' as string]: `-${d}s`, ...style }}
       role={title ? 'img' : undefined}
       aria-label={title}
@@ -57,6 +93,7 @@ export default function Pini({ estado = 'idle', cara, className, style, title, r
     >
       {/* Sombra */}
       <ellipse className="pp-sombra" cx="100" cy="204" rx="40" ry="7" fill={CIELO} opacity="0.55" />
+      <ellipse className="pp-onda" cx="100" cy="204" rx="40" ry="7" fill="none" stroke={CIELO} strokeWidth="4" />
       <g className="pp-accion">
       <g className="pp-flota">
         {/* Órbita, parte de atrás */}
@@ -125,13 +162,13 @@ export default function Pini({ estado = 'idle', cara, className, style, title, r
         <g className="pp-golpe" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round">
           <path d="M178 86 l10 -6 M181 100 l12 0 M178 114 l10 6" />
         </g>
-        <g className="pp-dice pp-dice-toc">
-          <rect x="120" y="-6" width="78" height="30" rx="15" fill={INK} />
-          <text x="159" y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-texto), sans-serif">toc toc</text>
+        <g className="pp-dice pp-dice-1">
+          <rect x="118" y="-6" width={ancho(d1)} height="30" rx="15" fill={INK} />
+          <text x={118 + ancho(d1) / 2} y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-texto), sans-serif">{d1}</text>
         </g>
-        <g className="pp-dice pp-dice-ey">
-          <rect x="132" y="-6" width="56" height="30" rx="15" fill={LIMA} stroke={INK} strokeWidth="2" />
-          <text x="160" y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="var(--font-texto), sans-serif">¡ey!</text>
+        <g className="pp-dice pp-dice-2">
+          <rect x="124" y="-6" width={ancho(d2)} height="30" rx="15" fill={LIMA} stroke={INK} strokeWidth="2" />
+          <text x={124 + ancho(d2) / 2} y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="var(--font-texto), sans-serif">{d2}</text>
         </g>
       </g>
       </g>

@@ -472,71 +472,131 @@ html, body { overflow-x: hidden; }
 .logo-grande { overflow: visible; position: relative; }
 @media (prefers-reduced-motion: reduce) { .pp-login-cuerpo, .pp-login .pp-mirada { transform: none !important; animation: none !important; } }
 
-/* ---------- Pin Pin: acciones solas (se acerca, golpea la pantalla y te llama) ---------- */
-.pinpin .pp-accion { transform-box: view-box; transform-origin: 100px 190px; animation: pp-acercarse 11s ease-in-out var(--pp-d, 0s) infinite; }
-.pinpin .pp-mano-der { transform-box: view-box; transform-origin: 146px 124px; animation: pp-mano 11s ease-in-out var(--pp-d, 0s) infinite; }
-.pinpin .pp-golpe { opacity: 0; transform-box: fill-box; transform-origin: left center; animation: pp-golpe 11s linear var(--pp-d, 0s) infinite; }
-.pinpin .pp-dice { opacity: 0; transform-box: fill-box; transform-origin: 20% 100%; }
-.pinpin .pp-dice-toc { animation: pp-dice-toc 11s ease-out var(--pp-d, 0s) infinite; }
-.pinpin .pp-dice-ey { animation: pp-dice-ey 11s ease-out var(--pp-d, 0s) infinite; }
-.pinpin .pp-cara { transform-box: view-box; transform-origin: 100px 88px; animation: pp-cara 11s ease-in-out var(--pp-d, 0s) infinite; }
-
-@keyframes pp-acercarse {
-  0%, 52%   { transform: none; }
-  58%       { transform: translateY(-4px) scale(1.32); }            /* se acerca a la pantalla */
-  61%       { transform: translateY(-4px) scale(1.32) rotate(-4deg); }
-  63%       { transform: translateY(-4px) scale(1.36) rotate(-4deg); } /* toc */
-  64%       { transform: translateY(-4px) scale(1.32) rotate(-4deg); }
-  66%       { transform: translateY(-4px) scale(1.36) rotate(-4deg); } /* toc */
-  67%       { transform: translateY(-4px) scale(1.32) rotate(-3deg); }
-  72%       { transform: translateY(-4px) scale(1.3) rotate(5deg); }  /* te llama */
-  80%       { transform: translateY(-4px) scale(1.3) rotate(-3deg); }
-  86%       { transform: translateY(-2px) scale(1.12); }
-  92%, 100% { transform: none; }
+/* ---------- Pin Pin: acciones solas, distintas según la pantalla ----------
+   Ciclo de 11 s: flota y entre el 52 % y el 92 % hace su acción (data-accion).
+   llama (ingreso): se acerca, golpea la pantalla y te llama.
+   busca (inicio, viajes): mira para los costados y señala la lista.
+   come (lugares para comer): se lleva el tenedor a la boca.
+   baila (eventos): baila de un lado al otro.
+   marca (mapa, pinnear): salta y clava el lugar.
+   saluda (perfil y el resto): saluda con la mano. */
+.pinpin :is(.pp-accion, .pp-mano-der, .pp-cara, .pp-golpe, .pp-dice, .pp-onda) {
+  animation-duration: 11s; animation-iteration-count: infinite; animation-delay: var(--pp-d, 0s); animation-timing-function: ease-in-out;
 }
-@keyframes pp-mano {
-  0%, 54%   { transform: none; }
-  59%       { transform: rotate(-118deg); }   /* levanta la mano hacia la pantalla */
-  62%       { transform: rotate(-104deg); }
-  63%       { transform: rotate(-122deg) scale(1.35); }   /* toc */
-  65%       { transform: rotate(-104deg); }
-  66%       { transform: rotate(-122deg) scale(1.35); }   /* toc */
-  69%       { transform: rotate(-150deg); }
-  72%       { transform: rotate(-95deg); }    /* vení, vení */
-  75%       { transform: rotate(-150deg); }
-  78%       { transform: rotate(-95deg); }
-  81%       { transform: rotate(-150deg); }
-  88%, 100% { transform: none; }
+.pinpin .pp-accion { transform-box: view-box; transform-origin: 100px 190px; }
+.pinpin .pp-mano-der { transform-box: view-box; transform-origin: 146px 124px; }
+.pinpin .pp-cara { transform-box: view-box; transform-origin: 100px 88px; }
+.pinpin .pp-golpe { opacity: 0; transform-box: fill-box; transform-origin: left center; }
+.pinpin .pp-dice { opacity: 0; transform-box: fill-box; transform-origin: 20% 100%; }
+.pinpin .pp-onda { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pinpin .pp-sombra { transform-box: fill-box; transform-origin: center; }
+.pinpin .pp-dice-1 { animation-name: pp-dice-1; }
+.pinpin .pp-dice-2 { animation-name: pp-dice-2; }
+@keyframes pp-dice-1 { 0%, 56% { opacity: 0; transform: scale(.6); } 58% { opacity: 1; transform: scale(1.06); } 59%, 68% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(.8); } }
+@keyframes pp-dice-2 { 0%, 71% { opacity: 0; transform: scale(.6); } 73% { opacity: 1; transform: scale(1.06); } 74%, 84% { opacity: 1; transform: scale(1); } 86%, 100% { opacity: 0; transform: scale(.8); } }
+
+/* llama: se acerca, toc toc y "¡ey!" */
+.pinpin[data-accion='llama'] .pp-accion { animation-name: pp-llama; }
+.pinpin[data-accion='llama'] .pp-mano-der { animation-name: pp-llama-mano; }
+.pinpin[data-accion='llama'] .pp-golpe { animation-name: pp-golpe; animation-timing-function: linear; }
+.pinpin[data-accion='llama'] .pp-cara { animation-name: pp-cara-cerca; }
+@keyframes pp-llama {
+  0%, 52% { transform: none; } 58% { transform: translateY(-4px) scale(1.32); }
+  61% { transform: translateY(-4px) scale(1.32) rotate(-4deg); } 63% { transform: translateY(-4px) scale(1.36) rotate(-4deg); }
+  64% { transform: translateY(-4px) scale(1.32) rotate(-4deg); } 66% { transform: translateY(-4px) scale(1.36) rotate(-4deg); }
+  67% { transform: translateY(-4px) scale(1.32) rotate(-3deg); } 74% { transform: translateY(-4px) scale(1.3) rotate(5deg); }
+  82% { transform: translateY(-4px) scale(1.3) rotate(-3deg); } 88% { transform: translateY(-2px) scale(1.12); } 92%, 100% { transform: none; }
+}
+@keyframes pp-llama-mano {
+  0%, 54% { transform: none; } 59% { transform: rotate(-118deg); } 62% { transform: rotate(-104deg); }
+  63% { transform: rotate(-122deg) scale(1.35); } 65% { transform: rotate(-104deg); } 66% { transform: rotate(-122deg) scale(1.35); }
+  70% { transform: rotate(-150deg); } 74% { transform: rotate(-95deg); } 77% { transform: rotate(-150deg); }
+  80% { transform: rotate(-95deg); } 83% { transform: rotate(-150deg); } 88%, 100% { transform: none; }
 }
 @keyframes pp-golpe {
-  0%, 62.5% { opacity: 0; transform: scale(.4); }
-  63%       { opacity: 1; transform: scale(1); }
-  64.5%     { opacity: 0; transform: scale(1.3); }
-  65.5%     { opacity: 0; transform: scale(.4); }
-  66%       { opacity: 1; transform: scale(1); }
-  67.5%, 100% { opacity: 0; transform: scale(1.3); }
+  0%, 62.5% { opacity: 0; transform: scale(.4); } 63% { opacity: 1; transform: scale(1); } 64.5% { opacity: 0; transform: scale(1.3); }
+  65.5% { opacity: 0; transform: scale(.4); } 66% { opacity: 1; transform: scale(1); } 67.5%, 100% { opacity: 0; transform: scale(1.3); }
 }
-@keyframes pp-dice-toc {
-  0%, 61%   { opacity: 0; transform: scale(.6); }
-  62.5%     { opacity: 1; transform: scale(1); }
-  68%       { opacity: 1; transform: scale(1); }
-  69.5%, 100% { opacity: 0; transform: scale(.8); }
+@keyframes pp-cara-cerca { 0%, 54% { transform: none; } 58%, 86% { transform: translateY(2px) scale(1.06); } 90%, 100% { transform: none; } }
+
+/* busca: mira a un lado, al otro, y señala para abajo */
+.pinpin[data-accion='busca'] .pp-accion { animation-name: pp-busca; }
+.pinpin[data-accion='busca'] .pp-cara { animation-name: pp-busca-cara; }
+.pinpin[data-accion='busca'] .pp-mano-der { animation-name: pp-busca-mano; }
+@keyframes pp-busca {
+  0%, 52% { transform: none; } 56%, 62% { transform: rotate(-9deg) translateX(-4px); } 66%, 71% { transform: rotate(9deg) translateX(4px); }
+  75%, 86% { transform: translateY(4px) scale(1.1); } 92%, 100% { transform: none; }
 }
-@keyframes pp-dice-ey {
-  0%, 70%   { opacity: 0; transform: scale(.6); }
-  71.5%     { opacity: 1; transform: scale(1.08); }
-  73%       { opacity: 1; transform: scale(1); }
-  83%       { opacity: 1; transform: scale(1); }
-  85%, 100% { opacity: 0; transform: scale(.8); }
+@keyframes pp-busca-cara {
+  0%, 52% { transform: none; } 56%, 62% { transform: translateX(-9px); } 66%, 71% { transform: translateX(9px); }
+  75%, 86% { transform: translateY(7px); } 92%, 100% { transform: none; }
 }
-@keyframes pp-cara {   /* la carita se acerca un poco más y mira hacia vos */
-  0%, 54%   { transform: none; }
-  58%, 84%  { transform: translateY(2px) scale(1.06); }
+@keyframes pp-busca-mano {
+  0%, 72% { transform: none; } 76% { transform: rotate(-40deg) scale(1.15); } 79% { transform: rotate(-30deg) scale(1.15); }
+  82% { transform: rotate(-40deg) scale(1.15); } 88%, 100% { transform: none; }
+}
+
+/* come: tenedor a la boca dos veces */
+.pinpin[data-accion='come'] .pp-accion { animation-name: pp-come; }
+.pinpin[data-accion='come'] .pp-prop { animation: pp-come-tenedor 11s ease-in-out var(--pp-d, 0s) infinite; }
+.pinpin[data-accion='come'] .pp-cara { animation-name: pp-come-cara; }
+@keyframes pp-come {
+  0%, 52% { transform: none; } 56% { transform: rotate(-5deg); } 72%, 76% { transform: translateY(-8px) rotate(3deg); }
+  79% { transform: translateY(0) scale(1.06, .94); } 82%, 86% { transform: translateY(-6px); } 92%, 100% { transform: none; }
+}
+@keyframes pp-come-tenedor {
+  0%, 53% { transform: none; } 58% { transform: rotate(52deg); } 61% { transform: rotate(30deg); } 64% { transform: rotate(52deg); }
+  67% { transform: rotate(30deg); } 71%, 100% { transform: none; }
+}
+@keyframes pp-come-cara {
+  0%, 57% { transform: none; } 58.5% { transform: scale(1.05, .9); } 60% { transform: none; } 64.5% { transform: scale(1.05, .9); }
+  66%, 100% { transform: none; }
+}
+
+/* baila: de un lado al otro con las dos manos */
+.pinpin[data-accion='baila'] .pp-accion { animation-name: pp-baila; }
+.pinpin[data-accion='baila'] .pp-mano-der { animation-name: pp-baila-mano; }
+.pinpin[data-accion='baila'] .pp-prop { animation: pp-baila-tenedor 11s ease-in-out var(--pp-d, 0s) infinite; }
+@keyframes pp-baila {
+  0%, 52% { transform: none; }
+  55% { transform: translateX(-8px) rotate(-12deg); } 59% { transform: translateX(8px) rotate(12deg) translateY(-6px); }
+  63% { transform: translateX(-8px) rotate(-12deg); } 67% { transform: translateX(8px) rotate(12deg) translateY(-6px); }
+  71% { transform: translateX(-8px) rotate(-12deg); } 75% { transform: translateY(-14px) rotate(0); }
+  77% { transform: translateY(0) scale(1.08, .92); } 80% { transform: translateX(8px) rotate(12deg); } 84% { transform: translateX(-8px) rotate(-12deg); }
   90%, 100% { transform: none; }
 }
+@keyframes pp-baila-mano { 0%, 52% { transform: none; } 55%, 63%, 71%, 80% { transform: rotate(-150deg); } 59%, 67%, 75%, 84% { transform: rotate(-90deg); } 90%, 100% { transform: none; } }
+@keyframes pp-baila-tenedor { 0%, 52% { transform: none; } 55%, 63%, 71%, 80% { transform: rotate(-24deg); } 59%, 67%, 75%, 84% { transform: rotate(14deg); } 90%, 100% { transform: none; } }
+
+/* marca: salta y clava el lugar, con una onda en el piso */
+.pinpin[data-accion='marca'] .pp-accion { animation-name: pp-marca; }
+.pinpin[data-accion='marca'] .pp-onda { animation-name: pp-onda; }
+.pinpin[data-accion='marca'] .pp-sombra { animation: pp-marca-sombra 11s ease-in-out var(--pp-d, 0s) infinite; }
+@keyframes pp-marca {
+  0%, 52% { transform: none; } 55% { transform: translateY(4px) scale(1.1, .88); } 59% { transform: translateY(-44px) scale(.95, 1.08); }
+  62% { transform: translateY(4px) scale(1.16, .82); } 64% { transform: none; }
+  70% { transform: translateY(4px) scale(1.1, .88); } 74% { transform: translateY(-36px) rotate(-8deg); }
+  77% { transform: translateY(4px) scale(1.16, .82); } 79% { transform: none; } 84% { transform: rotate(-6deg); } 88%, 100% { transform: none; }
+}
+@keyframes pp-onda {
+  0%, 61.5% { opacity: 0; transform: scale(.8); } 62% { opacity: 1; transform: scale(1); } 67% { opacity: 0; transform: scale(1.9); }
+  76.5% { opacity: 0; transform: scale(.8); } 77% { opacity: 1; transform: scale(1); } 82%, 100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes pp-marca-sombra { 0%, 55% { transform: none; } 59% { transform: scale(.5); } 62% { transform: scale(1.2); } 64%, 70% { transform: none; } 74% { transform: scale(.55); } 77% { transform: scale(1.2); } 79%, 100% { transform: none; } }
+
+/* saluda: mano en alto moviéndose */
+.pinpin[data-accion='saluda'] .pp-accion { animation-name: pp-saluda; }
+.pinpin[data-accion='saluda'] .pp-mano-der { animation-name: pp-saluda-mano; }
+@keyframes pp-saluda { 0%, 52% { transform: none; } 57%, 84% { transform: rotate(-5deg) translateY(-3px); } 90%, 100% { transform: none; } }
+@keyframes pp-saluda-mano {
+  0%, 52% { transform: none; } 57% { transform: rotate(-160deg); } 61% { transform: rotate(-120deg); } 65% { transform: rotate(-160deg); }
+  69% { transform: rotate(-120deg); } 73% { transform: rotate(-160deg); } 77% { transform: rotate(-120deg); } 81% { transform: rotate(-160deg); }
+  88%, 100% { transform: none; }
+}
+
 /* Sin acciones: estados quieto, visitado, reacciones, el del ingreso mientras vuela y movimiento reducido */
-.pinpin[data-quieto] :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara),
-.pinpin[data-estado='visited'] :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara),
-.pp-login-vuela .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara) { animation: none; }
-@media (prefers-reduced-motion: reduce) { .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara) { animation: none !important; } }
+.pinpin[data-quieto] :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda, .pp-sombra, .pp-prop),
+.pinpin[data-estado='visited'] :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda, .pp-sombra, .pp-prop),
+.pp-login-vuela .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda, .pp-sombra, .pp-prop) { animation: none !important; } }
 :root[data-theme='dark'] .pinpin .pp-golpe { stroke: #f5f6f8; }
