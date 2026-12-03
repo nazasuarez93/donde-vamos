@@ -15,10 +15,14 @@ export default async function ProfilePage() {
   const { supabase, user, profile, group } = await getSession();
   if (!profile || !group) return null;
 
-  const [{ data: myGroups }, { data: bot }] = await Promise.all([
+  const [{ data: myGroups }, { data: bot }, { data: esAdmin }] = await Promise.all([
     supabase.from('group_members').select('role, joined_at, groups(id, name)').eq('user_id', user.id).order('joined_at'),
     supabase.rpc('my_bot_status'),
+    supabase.rpc('is_app_admin'),
   ]);
+  const { count: nuevos } = esAdmin
+    ? await supabase.from('error_reports').select('id', { count: 'exact', head: true }).eq('status', 'nuevo')
+    : { count: 0 };
   const grupos = (myGroups ?? [])
     .map((r) => ({ role: r.role as string, g: (Array.isArray(r.groups) ? r.groups[0] : r.groups) as Group | null }))
     .filter((x): x is { role: string; g: Group } => Boolean(x.g));
@@ -79,6 +83,16 @@ export default async function ProfilePage() {
             derecha={<span className={`chip ${status.linked ? 'chip-fuimos' : 'chip-instagram'}`}>{status.linked ? 'Conectado' : 'Sin conectar'}</span>}
           />
           <Fila href="/perfil/apariencia" icono="paleta" titulo="Apariencia" sub={null} derecha={<EstiloResumen />} />
+          {esAdmin && (
+            <Fila
+              href="/perfil/reportes"
+              icono="ayuda"
+              fondo="var(--rosa)"
+              titulo="Reportes de errores"
+              sub="Solo lo ves vos"
+              derecha={nuevos ? <span className="chip chip-pendiente">{nuevos} {nuevos === 1 ? 'nuevo' : 'nuevos'}</span> : null}
+            />
+          )}
         </div>
       </section>
 

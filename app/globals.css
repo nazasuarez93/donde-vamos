@@ -863,3 +863,33 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 .estilo-mini-carpi i:nth-child(2) { background: #ffc0cb; }
 .estilo-mini-carpi i:nth-child(3), .estilo-mini-carpi i:nth-child(4) { background: #fef1f8; border: 2px solid #e7d3ec; }
 .fila-ico[style*="var(--superficie)"] { color: var(--ciruela); }
+
+/* ---------- Ayudante: Pin Pin para reportar errores ---------- */
+.ayudante {
+  position: fixed; right: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 900;
+  width: 58px; height: 58px; padding: 0; border: none; border-radius: 50%; background: var(--crema);
+  box-shadow: 0 6px 18px rgba(20, 20, 20, .16), 0 0 0 1px var(--borde); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ayudante .pinpin { margin-top: 2px; }
+.ayudante-carpi { font-size: 26px; }
+.ayudante-aviso {
+  position: fixed; right: 80px; bottom: calc(112px + env(safe-area-inset-bottom)); z-index: 900; max-width: 210px;
+  padding: 9px 14px; border-radius: 18px 18px 4px 18px; background: #141414; color: #ffffff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, .18); animation: pp-aparece .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.ayudante-fondo { position: fixed; inset: 0; z-index: 1500; background: rgba(20, 20, 20, .35); display: flex; align-items: flex-end; justify-content: center; animation: cargando-aparece .15s ease-out; }
+.ayudante-panel {
+  width: 100%; max-width: 520px; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0;
+  background: var(--crema); color: var(--ciruela); display: flex; flex-direction: column; gap: 12px;
+  animation: ayudante-sube .3s cubic-bezier(.2, .9, .3, 1.1);
+}
+@keyframes ayudante-sube { from { transform: translateY(100%); } to { transform: none; } }
+.ayudante-cabeza { display: flex; align-items: center; gap: 12px; }
+.ayudante-tipos { flex-wrap: nowrap; }
+.ayudante-tipos .tab { font-size: 13px; padding: 0 12px; }
+@media (prefers-reduced-motion: reduce) { .ayudante-panel, .ayudante-aviso { animation: none; } }
+
+.reporte { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.reporte-texto { margin: 0; font-size: 15px; line-height: 1.45; white-space: pre-wrap; }
+.reporte-meta { margin: 0; line-height: 1.5; }
+.reporte-meta code { font-family: inherit; font-weight: 600; background: var(--superficie); border-radius: 6px; padding: 1px 6px; }

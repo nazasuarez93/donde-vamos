@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import Ilus from '@/components/Ilus';
 import Icono from '@/components/Icono';
+import AyudantePin from '@/components/AyudantePin';
 
 type Tab = 'inicio' | 'mapa' | 'viajes' | 'agregar' | 'perfil' | 'calendario';
 
 export default function BottomNav({ active }: { active: Tab }) {
   return (
+    <>
+    <AyudantePin />
     <nav className="bottom-nav" aria-label="Navegación principal">
       <ul>
         <li>
@@ -56,5 +59,6 @@ export default function BottomNav({ active }: { active: Tab }) {
         </li>
       </ul>
     </nav>
+    </>
   );
 }
