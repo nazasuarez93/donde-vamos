@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Ilus, { LogoTexto } from '@/components/Ilus';
 import PinPinTocable from '@/components/PinPinTocable';
+import GroupSwitcher from '@/components/GroupSwitcher';
+import type { Group } from '@/lib/types';
 
 type Props = {
   backHref?: string;
@@ -8,13 +10,16 @@ type Props = {
   groupName?: string;
   /** Solo en el inicio: muestra "Hola, …" y "¿Dónde vamos hoy?" en lugar del nombre de la app. */
   greetName?: string | null;
+  /** Inicio: grupos de la persona, para cambiar desde el saludo. */
+  groups?: Group[];
+  groupId?: string;
   /** Título de la pantalla en lugar del nombre de la app: [texto, parte resaltada]. */
   titulo?: [string, string];
   /** Línea chica debajo del título. */
   bajada?: string;
 };
 
-export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada }: Props) {
+export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada, groups, groupId }: Props) {
   if (titulo && !backHref) {
     return (
       <header className="topbar topbar-saludo topbar-titulo">
@@ -46,14 +51,13 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
           <h1 className="saludo-pregunta">¿Dónde vamos <span className="marca-corchete">hoy?</span></h1>
-          {groupName && (
+          {groupName && groupId && groups && groups.length > 0 ? (
+            <GroupSwitcher current={{ id: groupId, name: groupName }} groups={groups} />
+          ) : groupName ? (
             <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
               con <strong>{groupName}</strong>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
             </Link>
-          )}
+          ) : null}
         </div>
       </header>
       <header className="topbar topbar-saludo topbar-edi solo-editorial">
@@ -63,14 +67,13 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
           <h1 className="titulo-hoy">
             ¿dónde vamos <span className="hoy-resaltado">hoy?</span>
           </h1>
-          {groupName && (
+          {groupName && groupId && groups && groups.length > 0 ? (
+            <GroupSwitcher current={{ id: groupId, name: groupName }} groups={groups} />
+          ) : groupName ? (
             <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
               con <strong>{groupName}</strong>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
             </Link>
-          )}
+          ) : null}
         </div>
       </header>
       </>

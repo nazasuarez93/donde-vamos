@@ -738,3 +738,25 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 @media (prefers-reduced-motion: reduce) { .sorpresa, .sorpresa-confeti i { animation: none; } .sorpresa-confeti { display: none; } }
 :root .sorpresa .btn-primario { background: #141414 !important; color: #ffffff !important; border: none; }
 :root .sorpresa .btn-suave { background: #ffffff !important; color: #141414 !important; border: none; }
+
+/* Cambiar de grupo desde el inicio */
+.grupo-switch { position: relative; align-self: flex-start; }
+.grupo-boton { border: none; background: none; padding: 0; cursor: pointer; font-family: var(--font-texto); }
+.grupo-menu {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 50; width: min(280px, calc(100vw - 110px));
+  padding: 8px; border-radius: 20px; background: var(--crema); border: 1px solid var(--borde);
+  box-shadow: 0 12px 32px rgba(20, 20, 20, .14); display: flex; flex-direction: column; gap: 2px;
+  animation: pp-aparece .2s ease-out;
+}
+.grupo-menu-titulo { padding: 6px 10px 4px; font-size: 12px; font-weight: 600; color: var(--ciruela-suave); }
+.grupo-opcion {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px; border: none; border-radius: 14px;
+  background: transparent; color: var(--ciruela); font-family: var(--font-texto); font-size: 15px; font-weight: 500; text-align: left; cursor: pointer;
+}
+.grupo-opcion:hover { background: var(--superficie); }
+.grupo-opcion[aria-selected='true'] { background: var(--superficie); font-weight: 700; }
+.grupo-inicial { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--menta); color: var(--tinta); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.grupo-opcion:nth-of-type(3n+2) .grupo-inicial { background: var(--lila); }
+.grupo-opcion:nth-of-type(3n) .grupo-inicial { background: var(--rosa); }
+.grupo-nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grupo-mas { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 6px 12px; border-top: 1px solid var(--borde); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ciruela); }
