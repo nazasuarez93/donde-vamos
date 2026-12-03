@@ -8,9 +8,35 @@ type Props = {
   groupName?: string;
   /** Solo en el inicio: muestra "Hola, …" y "¿Dónde vamos hoy?" en lugar del nombre de la app. */
   greetName?: string | null;
+  /** Título de la pantalla en lugar del nombre de la app: [texto, parte resaltada]. */
+  titulo?: [string, string];
+  /** Línea chica debajo del título. */
+  bajada?: string;
 };
 
-export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName }: Props) {
+export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada }: Props) {
+  if (titulo && !backHref) {
+    return (
+      <header className="topbar topbar-saludo topbar-titulo">
+        <Ilus name="logo" className="saludo-logo solo-carpinchos" alt="" />
+        <PinPinTocable width={56} className="saludo-pini solo-editorial" />
+        <div className="saludo-textos">
+          <h1 className="titulo-hoy">
+            {titulo[0]} <span className="hoy-resaltado">{titulo[1]}</span>
+          </h1>
+          {bajada && <span className="titulo-bajada">{bajada}</span>}
+          {groupName && (
+            <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
+              con <strong>{groupName}</strong>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </Link>
+          )}
+        </div>
+      </header>
+    );
+  }
   if (greetName !== undefined && !backHref) {
     const first = greetName?.trim().split(/\s+/)[0];
     return (

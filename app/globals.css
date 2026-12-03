@@ -687,3 +687,10 @@ html, body { overflow-x: hidden; }
 }
 :root[data-estilo='fresca'] .plan-hero[data-evento] { background: #a9cee8; }
 :root[data-theme='dark'] .chip-rsvp:is(.chip-voy, .chip-quizas) { color: #141414 !important; }
+
+/* Encabezado con título de pantalla (calendario, mapa, viajes, perfil) */
+.topbar-titulo { align-items: center; margin-bottom: 6px; }
+.titulo-bajada { margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--ciruela-suave); }
+:root[data-estilo='fresca'] .titulo-bajada { color: #5a5d65; }
+:root[data-estilo='fresca'][data-theme='dark'] .titulo-bajada { color: #b9bcc3; }
+.topbar-titulo .titulo-hoy { font-size: 26px; }

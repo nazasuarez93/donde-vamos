@@ -48,9 +48,7 @@ export default async function ProfilePage() {
 
   return (
     <main className="app">
-      <Topbar />
-      <h1 style={{ fontSize: 28, marginBottom: 6 }}>Tu perfil</h1>
-      <p className="muted" style={{ marginTop: 0 }}>{user.email}</p>
+      <Topbar titulo={['todo sobre', 'vos']} bajada={user.email ?? undefined} />
 
       <div className="card" style={{ padding: 18 }}>
         <GroupPanel group={group} groups={groups} members={members} isAdmin={isAdmin} inviteToken={invite?.token ?? null} />

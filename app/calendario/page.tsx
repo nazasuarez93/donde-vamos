@@ -43,13 +43,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="app">
-      <Topbar />
-      <div className="row spread" style={{ alignItems: 'flex-end' }}>
-        <div>
-          <h1 style={{ fontSize: 28, margin: 0 }}>Calendario</h1>
-          <p className="muted" style={{ margin: '2px 0 0' }}>Los planes del grupo, para que nadie se pierda una salida.</p>
-        </div>
-      </div>
+      <Topbar titulo={['¿cuándo nos', 'vemos?']} bajada="Los planes del grupo, para que nadie se pierda una salida." />
 
       <section className="section card cal" aria-label={`Calendario de ${nombreMes(mes)}`}>
         <div className="cal-cabecera">
