@@ -61,7 +61,7 @@ const INSTALL =
   `1. Abrí <a href="${APP_URL}">${APP_HOST}</a> en <b>Safari</b> e ingresá con tu mail y contraseña.\n` +
   '2. Tocá el botón <b>Compartir</b> (el cuadrado con la flechita para arriba; si no lo ves, tocá los tres puntitos <b>⋯</b>).\n' +
   '3. Elegí <b>Agregar a pantalla de inicio</b> y después <b>Agregar</b>.\n\n' +
-  'Te queda el ícono de la patita en tu iPhone y se abre como una app más. 🐾';
+  'Te queda el ícono de Pin Pin en tu iPhone y se abre como una app más. 🐾';
 
 const SIGN_UP =
   'Para usar el bot primero necesitás tu cuenta en la app:\n\n' +

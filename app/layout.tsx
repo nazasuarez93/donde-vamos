@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: '¿Dónde vamos?',
   description: 'Los lugares que queremos conocer y donde queremos comer, en un solo lugar.',
   appleWebApp: { capable: true, title: '¿Dónde vamos?', statusBarStyle: 'default' },
-  icons: { icon: '/icons/app-192.png', apple: '/icons/apple-touch-icon.png' },
+  icons: { icon: '/icons/app-192.png?v=2', apple: '/icons/apple-touch-icon.png?v=2' },
 };
 
 export const viewport: Viewport = {
