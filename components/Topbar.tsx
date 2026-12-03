@@ -24,9 +24,9 @@ type Props = {
 export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada, groups, groupId, seccion }: Props) {
   if (titulo && !backHref) {
     return (
-      <header className="topbar topbar-saludo topbar-titulo">
+      <header className="topbar topbar-saludo topbar-titulo topbar-pin-der">
         <Ilus name="logo" className="saludo-logo solo-carpinchos" alt="" />
-        <PinPinTocable width={56} className="saludo-pini solo-editorial" />
+        <PinPinTocable width={104} className="saludo-pini solo-editorial" />
         <div className="saludo-textos">
           {seccion && <span className="saludo-hola">{seccion}</span>}
           <h1 className="titulo-hoy">

@@ -1160,3 +1160,8 @@ input[type='checkbox'] { accent-color: var(--ciruela); }
 :root[data-theme='dark'] .mapa-estado button[aria-pressed='true'] { background: #e8ec9b; color: #141414; }
 :root[data-theme='dark'] .mapa-filtros-btn { background: #1d1e21; border-color: #2c2d31; color: #f5f6f8; }
 :root[data-theme='dark'] .mapa-leyenda i[data-tipo='ir'] { background: #f5f6f8; }
+/* Mismo encabezado que el inicio en Mapa, Calendario, Guardados y Perfil */
+:root:not([data-estilo='carpinchos']) .topbar-pin-der { flex-direction: row-reverse; justify-content: space-between !important; align-items: center; gap: 8px; padding-top: 18px; }
+:root:not([data-estilo='carpinchos']) .topbar-pin-der .titulo-hoy { font-size: 30px; }
+:root[data-estilo='fresca'] .topbar-pin-der .saludo-hola { font-size: 16px; }
+@media (max-width: 350px) { :root:not([data-estilo='carpinchos']) .topbar-pin-der .titulo-hoy { font-size: 26px; } .topbar-pin-der .saludo-pini svg { width: 84px !important; } }
