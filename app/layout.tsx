@@ -4,7 +4,19 @@ import RegisterSW from '@/components/RegisterSW';
 import PinPinReaccion from '@/components/PinPinReaccion';
 import { THEME_BOOT } from '@/lib/theme';
 
+const OG = { url: '/og.png?v=1', width: 1200, height: 630, alt: '¿Dónde vamos? — Pin Pin' };
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://donde-vamos-app.vercel.app'),
+  openGraph: {
+    type: 'website',
+    siteName: '¿Dónde vamos?',
+    locale: 'es_AR',
+    title: '¿Dónde vamos?',
+    description: 'Guardá los lugares que querés conocer y armá planes con tu grupo.',
+    images: [OG],
+  },
+  twitter: { card: 'summary_large_image', images: [OG.url] },
   title: '¿Dónde vamos?',
   description: 'Los lugares que queremos conocer y donde queremos comer, en un solo lugar.',
   appleWebApp: { capable: true, title: '¿Dónde vamos?', statusBarStyle: 'default' },

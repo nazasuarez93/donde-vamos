@@ -1,9 +1,21 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import AcceptInvite from '@/components/AcceptInvite';
 import Ilus from '@/components/Ilus';
 
 export const dynamic = 'force-dynamic';
+
+/** Vista previa del link de invitación (WhatsApp, Telegram, etc.): con el nombre del grupo y Pin Pin. */
+export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
+  const { token } = await params;
+  const supabase = await createClient();
+  const { data } = await supabase.rpc('invite_info', { p_token: token });
+  const grupo = (data as { group_name?: string } | null)?.group_name;
+  const title = grupo ? `Sumate a “${grupo}” en ¿Dónde vamos?` : 'Te invitaron a ¿Dónde vamos?';
+  const description = 'Guarden juntos los lugares a los que quieren ir y armen planes con el grupo.';
+  return { title, description, openGraph: { title, description, images: [{ url: '/og.png?v=1', width: 1200, height: 630 }] } };
+}
 
 export default async function JoinPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
