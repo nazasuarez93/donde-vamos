@@ -1,56 +1,95 @@
 /**
- * Pini, la mascota del estilo fresco: un pin de mapa con cara, brazos y piernas,
- * parado sobre el cuadrado que marca el lugar. Brazos y piernas con contorno oscuro y
- * relleno lima, para que se vean sobre fondos claros y oscuros.
+ * Pin Pin, la mascota del estilo fresco: un pin de mapa negro con la cara en un círculo
+ * blanco, una órbita pastel con estrella y un bracito con tenedor.
+ * Estados: idle (flota), hover (salta y mueve el tenedor), selected (crece y brilla la
+ * estrella) y visited (gris, con un tilde en la cara). Las animaciones están en globals.css.
  */
-type Props = { saluda?: boolean; className?: string; style?: React.CSSProperties; title?: string };
+export type PinPinEstado = 'idle' | 'selected' | 'visited';
+type Props = {
+  /** Se mantiene por compatibilidad; Pin Pin siempre sostiene el tenedor. */
+  saluda?: boolean;
+  estado?: PinPinEstado;
+  className?: string;
+  style?: React.CSSProperties;
+  title?: string;
+};
 
 const INK = '#141414';
-const LIMA = '#E8EF9E';
+const CIELO = '#A9CEE8';
+const LIMA = '#E8EC9B';
 
-function Miembro({ d }: { d: string }) {
-  return (
-    <>
-      <path d={d} fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={LIMA} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-    </>
-  );
-}
-const Mano = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r={10} fill="#FFFFFF" stroke={INK} strokeWidth={4} />;
+const Destello = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
+  <path
+    transform={`translate(${x} ${y}) scale(${s})`}
+    d="M0 -8 C1 -2 2 -1 8 0 C2 1 1 2 0 8 C-1 2 -2 1 -8 0 C-2 -1 -1 -2 0 -8 Z"
+    fill={LIMA}
+  />
+);
 
-export default function Pini({ saluda = true, className, style, title }: Props) {
+export default function Pini({ estado = 'idle', className, style, title }: Props) {
+  const visitado = estado === 'visited';
   return (
     <svg
-      viewBox="0 0 210 236"
-      className={['pini', className].filter(Boolean).join(' ')}
-      style={{ height: 'auto', ...style }}
+      viewBox="0 0 200 220"
+      className={['pini', 'pinpin', className].filter(Boolean).join(' ')}
+      data-estado={estado}
+      style={{ height: 'auto', overflow: 'visible', ...style }}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
-      <path d="M100 180 L174 205 L100 230 L26 205 Z" fill="#C7DDF2" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      <path d="M93 210 L107 216 M107 210 L93 216" stroke={INK} strokeWidth={4} strokeLinecap="round" />
-      <Miembro d="M86 160 L80 200" />
-      <Miembro d="M114 160 L120 200" />
-      <Miembro d="M54 108 C40 116 34 128 36 140" />
-      <Mano x={36} y={146} />
-      {saluda ? (
-        <>
-          <Miembro d="M146 104 C166 98 178 80 176 56" />
-          <Mano x={176} y={48} />
-          <path d="M188 40 Q194 48 190 58 M196 30 Q206 44 200 62" fill="none" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <Miembro d="M146 108 C160 116 166 128 164 140" />
-          <Mano x={164} y={146} />
-        </>
-      )}
-      <path d="M100 178 C70 146 46 116 46 84 A54 54 0 0 1 154 84 C154 116 130 146 100 178 Z" fill={LIMA} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      <path d="M78 80 Q86 70 94 80 M106 80 Q114 70 122 80" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-      <path d="M84 100 Q100 116 116 100" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-      <circle cx={70} cy={96} r={7} fill="#CDE3B6" />
-      <circle cx={130} cy={96} r={7} fill="#CDE3B6" />
+      {/* Sombra */}
+      <ellipse className="pp-sombra" cx="100" cy="204" rx="40" ry="7" fill={CIELO} opacity="0.55" />
+      <g className="pp-flota">
+        {/* Órbita, parte de atrás */}
+        <path className="pp-orbita" d="M152 92 C176 100 178 118 160 134" fill="none" stroke={LIMA} strokeWidth="6" strokeLinecap="round" strokeDasharray="22 10" />
+        {/* Brazo derecho */}
+        <path d="M146 124 C156 130 160 138 158 146" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+        <circle cx="157" cy="150" r="6" fill={INK} />
+        {/* Cuerpo */}
+        <path className="pp-cuerpo" d="M100 196 C78 160 44 128 44 86 A56 56 0 0 1 156 86 C156 128 122 160 100 196 Z" fill={INK} />
+        {/* Brillo */}
+        <path d="M66 58 A44 44 0 0 1 118 38" fill="none" stroke={CIELO} strokeWidth="6" strokeLinecap="round" />
+        <circle cx="61" cy="68" r="3.2" fill={CIELO} />
+        {/* Cara */}
+        <g className="pp-cara">
+          <circle cx="100" cy="88" r="31" fill="#FFFFFF" />
+          {visitado ? (
+            <path d="M86 89 L96 99 L115 78" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <>
+              <g className="pp-ojos">
+                <circle cx="89" cy="83" r="4.4" fill={INK} />
+                <circle cx="111" cy="83" r="4.4" fill={INK} />
+              </g>
+              <path d="M91 97 Q100 105 109 97" fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
+            </>
+          )}
+        </g>
+        {/* Órbita, parte de adelante */}
+        <path className="pp-orbita" d="M34 132 C30 154 70 158 110 140 C130 131 146 118 156 104" fill="none" stroke={CIELO} strokeWidth="6" strokeLinecap="round" strokeDasharray="60 10 200" />
+        <circle cx="62" cy="152" r="4" fill={LIMA} />
+        {/* Estrella */}
+        <path
+          className="pp-estrella"
+          d="M120 122 l4.4 8.9 9.8 1.4 -7.1 6.9 1.7 9.8 -8.8 -4.6 -8.8 4.6 1.7 -9.8 -7.1 -6.9 9.8 -1.4 z"
+          fill={LIMA}
+          stroke={INK}
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+        {/* Brazo izquierdo con tenedor */}
+        <g className="pp-prop">
+          <path d="M54 124 C44 122 38 116 36 108" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+          <path d="M34 112 L28 70" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+          <path d="M20 56 L22 72 Q28 80 34 70 L32 54 M27 55 L28 72" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="36" cy="108" r="7" fill={INK} />
+        </g>
+        {/* Destellos */}
+        <Destello x={38} y={40} />
+        <Destello x={172} y={150} s={0.8} />
+        <Destello x={168} y={44} s={0.6} />
+      </g>
     </svg>
   );
 }
