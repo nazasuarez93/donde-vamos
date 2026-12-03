@@ -95,7 +95,7 @@ export default function MapView({ places }: { places: MapPlace[] }) {
 
   return (
     <>
-      <div className="tabs" role="group" aria-label="Categoría">
+      <div className="tabs tabs-envuelve" role="group" aria-label="Categoría">
         <button type="button" className="tab" aria-pressed={cat === 'todas'} onClick={() => setCat('todas')}>Todas</button>
         {CATEGORY_ORDER.map((c) => (
           <button key={c} type="button" className="tab" aria-pressed={cat === c} onClick={() => setCat(c)}>

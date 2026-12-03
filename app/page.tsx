@@ -66,6 +66,7 @@ export default async function HomePage() {
           <EventCard ev={proximo} meId={user.id} nombres={nombres} />
         </section>
       )}
+      <h2 className="titulo-seccion">Lugares del grupo</h2>
       <PlacesList
         places={(placesRes.data ?? []) as Place[]}
         ratings={(ratingsRes.data ?? []) as PlaceRating[]}

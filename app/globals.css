@@ -1041,3 +1041,26 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 :is(.empty, .bot-card, .ayudante) .pinpin :is(.pp-accion, .pp-mano-der, .pp-cara) { animation: none !important; }
 .ayudante { width: 50px; height: 50px; transition: transform .25s ease, opacity .25s ease; }
 .ayudante[data-escondido] { transform: translateY(24px) scale(.8); opacity: 0; pointer-events: none; }
+
+/* ===== Reportes de la app (dic 2026) ===== */
+/* Aire abajo para que la barra no tape nada */
+.app { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+/* Barra y ayudante ocultos con el teclado abierto */
+.teclado-abierto .bottom-nav, .teclado-abierto .ayudante { display: none !important; }
+.teclado-abierto .app { padding-bottom: 32px; }
+/* "Más datos" con flecha de desplegable */
+.desplegable { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.desplegable::-webkit-details-marker { display: none; }
+.desplegable::after { content: ''; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .2s; }
+details[open] > .desplegable::after { transform: rotate(-135deg); margin-bottom: -4px; }
+/* Alertas de error en rojo, en todos los estilos y temas */
+.error, :root[data-estilo='fresca'] .error { background: #fdecea; border: 1px solid #e5484d; color: #b4232a; }
+:root[data-theme='dark'] .error { background: #3a1517; border-color: #e5484d; color: #ffb3b0; }
+.campo-cat[data-falta] .tab { border-color: #e5484d !important; }
+.campo-cat[data-falta] legend { color: #e5484d; }
+/* Filtros del mapa: todas las categorías a la vista */
+.tabs.tabs-envuelve { flex-wrap: wrap; overflow: visible; }
+/* Separación del encabezado y la lista en Explorar */
+.titulo-seccion { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave, #6e7179); margin: 26px 0 10px; padding-top: 18px; border-top: 1px solid rgba(127,127,127,.22); }
+.perfil-salir { display: block !important; text-align: left; }
+.perfil-salir .lista-ajustes { width: 100%; }

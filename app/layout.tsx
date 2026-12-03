@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import RegisterSW from '@/components/RegisterSW';
+import TecladoAbierto from '@/components/TecladoAbierto';
 import PinPinReaccion from '@/components/PinPinReaccion';
 import { THEME_BOOT } from '@/lib/theme';
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <PinPinReaccion />
+        <TecladoAbierto />
         <RegisterSW />
       </body>
     </html>

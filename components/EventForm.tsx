@@ -47,12 +47,20 @@ export default function EventForm({
       place_id: lugar || null,
       notes: notas.trim() || null,
     };
-    const res = evento
-      ? await supabase.from('events').update(valores).eq('id', evento.id).select('id').single()
-      : await supabase.from('events').insert(valores).select('id').single();
+    const guardar = () =>
+      evento
+        ? supabase.from('events').update(valores).eq('id', evento.id).select('id').single()
+        : supabase.from('events').insert(valores).select('id').single();
+    let res = await guardar();
+    if (res.error || !res.data) {
+      // Un reintento automático: en el celu a veces se corta la conexión o vence la sesión.
+      await supabase.auth.refreshSession().catch(() => null);
+      res = await guardar();
+    }
     if (res.error || !res.data) {
       setGuardando(false);
-      return setError('No se pudo guardar el plan. Probá de nuevo.');
+      const sinRed = typeof navigator !== 'undefined' && !navigator.onLine;
+      return setError(sinRed ? 'Parece que no tenés conexión. Probá de nuevo en un ratito.' : `No se pudo guardar el plan. Probá de nuevo.${res.error?.message ? ` (${res.error.message})` : ''}`);
     }
     if (!evento) {
       // Quien arma el plan, va.
@@ -98,8 +106,8 @@ export default function EventForm({
         </select>
       </label>
       <label className="field">
-        Nota para el grupo (opcional)
-        <textarea className="textarea" value={notas} onChange={(e) => setNotas(e.target.value)} maxLength={1000} placeholder="Ej: reservé para 6, llevamos torta" />
+        ¿Qué hacemos? (opcional)
+        <textarea className="textarea" value={notas} onChange={(e) => setNotas(e.target.value)} maxLength={1000} placeholder="Ej: choris a la parri, cada uno lleva su bebida" />
       </label>
       {error && (
         <p className="error" role="alert">

@@ -111,7 +111,8 @@ export default function PlaceForm({ userId, place }: Props) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!category) {
-      setError('Elegí una categoría.');
+      setError('Elegí una categoría para poder guardarlo.');
+      document.getElementById('campo-categoria')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     setSaving(true);
@@ -200,7 +201,7 @@ export default function PlaceForm({ userId, place }: Props) {
         Nombre del lugar *
         <input className="input" required value={name} onChange={(e) => setName(e.target.value)} />
       </label>
-      <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
+      <fieldset id="campo-categoria" className="campo-cat" data-falta={error && !category ? '' : undefined} style={{ border: 'none', padding: 0, margin: 0 }}>
         <legend className="field" style={{ marginBottom: 6 }}>Categoría *</legend>
         <div className="chips" style={{ gap: 8 }}>
           {CATEGORY_ORDER.map((c) => (
@@ -229,7 +230,7 @@ export default function PlaceForm({ userId, place }: Props) {
         </label>
       </div>
       <details>
-        <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 44, display: 'flex', alignItems: 'center' }}>Más datos (opcional)</summary>
+        <summary className="desplegable">Más datos (opcional)</summary>
         <div className="form" style={{ marginTop: 8 }}>
           <label className="field">
             Web
