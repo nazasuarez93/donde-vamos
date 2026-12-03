@@ -8,6 +8,7 @@ import Link from 'next/link';
 import type { BotStatus } from '@/lib/bot';
 import type { Group } from '@/lib/types';
 import EstiloResumen from '@/components/EstiloResumen';
+import VerGuiaDeNuevo from '@/components/VerGuiaDeNuevo';
 
 export const dynamic = 'force-dynamic';
 
@@ -83,6 +84,7 @@ export default async function ProfilePage() {
             derecha={<span className={`chip ${status.linked ? 'chip-fuimos' : 'chip-instagram'}`}>{status.linked ? 'Conectado' : 'Sin conectar'}</span>}
           />
           <Fila href="/perfil/apariencia" icono="paleta" titulo="Apariencia" sub={null} derecha={<EstiloResumen />} />
+          <VerGuiaDeNuevo />
           {esAdmin && (
             <Fila
               href="/perfil/reportes"
