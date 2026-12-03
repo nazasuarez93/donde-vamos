@@ -17,6 +17,7 @@ import {
   placeDetails,
   savePlace,
 } from '../_shared/lugares.ts';
+import { RESP_CODE, cargarPlan, tecladoRsvp, textoPlan } from '../_shared/planes.ts';
 
 const TOKEN = env('TELEGRAM_BOT_TOKEN');
 const API = `https://api.telegram.org/bot${TOKEN}`;
@@ -267,6 +268,40 @@ async function handle(update: any) {
     const data: string = cq.data ?? '';
     const ack = (text?: string) => tg('answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text } : {}) });
     const [kind, a, b] = data.split(':');
+
+    // Respuesta a un plan del calendario: Voy / Quizás / No puedo
+    if (kind === 'rsvp') {
+      const resp = RESP_CODE[b];
+      const plan = resp ? await cargarPlan(a) : null;
+      const { data: miembro } = plan
+        ? await db.from('group_members').select('user_id').eq('group_id', plan.group_id).eq('user_id', profileId).maybeSingle()
+        : { data: null };
+      if (!plan || !miembro) {
+        await ack('Ese plan ya no está disponible');
+        await clearButtons(chat, msg.message_id);
+        return;
+      }
+      const { error } = await db
+        .from('event_attendees')
+        .upsert({ event_id: plan.id, user_id: profileId, response: resp, updated_at: new Date().toISOString() }, { onConflict: 'event_id,user_id' });
+      if (error) {
+        await ack('No pude guardar tu respuesta, probá de nuevo');
+        return;
+      }
+      await ack(resp === 'voy' ? '¡Anotado! Nos vemos ahí' : resp === 'quizas' ? 'Anotado como quizás' : 'Anotado, la próxima será');
+      const actualizado = await cargarPlan(plan.id);
+      const original: string = msg.text ?? '';
+      const encabezado = original.split('\n')[0] || '🗓 Plan';
+      await tg('editMessageText', {
+        chat_id: chat,
+        message_id: msg.message_id,
+        text: await textoPlan(actualizado ?? plan, esc(encabezado), resp),
+        parse_mode: 'HTML',
+        link_preview_options: { is_disabled: true },
+        reply_markup: tecladoRsvp(plan.id),
+      });
+      return;
+    }
 
     if (kind === 'grp') {
       const ok = (await db.rpc('bot_set_group', { p_profile: profileId, p_group: a })).data;

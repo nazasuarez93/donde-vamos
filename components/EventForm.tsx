@@ -58,6 +58,8 @@ export default function EventForm({
       // Quien arma el plan, va.
       await supabase.from('event_attendees').upsert({ event_id: res.data.id, response: 'voy' }, { onConflict: 'event_id,user_id' });
       pinpin('pinneado', '¡Plan armado!');
+      // Avisar al resto del grupo por Telegram (no frena si falla)
+      supabase.functions.invoke('avisos-planes', { body: { tipo: 'nuevo', event_id: res.data.id } }).catch(() => {});
     }
     router.replace(`/calendario/${res.data.id}`);
     router.refresh();
@@ -69,20 +71,20 @@ export default function EventForm({
         ¿Qué plan es?
         <input className="input" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={120} placeholder="Ej: Cena de cumple, Feria del finde" required />
       </label>
-      <div className="row" style={{ flexWrap: 'nowrap' }}>
-        <label className="field" style={{ flex: 1.25, minWidth: 0 }}>
-          Día
-          <input className="input" type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} required />
-        </label>
-        <label className="field" style={{ flex: 1, minWidth: 0 }}>
-          Hora
+      <label className="field">
+        Día
+        <input className="input" type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} required />
+      </label>
+      <div className="form-par">
+        <label className="field">
+          Desde
           <input className="input" type="time" value={hora} onChange={(e) => setHora(e.target.value)} required />
         </label>
+        <label className="field">
+          Hasta (opcional)
+          <input className="input" type="time" value={horaFin} onChange={(e) => setHoraFin(e.target.value)} />
+        </label>
       </div>
-      <label className="field">
-        Hasta (opcional)
-        <input className="input" type="time" value={horaFin} onChange={(e) => setHoraFin(e.target.value)} />
-      </label>
       <label className="field">
         Lugar (opcional)
         <select className="select" value={lugar} onChange={(e) => setLugar(e.target.value)}>
