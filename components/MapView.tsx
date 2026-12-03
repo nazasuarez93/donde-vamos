@@ -4,6 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import L from 'leaflet';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Pini from '@/components/Pini';
 import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
 import { CATEGORY_LABEL, CATEGORY_ORDER, type CategoryId } from '@/lib/types';
 
@@ -26,7 +28,23 @@ const COLOR: Record<CategoryId, string> = {
   evento: '#D9A3A8',
 };
 
+const PIN_FRESCO = {
+  pendiente: renderToStaticMarkup(<Pini style={{ width: 40 }} />),
+  fuimos: renderToStaticMarkup(<Pini estado="visited" style={{ width: 40 }} />),
+};
+
+function iconFresco(fuimos: boolean) {
+  return L.divIcon({
+    className: 'pp-marcador',
+    iconSize: [40, 44],
+    iconAnchor: [20, 40],
+    popupAnchor: [0, -38],
+    html: PIN_FRESCO[fuimos ? 'fuimos' : 'pendiente'],
+  });
+}
+
 function icon(cat: CategoryId | null, fuimos: boolean) {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.estilo !== 'carpinchos') return iconFresco(fuimos);
   const fill = cat ? COLOR[cat] : '#FFFFFF';
   return L.divIcon({
     className: '',
@@ -35,6 +53,20 @@ function icon(cat: CategoryId | null, fuimos: boolean) {
     popupAnchor: [0, -32],
     html: `<svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37s13-12.5 13-22A13 13 0 0 0 2 15c0 9.5 13 22 13 22z" fill="${fill}" stroke="#523354" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="${fuimos ? '#523354' : '#FFFFFF'}" stroke="#523354" stroke-width="1.5"/></svg>`,
   });
+}
+
+/** El Pin Pin del lugar abierto crece y brilla (estado "selected"). */
+function marcar(el: HTMLElement | undefined, abierto: boolean) {
+  const svg = el?.querySelector<SVGElement>('svg.pinpin');
+  if (!svg) return;
+  if (abierto) {
+    svg.dataset.previo = svg.dataset.estado ?? 'idle';
+    svg.dataset.estado = 'selected';
+    el?.classList.add('pp-marcador-abierto');
+  } else {
+    svg.dataset.estado = svg.dataset.previo ?? 'idle';
+    el?.classList.remove('pp-marcador-abierto');
+  }
 }
 
 function FitBounds({ places }: { places: MapPlace[] }) {
@@ -88,9 +120,17 @@ export default function MapView({ places }: { places: MapPlace[] }) {
           />
           <FitBounds places={visible} />
           {visible.map((p) => (
-            <Marker key={p.id} position={[p.lat, p.lng]} icon={icon(p.category_id, p.status === 'fuimos')}>
+            <Marker
+              key={p.id}
+              position={[p.lat, p.lng]}
+              icon={icon(p.category_id, p.status === 'fuimos')}
+              eventHandlers={{
+                popupopen: (e) => marcar(e.target.getElement(), true),
+                popupclose: (e) => marcar(e.target.getElement(), false),
+              }}
+            >
               <Popup>
-                <strong style={{ fontFamily: 'Quicksand, sans-serif' }}>{p.name}</strong>
+                <strong style={{ fontFamily: 'var(--font-texto)' }}>{p.name}</strong>
                 <br />
                 <span>{[p.category_id && CATEGORY_LABEL[p.category_id], p.status === 'fuimos' ? '¡Fuimos!' : 'Pendiente'].filter(Boolean).join(' · ')}</span>
                 <br />
@@ -101,7 +141,8 @@ export default function MapView({ places }: { places: MapPlace[] }) {
         </MapContainer>
       </div>
       <p className="muted" style={{ marginTop: 8 }}>
-        Pin con centro oscuro = ya fueron. {places.length === 0 ? 'Los lugares aparecen acá cuando se cargan con la búsqueda de Google.' : ''}
+        <span className="solo-carpinchos">Pin con centro oscuro = ya fueron.</span>
+        <span className="solo-editorial">Pin Pin gris con tilde = ya fueron. Tocá uno para ver el lugar.</span> {places.length === 0 ? 'Los lugares aparecen acá cuando se cargan con la búsqueda de Google.' : ''}
       </p>
     </>
   );

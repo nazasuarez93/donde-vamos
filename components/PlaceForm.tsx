@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { pinpin } from '@/components/PinPinReaccion';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { CATEGORY_LABEL, CATEGORY_ORDER, type CategoryId, type Place, type PlaceSource } from '@/lib/types';
@@ -153,6 +154,7 @@ export default function PlaceForm({ userId, place }: Props) {
       } else setError('No se pudo guardar. Revisá los datos y probá de nuevo.');
       return;
     }
+    if (!place) pinpin('pinneado', '¡Lugar pinneado!');
     router.replace(`/lugares/${res.data.id}`);
     router.refresh();
   }

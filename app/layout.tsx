@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import RegisterSW from '@/components/RegisterSW';
+import PinPinReaccion from '@/components/PinPinReaccion';
 import { THEME_BOOT } from '@/lib/theme';
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <PinPinReaccion />
         <RegisterSW />
       </body>
     </html>

@@ -15,6 +15,7 @@ import {
   type Profile,
 } from '@/lib/types';
 import Ilus from '@/components/Ilus';
+import { pinpin } from '@/components/PinPinReaccion';
 
 type Props = {
   places: Place[];
@@ -78,7 +79,11 @@ export default function PlacesList({ places, ratings, profiles, meId, tags, plac
     const pendientes = filtered.filter((p) => p.status === 'pendiente');
     if (!pendientes.length) return;
     const elegido = pendientes[Math.floor(Math.random() * pendientes.length)];
-    router.push(`/lugares/${elegido.id}?sorpresa=1`);
+    const fresco = document.documentElement.dataset.estilo !== 'carpinchos';
+    if (fresco) {
+      pinpin('sorpresa', 'Mmm… dejame elegir');
+      setTimeout(() => router.push(`/lugares/${elegido.id}?sorpresa=1`), 900);
+    } else router.push(`/lugares/${elegido.id}?sorpresa=1`);
   }
 
   if (!places.length) {

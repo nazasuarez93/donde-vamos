@@ -393,3 +393,54 @@ html, body { overflow-x: hidden; }
 :root[data-theme='dark'] .pinpin .pp-cuerpo { stroke: #f5f6f8; stroke-width: 3; }
 .logo-editorial .pinpin .pp-cuerpo { stroke: none; }
 @media (prefers-reduced-motion: reduce) { .pinpin *, .pinpin { animation: none !important; transition: none !important; } }
+
+/* ---------- Pin Pin: acciones interactivas ---------- */
+.pp-tocable { position: relative; padding: 0; border: none; background: none; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; }
+.pp-tocable:focus-visible { outline: 2px solid var(--ciruela); outline-offset: 4px; border-radius: 12px; }
+.pinpin.pp-salta .pp-flota { animation: pp-salto .6s ease-out, pp-flotar 3s ease-in-out .6s infinite; }
+.pinpin.pp-salta .pp-prop { animation: pp-tenedor .6s ease-out; }
+.pinpin.pp-salta .pp-ojos { animation: pp-parpadeo .25s ease-in-out .1s; }
+@keyframes pp-tenedor { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-16deg); } 70% { transform: rotate(6deg); } }
+.pp-burbuja {
+  display: inline-block; padding: 8px 14px; border-radius: 18px; background: #141414; color: #ffffff;
+  font-family: var(--font-texto); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 6px 18px rgba(20, 20, 20, .15);
+}
+.pp-burbuja-chica {
+  position: absolute; left: 4px; top: calc(100% + 6px); z-index: 30; font-size: 13px; padding: 7px 12px;
+  border-top-left-radius: 4px; animation: pp-aparece .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes pp-aparece { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* Reacción flotante (pinneado, fuimos, sorprendeme) */
+.pp-reaccion {
+  position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 2000; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+  animation: pp-entra .45s cubic-bezier(.34, 1.56, .64, 1), pp-sale .35s ease-in 1.85s forwards;
+}
+.pp-reaccion-sorpresa { animation: pp-entra .45s cubic-bezier(.34, 1.56, .64, 1); }
+.pp-reaccion-sorpresa .pinpin { animation: pp-gira .9s cubic-bezier(.45, 0, .2, 1); }
+@keyframes pp-entra { from { opacity: 0; transform: translate(-50%, 40px) scale(.7); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes pp-sale { to { opacity: 0; transform: translate(-50%, 20px) scale(.9); } }
+@keyframes pp-gira { from { transform: scale(1.15) rotateY(0); } to { transform: scale(1.15) rotateY(720deg); } }
+.pp-reaccion-pin { position: relative; display: block; }
+.pp-chispas { position: absolute; left: 50%; top: 42%; width: 0; height: 0; }
+.pp-chispas i {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #e8ec9b;
+  transform: rotate(var(--a)) translateY(0); animation: pp-chispa .7s ease-out .15s forwards; opacity: 0;
+}
+.pp-chispas i:nth-child(even) { background: #a9cee8; width: 8px; height: 8px; }
+@keyframes pp-chispa { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.6); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-70px) scale(1); } }
+
+/* Marcadores del mapa */
+.pp-marcador { background: none; border: none; }
+.pp-marcador svg { width: 40px; display: block; transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); transform-origin: 50% 92%; }
+.pp-marcador .pinpin .pp-flota { animation-delay: var(--pp-delay, 0s); }
+.pp-marcador:hover svg { transform: translateY(-3px); }
+.pp-marcador-abierto { z-index: 1000 !important; }
+.pp-marcador .pinpin[data-estado='selected'] { transform: scale(1.3); }
+@media (prefers-reduced-motion: reduce) { .pp-reaccion, .pp-reaccion .pinpin, .pp-chispas i, .pp-burbuja-chica { animation: none !important; } .pp-chispas { display: none; } }
+
+/* Inicio: "¿Dónde vamos hoy?" en lugar del nombre de la app */
+.titulo-hoy { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ciruela); }
+.hoy-resaltado { background: #e8ec9b; color: #141414; border-radius: 8px; padding: 0 5px; white-space: nowrap; }
+@media (max-width: 350px) { .titulo-hoy { font-size: 22px; } }

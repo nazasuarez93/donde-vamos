@@ -9,6 +9,8 @@ type Props = {
   /** Se mantiene por compatibilidad; Pin Pin siempre sostiene el tenedor. */
   saluda?: boolean;
   estado?: PinPinEstado;
+  /** Cara: feliz (por defecto), celebra (ojos cerrados y boca abierta) o tilde. */
+  cara?: 'feliz' | 'celebra' | 'tilde';
   className?: string;
   style?: React.CSSProperties;
   title?: string;
@@ -26,8 +28,9 @@ const Destello = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   />
 );
 
-export default function Pini({ estado = 'idle', className, style, title }: Props) {
-  const visitado = estado === 'visited';
+export default function Pini({ estado = 'idle', cara, className, style, title }: Props) {
+  const visitado = cara === 'tilde' || (!cara && estado === 'visited');
+  const celebra = cara === 'celebra';
   return (
     <svg
       viewBox="0 0 200 220"
@@ -56,6 +59,11 @@ export default function Pini({ estado = 'idle', className, style, title }: Props
           <circle cx="100" cy="88" r="31" fill="#FFFFFF" />
           {visitado ? (
             <path d="M86 89 L96 99 L115 78" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          ) : celebra ? (
+            <>
+              <path d="M83 85 Q89 77 95 85 M105 85 Q111 77 117 85" fill="none" stroke={INK} strokeWidth="3.8" strokeLinecap="round" />
+              <path d="M89 94 Q100 110 111 94 Z" fill={INK} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+            </>
           ) : (
             <>
               <g className="pp-ojos">

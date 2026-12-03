@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Ilus, { LogoTexto } from '@/components/Ilus';
-import Pini from '@/components/Pini';
+import PinPinTocable from '@/components/PinPinTocable';
 
 type Props = {
   backHref?: string;
@@ -31,11 +31,11 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
         </div>
       </header>
       <header className="topbar topbar-saludo topbar-edi solo-editorial">
-        <Pini style={{ width: 60 }} className="saludo-pini" />
+        <PinPinTocable width={60} className="saludo-pini" />
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
-          <h1 style={{ margin: 0 }}>
-            <LogoTexto className="sobre-lima logo-titulo" />
+          <h1 className="titulo-hoy">
+            ¿Dónde vamos <span className="hoy-resaltado">hoy?</span>
           </h1>
           {groupName && (
             <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">

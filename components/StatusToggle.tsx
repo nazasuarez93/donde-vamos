@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import type { PlaceStatus } from '@/lib/types';
 import Ilus from '@/components/Ilus';
+import { pinpin } from '@/components/PinPinReaccion';
 
 export default function StatusToggle({ placeId, status, visitedOn }: { placeId: string; status: PlaceStatus; visitedOn: string | null }) {
   const router = useRouter();
@@ -21,7 +22,10 @@ export default function StatusToggle({ placeId, status, visitedOn }: { placeId: 
       .eq('id', placeId);
     setSaving(false);
     if (error) setError('No se pudo guardar. Probá de nuevo.');
-    else router.refresh();
+    else {
+      if (next === 'fuimos') pinpin('fuimos', '¡Anotado, ya fueron!');
+      router.refresh();
+    }
   }
 
   if (status === 'fuimos') {
