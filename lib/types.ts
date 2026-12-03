@@ -76,3 +76,20 @@ export const CATEGORY_LABEL: Record<CategoryId, string> = {
 };
 
 export const CATEGORY_ORDER: CategoryId[] = ['desayuno', 'almuerzo', 'merienda', 'cena', 'evento'];
+
+export type RsvpResponse = 'voy' | 'quizas' | 'no';
+
+export type GroupEvent = {
+  id: string;
+  title: string;
+  starts_at: string;
+  ends_at: string | null;
+  place_id: string | null;
+  notes: string | null;
+  created_by: string | null;
+  created_at: string;
+  places?: { id: string; name: string; category_id: CategoryId | null; city: string | null; address: string | null } | null;
+  event_attendees?: { user_id: string; response: RsvpResponse }[];
+};
+
+export const RSVP_LABEL: Record<RsvpResponse, string> = { voy: 'Voy', quizas: 'Quizás', no: 'No puedo' };

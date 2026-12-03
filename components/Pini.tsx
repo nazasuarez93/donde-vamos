@@ -18,6 +18,8 @@ function porPagina(ruta: string | null): { accion: PinPinAccion; dice: [string, 
   if (r.startsWith('/mapa')) return { accion: 'marca', dice: ['¡acá!', '¡vamos!'] };
   if (r.startsWith('/lugares/nuevo')) return { accion: 'marca', dice: ['¡pinneá!', '¡acá!'] };
   if (r.startsWith('/lugares/')) return { accion: 'come', dice: ['ñam ñam', '¡rico!'] };
+  if (r.startsWith('/calendario/nuevo')) return { accion: 'marca', dice: ['¿qué día?', '¡anotado!'] };
+  if (r.startsWith('/calendario')) return { accion: 'busca', dice: ['¿cuándo?', '¡armemos!'] };
   if (r.startsWith('/colecciones') || r.startsWith('/compartido')) return { accion: 'busca', dice: ['¿un viaje?', '¡armemos!'] };
   if (r.startsWith('/perfil')) return { accion: 'saluda', dice: ['¡hola!', '¡sos vos!'] };
   if (r.startsWith('/como-usar')) return { accion: 'llama', dice: ['toc toc', '¡escribime!'] };

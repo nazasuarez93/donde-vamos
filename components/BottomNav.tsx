@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Ilus from '@/components/Ilus';
 import Icono from '@/components/Icono';
 
-type Tab = 'inicio' | 'mapa' | 'viajes' | 'agregar' | 'perfil';
+type Tab = 'inicio' | 'mapa' | 'viajes' | 'agregar' | 'perfil' | 'calendario';
 
 export default function BottomNav({ active }: { active: Tab }) {
   return (
@@ -34,6 +34,12 @@ export default function BottomNav({ active }: { active: Tab }) {
               </svg>
             </span>
             <span className="nav-txt">Agregar</span>
+          </Link>
+        </li>
+        <li>
+          <Link href="/calendario" aria-current={active === 'calendario' ? 'page' : undefined}>
+            <Icono name="calendario" className="nav-ico-cal" />
+            <span className="nav-txt">Calendario</span>
           </Link>
         </li>
         <li>

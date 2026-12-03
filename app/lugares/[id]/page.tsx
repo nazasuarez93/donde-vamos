@@ -129,6 +129,14 @@ export default async function PlacePage({
         </details>
       )}
 
+      <section className="section card plan-cta">
+        <div>
+          <h2 style={{ fontSize: 18 }}>¿Lo armamos?</h2>
+          <p className="muted" style={{ margin: 0 }}>Elegí un día y avisale al grupo.</p>
+        </div>
+        <Link href={`/calendario/nuevo?lugar=${place.id}`} className="btn btn-primario btn-chico">Armar plan</Link>
+      </section>
+
       <section className="section card" style={{ padding: 16 }}>
         <h2 style={{ fontSize: 20 }}>¿Ya fueron?</h2>
         <StatusToggle placeId={place.id} status={place.status} visitedOn={place.visited_on} />
