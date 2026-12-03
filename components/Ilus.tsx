@@ -1,11 +1,11 @@
 import Pini from './Pini';
 import Icono from './Icono';
 
-/** [¿DÓNDE VAMOS?] con DÓNDE resaltado (lima sobre lila; lila sobre lima con la clase sobre-lima). */
+/** ¿dónde vamos? en minúscula, con "vamos" resaltado en lima suave. */
 export function LogoTexto({ className }: { className?: string }) {
   return (
     <span className={['logo-texto', className].filter(Boolean).join(' ')}>
-      <span className="logo-corchete">[</span>¿<span className="logo-donde">DÓNDE</span> VAMOS?<span className="logo-corchete">]</span>
+      ¿dónde <span className="logo-donde">vamos</span>?
     </span>
   );
 }
@@ -13,7 +13,7 @@ export function LogoTexto({ className }: { className?: string }) {
 /**
  * Ilustración que cambia según el estilo de la app.
  * Renderiza las dos versiones y el CSS muestra la que corresponde
- * (html[data-estilo="editorial"] o "carpinchos"), así no hay parpadeo.
+ * (html[data-estilo="fresca"] o "carpinchos"), así no hay parpadeo.
  */
 const SRC: Record<string, string> = {
   logo: '/img/logo.png',
@@ -27,8 +27,8 @@ const SRC: Record<string, string> = {
   casa: '/icons/casa.png',
   perfil: '/icons/perfil.png',
 };
-// en el estilo editorial, los íconos de carpinchos pasan a íconos de línea
-const ICONO: Record<string, string> = { patita: 'azar', corazon: 'corazon', hoja: 'marcador', casa: 'casa', perfil: 'usuario' };
+// en el estilo fresco, los íconos de carpinchos pasan a íconos de línea
+const ICONO: Record<string, string> = { patita: 'azar', corazon: 'corazon', hoja: 'guardado', casa: 'brujula', perfil: 'usuario' };
 
 type Props = { name: keyof typeof SRC | string; alt?: string; className?: string; style?: React.CSSProperties; saluda?: boolean };
 

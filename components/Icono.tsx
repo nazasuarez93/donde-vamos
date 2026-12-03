@@ -1,4 +1,4 @@
-/** Íconos de línea del estilo editorial (trazo grueso, color del texto). */
+/** Íconos de línea del estilo fresco (trazo grueso, color del texto). */
 const PATHS: Record<string, React.ReactNode> = {
   casa: <><path d="M4 11.5 12 4l8 7.5" /><path d="M6 10v9.5h12V10" /><path d="M10 19.5v-5h4v5" /></>,
   mapa: <><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z" /><path d="M9 4.5v13M15 6.5v13" /></>,
@@ -9,6 +9,8 @@ const PATHS: Record<string, React.ReactNode> = {
   azar: <path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.5 0 2.5-1.3 3.4-3M14.1 10c.9-1.7 1.9-3 3.4-3H20M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5" />,
   cubiertos: <path d="M7 3v5a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.2 1.4-3 5.5-3 8.5 0 1.4 1.3 2.5 3 2.5" />,
   entrada: <><path d="M4 7.5h16v3a1.5 1.5 0 0 0 0 3v3H4v-3a1.5 1.5 0 0 0 0-3z" /><path d="M10 7.5v9" strokeDasharray="1.6 1.8" /></>,
+  brujula: <><circle cx="12" cy="12" r="8.5" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>,
+  guardado: <path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />,
   pin: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
 };
 
@@ -22,7 +24,7 @@ export default function Icono({ name, size = 24, className, style }: { name: str
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={2.2}
+      strokeWidth={1.6}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

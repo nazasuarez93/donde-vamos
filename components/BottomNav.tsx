@@ -11,7 +11,7 @@ export default function BottomNav({ active }: { active: Tab }) {
         <li>
           <Link href="/" aria-current={active === 'inicio' ? 'page' : undefined}>
             <Ilus name="casa" alt="" />
-            Inicio
+            <span className="nav-txt"><span className="solo-carpinchos">Inicio</span><span className="solo-editorial">Explorar</span></span>
           </Link>
         </li>
         <li>
@@ -23,29 +23,29 @@ export default function BottomNav({ active }: { active: Tab }) {
                 <path d="M9 4v14M15 6v14" fill="none" />
               </svg>
             </span>
-            Mapa
+            <span className="nav-txt">Mapa</span>
           </Link>
         </li>
         <li>
-          <Link href="/lugares/nuevo" aria-current={active === 'agregar' ? 'page' : undefined}>
+          <Link href="/lugares/nuevo" className="nav-agregar" aria-current={active === 'agregar' ? 'page' : undefined}>
             <span className="nav-plus" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#523354" strokeWidth="2.4" strokeLinecap="round">
                 <path d="M12 5v14M5 12h14" />
               </svg>
             </span>
-            Agregar
+            <span className="nav-txt">Agregar</span>
           </Link>
         </li>
         <li>
           <Link href="/colecciones" aria-current={active === 'viajes' ? 'page' : undefined}>
             <Ilus name="hoja" alt="" />
-            Viajes
+            <span className="nav-txt"><span className="solo-carpinchos">Viajes</span><span className="solo-editorial">Guardados</span></span>
           </Link>
         </li>
         <li>
           <Link href="/perfil" aria-current={active === 'perfil' ? 'page' : undefined}>
             <Ilus name="perfil" alt="" />
-            Perfil
+            <span className="nav-txt">Perfil</span>
           </Link>
         </li>
       </ul>

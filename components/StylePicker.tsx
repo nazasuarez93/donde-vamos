@@ -5,14 +5,14 @@ import { applyEstilo, ESTILO_KEY, leerEstilo, type EstiloPref } from '@/lib/them
 import Pini from './Pini';
 
 export default function StylePicker() {
-  const [estilo, setEstilo] = useState<EstiloPref>('editorial');
+  const [estilo, setEstilo] = useState<EstiloPref>('fresca');
 
   useEffect(() => setEstilo(leerEstilo()), []);
 
   function choose(next: EstiloPref) {
     setEstilo(next);
     try {
-      if (next === 'editorial') localStorage.removeItem(ESTILO_KEY);
+      if (next === 'fresca') localStorage.removeItem(ESTILO_KEY);
       else localStorage.setItem(ESTILO_KEY, next);
     } catch {}
     applyEstilo(next);
@@ -22,9 +22,9 @@ export default function StylePicker() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <h2 style={{ fontSize: 20 }}>Estilo de la app</h2>
       <div className="tema" role="group" aria-label="Estilo de la app">
-        <button type="button" className="tab" aria-pressed={estilo === 'editorial'} onClick={() => choose('editorial')}>
+        <button type="button" className="tab" aria-pressed={estilo === 'fresca'} onClick={() => choose('fresca')}>
           <Pini saluda={false} style={{ width: 22 }} />
-          Editorial
+          Fresco
         </button>
         <button type="button" className="tab" aria-pressed={estilo === 'carpinchos'} onClick={() => choose('carpinchos')}>
           <img src="/img/logo.png" alt="" style={{ width: 24, height: 24 }} />

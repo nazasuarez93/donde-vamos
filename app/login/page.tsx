@@ -109,13 +109,13 @@ export default function LoginPage() {
             <br />
             Armá,
             <br />
-            <span className="lema-corchete">[Salí.]</span>
+            <span className="lema-corchete">Salí.</span>
           </p>
           <div className="bento bento-lila stickers" aria-hidden="true">
-            <span className="sticker" style={{ background: '#D8E036', transform: 'rotate(-8deg)' }}><Icono name="pin" /></span>
+            <span className="sticker" style={{ background: '#E8EF9E', transform: 'rotate(-8deg)' }}><Icono name="pin" /></span>
             <span className="sticker" style={{ transform: 'rotate(6deg)' }}><Icono name="cubiertos" /></span>
             <span className="sticker" style={{ transform: 'rotate(4deg)' }}><Icono name="entrada" /></span>
-            <span className="sticker" style={{ background: '#D8E036', transform: 'rotate(-6deg)' }}><Icono name="marcador" /></span>
+            <span className="sticker" style={{ background: '#E8EF9E', transform: 'rotate(-6deg)' }}><Icono name="marcador" /></span>
           </div>
         </div>
       </div>

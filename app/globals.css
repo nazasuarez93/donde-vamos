@@ -186,139 +186,166 @@ html, body { overflow-x: hidden; }
 .tema .tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 13px; }
 
 /* =====================================================================
-   Estilo de la app: "editorial" (por defecto) o "carpinchos".
+   Estilo de la app: "fresca" (por defecto) o "carpinchos".
    Lo marca data-estilo en <html> (ver lib/theme.ts). Las ilustraciones
    vienen en las dos versiones y acá se muestra la que corresponde.
+   (.solo-editorial = todo lo que no es carpinchos)
    ===================================================================== */
-:root[data-estilo='editorial'] .solo-carpinchos,
-:root:not([data-estilo='editorial']) .solo-editorial { display: none !important; }
+:root:not([data-estilo='carpinchos']) .solo-carpinchos,
+:root[data-estilo='carpinchos'] .solo-editorial { display: none !important; }
 .marca-corchete { white-space: nowrap; }
 
-:root[data-estilo='editorial'] {
-  --rosa: #d8e036;          /* lima ácido */
-  --rosa-borde: #341509;
-  --lila: #c8b6ff;          /* lila pastel */
-  --lila-borde: #341509;
-  --lavanda: #c8b6ff;
-  --violeta: #341509;
-  --violeta-borde: #341509;
-  --rosa-viejo: #341509;
-  --ciruela: #341509;       /* marrón expreso */
-  --ciruela-suave: #6b5248;
-  --menta: #d8e036;
-  --crema: #faf7f2;         /* blanco hueso */
-  --crema-2: #faf7f2;
-  --borde: #341509;
-  --fondo: #f5efe6;         /* crema cálido */
+/* ---------- Fresco: blanco, pasteles verde y celeste, negro ---------- */
+:root[data-estilo='fresca'] {
+  --rosa: #e8ef9e;          /* acento activo (lima suave) */
+  --rosa-borde: #e8ef9e;
+  --lila: #c7ddf2;          /* celeste pastel */
+  --lila-borde: #c7ddf2;
+  --lavanda: #c7ddf2;
+  --violeta: #141414;       /* CTA */
+  --violeta-borde: #141414;
+  --rosa-viejo: #e1e2e6;
+  --ciruela: #141414;       /* texto */
+  --ciruela-suave: #6e7179; /* metadata */
+  --menta: #cde3b6;         /* verde pastel */
+  --salvia: #cde3b6;
+  --crema: #ffffff;         /* tarjetas */
+  --crema-2: #f5f6f8;
+  --borde: #ecedf0;
+  --fondo: #ffffff;
   --grilla: transparent;
-  --superficie: #faf7f2;
-  --tinta: #341509;
-  --ok-fondo: #eef3c2;
-  --hover-anillo: #f5efe6;
-  --font-titulo: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-texto: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --superficie: #f5f6f8;    /* buscadores, campos */
+  --tinta: #141414;
+  --ok-fondo: #eef5e6;
+  --hover-anillo: #ffffff;
+  --font-titulo: 'Inter', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, sans-serif;
   --sombra: none;
   --sombra-btn: none;
 }
-:root[data-estilo='editorial'] body { background-image: none; font-weight: 500; }
-:root[data-estilo='editorial'] h1,
-:root[data-estilo='editorial'] h2,
-:root[data-estilo='editorial'] h3 { font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
-:root[data-estilo='editorial'] :is(.card, .btn, .input, .select, .textarea, .chip, .tabs, .error, .ok, .howto-video) { border-width: 1.5px; }
-:root[data-estilo='editorial'] .card { border-radius: 20px; }
-:root[data-estilo='editorial'] .btn { font-weight: 600; }
-:root[data-estilo='editorial'] .btn:hover { box-shadow: 0 0 0 3px var(--rosa); }
-:root[data-estilo='editorial'] .btn-primario { color: #faf7f2; }
-:root[data-estilo='editorial'] .tab[aria-pressed='true'] { background: var(--ciruela) !important; border-color: var(--ciruela) !important; color: var(--fondo); }
-:root[data-estilo='editorial'] .chip-cat { background: var(--superficie); border-color: var(--ciruela); }
-:root[data-estilo='editorial'] .chip-instagram { background: var(--lila); border-color: var(--lila); }
-:root[data-estilo='editorial'] .place-thumb { background: var(--lila); border: 1.5px solid var(--ciruela); }
-:root[data-estilo='editorial'] .hero-photo { background: var(--lila); border: 1.5px solid var(--ciruela); border-radius: 20px; }
+:root[data-estilo='fresca'] body { background-image: none; font-weight: 400; }
+:root[data-estilo='fresca'] h1,
+:root[data-estilo='fresca'] h2,
+:root[data-estilo='fresca'] h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+:root[data-estilo='fresca'] .muted { font-weight: 400; }
+:root[data-estilo='fresca'] .card { border: 1px solid var(--borde); border-radius: 24px; }
+:root[data-estilo='fresca'] .btn { border: none; font-weight: 600; font-size: 15px; min-height: 50px; }
+:root[data-estilo='fresca'] .btn:hover { box-shadow: 0 0 0 3px var(--rosa); }
+:root[data-estilo='fresca'] .btn-primario { background: #141414; color: #ffffff; }
+:root[data-estilo='fresca'] .btn-suave { background: var(--superficie); }
+:root[data-estilo='fresca'] .btn-peligro { background: #ffffff; border: 1px solid #e1e2e6; }
+:root[data-estilo='fresca'] .btn-chico { min-height: 40px; font-size: 14px; }
+:root[data-estilo='fresca'] :is(.input, .select, .textarea) { border: none; background: var(--superficie); font-weight: 400; color: var(--ciruela); }
+:root[data-estilo='fresca'] .textarea { border-radius: 24px; }
+:root[data-estilo='fresca'] .tabs { border: none; background: var(--superficie); }
+:root[data-estilo='fresca'] .tab { font-weight: 500; border: none; }
+:root[data-estilo='fresca'] .tab[aria-pressed='true'] { background: #141414 !important; color: #ffffff; font-weight: 600; }
+:root[data-estilo='fresca'] .chip { border: none; background: var(--superficie); font-weight: 500; padding: 5px 12px; }
+:root[data-estilo='fresca'] .chip-pendiente { background: #e8ef9e; }
+:root[data-estilo='fresca'] .chip-fuimos { background: #cde3b6; }
+:root[data-estilo='fresca'] .chip-instagram { background: #c7ddf2; }
+:root[data-estilo='fresca'] .chip-cat { background: #ffffff; box-shadow: inset 0 0 0 1px #e1e2e6; }
+:root[data-estilo='fresca'] .place-card { border-radius: 24px; padding: 8px; align-items: center; }
+:root[data-estilo='fresca'] .place-info h3 { font-weight: 600; font-size: 16px; }
+:root[data-estilo='fresca'] .place-thumb { width: 84px; height: 84px; border-radius: 18px; background: #cde3b6; border: none; }
+:root[data-estilo='fresca'] .lista > :nth-child(even) .place-thumb { background: #c7ddf2; }
+:root[data-estilo='fresca'] .hero-photo { background: #cde3b6; border: none; border-radius: 24px; }
+:root[data-estilo='fresca'] .error { border: 1px solid #e1e2e6; }
+:root[data-estilo='fresca'] .ok { border: none; background: #eef5e6; }
+:root[data-estilo='fresca'] .bot-card { background: #c7ddf2; border: none; color: #141414; }
+:root[data-estilo='fresca'] .howto-num { background: #141414; font-weight: 600; }
+:root[data-estilo='fresca'] .howto-video { border: none; background: #c7ddf2; }
+:root[data-estilo='fresca'] .input:focus,
+:root[data-estilo='fresca'] .select:focus,
+:root[data-estilo='fresca'] .textarea:focus { outline: 2px solid #141414; outline-offset: 2px; }
+:root[data-estilo='fresca'] .tema { border: none; background: var(--superficie); }
 
-/* Encabezado: título en minúscula y el corchete como recurso de marca */
-:root[data-estilo='editorial'] .saludo-pregunta { text-transform: lowercase; }
-.brand .logo-texto, .brand .logo-texto span { font-size: 18px; }
+/* Encabezado */
+.brand .logo-texto, .brand .logo-texto span { font-size: 19px; }
 .brand .logo-texto { color: var(--ciruela); }
-:root[data-estilo='editorial'] .saludo-pregunta { font-size: 28px; }
-:root[data-estilo='editorial'] .marca-corchete { background: var(--lila); color: var(--tinta); border-radius: 8px; padding: 0 4px; }
-:root[data-estilo='editorial'] .marca-corchete::before { content: '['; }
-:root[data-estilo='editorial'] .marca-corchete::after { content: ']'; }
-:root[data-estilo='editorial'] .saludo-logo { width: 58px; height: auto; }
+:root[data-estilo='fresca'] .brand .pini { width: 36px; }
+.topbar-fresca { flex-direction: column; align-items: stretch; gap: 14px; padding-top: 16px; }
+.fresca-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fresca-grupo { flex: 1; min-width: 0; justify-content: center; font-weight: 500; color: var(--ciruela-suave); }
+.fresca-grupo strong { font-weight: 600; }
+.fresca-hola { white-space: nowrap; font-size: 14px; color: var(--ciruela-suave); }
+.fresca-mas { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 1px solid #e6e7ea; display: flex; align-items: center; justify-content: center; color: var(--ciruela); }
+.fresca-titulo { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; margin: 0; }
 
-/* Pini en lugar de los carpinchos */
+/* Pini */
 .pini { display: block; color: var(--ciruela); }
-:root[data-estilo='editorial'] .brand .pini { width: 40px; }
-:root[data-estilo='editorial'] .empty .pini { width: 140px; }
-:root[data-estilo='editorial'] .bot-card-img.pini { width: 72px; }
+:root[data-estilo='fresca'] .empty .pini { width: 140px; }
+:root[data-estilo='fresca'] .bot-card-img.pini { width: 72px; }
 
-/* Barra de navegación: píldora flotante marrón */
-:root[data-estilo='editorial'] .bottom-nav {
-  left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
-  max-width: 496px; margin: 0 auto; border: none; border-radius: 999px; background: #341509; padding: 8px 6px;
+/* Barra de navegación: píldora negra flotante.
+   La pestaña activa es una píldora blanca con ícono y texto; las otras, solo ícono. */
+:root[data-estilo='fresca'] .bottom-nav {
+  left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom));
+  max-width: 492px; margin: 0 auto; border: none; border-radius: 999px; background: #141414; padding: 8px;
 }
-:root[data-estilo='editorial'] .bottom-nav a { color: #faf7f2; font-weight: 500; }
-:root[data-estilo='editorial'] .bottom-nav a[aria-current='page'] { color: #d8e036; font-weight: 700; }
-:root[data-estilo='editorial'] .bottom-nav .nav-plus { width: 40px; height: 40px; background: #d8e036; border: 2px solid #faf7f2; }
-:root[data-estilo='editorial'] .bottom-nav .nav-plus path { stroke: #341509; }
-
-/* Editorial + modo oscuro */
-:root[data-estilo='editorial'][data-theme='dark'] {
-  --ciruela: #f5efe6;
-  --ciruela-suave: #cdbfb2;
-  --crema: #2a1c15;
-  --crema-2: #241812;
-  --borde: #6b5248;
-  --fondo: #1a110d;
-  --superficie: #241812;
-  --rosa-borde: #d8e036;
-  --lila-borde: #c8b6ff;
-  --violeta: #d8e036;
-  --violeta-borde: #d8e036;
-  --rosa-viejo: #c8b6ff;
-  --ok-fondo: #2f3410;
-  --hover-anillo: #1a110d;
+:root[data-estilo='fresca'] .bottom-nav ul { justify-content: space-between; align-items: center; gap: 4px; }
+:root[data-estilo='fresca'] .bottom-nav li { flex: 0 0 auto; }
+:root[data-estilo='fresca'] .bottom-nav a {
+  flex-direction: row; gap: 7px; width: 50px; height: 50px; justify-content: center; border-radius: 999px;
+  background: #2a2a2c; color: #ffffff; font-size: 14px; font-weight: 600;
 }
-:root[data-estilo='editorial'][data-theme='dark'] .btn-primario { color: #341509; }
-:root[data-estilo='editorial'][data-theme='dark'] .btn { color: #341509; }
-:root[data-estilo='editorial'][data-theme='dark'] .btn-suave,
-:root[data-estilo='editorial'][data-theme='dark'] .btn-peligro { color: var(--ciruela); }
-:root[data-estilo='editorial'][data-theme='dark'] .tab[aria-pressed='true'] { background: #d8e036 !important; border-color: #d8e036 !important; color: #341509; }
-:root[data-estilo='editorial'][data-theme='dark'] .bottom-nav { background: #2a1c15; border: 1.5px solid #6b5248; }
-:root[data-estilo='editorial'][data-theme='dark'] img[src*='ventana.png'],
-:root[data-estilo='editorial'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
+:root[data-estilo='fresca'] .bottom-nav a svg { width: 21px; height: 21px; }
+:root[data-estilo='fresca'] .bottom-nav .nav-txt { display: none; }
+:root[data-estilo='fresca'] .bottom-nav a[aria-current='page'] { width: auto; padding: 0 18px 0 14px; background: #ffffff; color: #141414; }
+:root[data-estilo='fresca'] .bottom-nav a[aria-current='page'] .nav-txt { display: inline; }
+:root[data-estilo='fresca'] .bottom-nav .nav-plus { width: auto; height: auto; background: transparent; border: none; }
+:root[data-estilo='fresca'] .bottom-nav .nav-plus path { stroke: currentColor; stroke-width: 1.8; }
+:root[data-estilo='fresca'] .bottom-nav a.nav-agregar:not([aria-current='page']) { background: #e8ef9e; color: #141414; }
 
-/* Logo editorial: [¿DÓNDE VAMOS?] en mayúscula, DÓNDE resaltado */
-.logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 20px; border-radius: 20px; background: #c8b6ff; border: 1.5px solid #341509; }
-.logo-texto { font-family: var(--font-titulo); font-weight: 800; font-size: 26px; letter-spacing: -0.01em; line-height: 1.1; color: #341509; white-space: nowrap; }
-.logo-corchete { font-weight: 500; }
-.logo-donde { background: #d8e036; color: #341509; border-radius: 6px; padding: 0 4px; }
-.logo-texto.sobre-lima .logo-donde { background: #c8b6ff; }
-.logo-pill { display: flex; align-items: center; gap: 8px; align-self: flex-start; max-width: 100%; padding: 5px 16px 5px 8px; border-radius: 999px; background: #d8e036; border: 1.5px solid #341509; }
-.logo-pill .logo-texto { font-size: 19px; }
-.topbar-edi { padding-top: 18px; }
-.saludo-pini { flex-shrink: 0; }
+/* Logo: ¿dónde vamos? con "vamos" resaltado */
+.logo-editorial { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px 20px; border-radius: 28px; background: #cde3b6; }
+.logo-texto { font-family: var(--font-titulo); font-weight: 700; font-size: 28px; letter-spacing: -0.03em; line-height: 1.1; color: #141414; white-space: nowrap; }
+.logo-donde { background: #e8ef9e; color: #141414; border-radius: 8px; padding: 0 5px; }
 .logo-titulo { font-size: 24px; color: var(--ciruela); }
-@media (max-width: 350px) { .logo-titulo { font-size: 20px; } }
-.edi-saludo { margin: 0; font-size: 15px; font-weight: 500; }
-.edi-saludo a { text-decoration: none; }
-@media (max-width: 340px) { .logo-pill .logo-texto { font-size: 16px; } }
+.saludo-pini { flex-shrink: 0; }
 
-/* Login editorial: grilla bento */
+/* Login fresco */
 .login-bento { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
-.logo-grande { width: 100%; padding: 22px 16px 24px; }
-.logo-editorial .pini { color: #341509; }
+.logo-grande { width: 100%; padding: 26px 16px 26px; }
+.logo-editorial .pini { color: #141414; }
 .login-fila { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
-.bento { margin: 0; border: 1.5px solid #341509; border-radius: 20px; padding: 18px; color: #341509; }
-.bento-lima { background: #d8e036; }
-.bento-lila { background: #c8b6ff; }
-.lema { font-family: var(--font-titulo); font-weight: 800; font-size: 24px; line-height: 1.08; letter-spacing: -0.03em; }
-.lema-corchete { background: #faf7f2; border-radius: 8px; padding: 0 4px; }
+.bento { margin: 0; border-radius: 24px; padding: 18px; color: #141414; }
+.bento-lima { background: #e8ef9e; }
+.bento-lila { background: #c7ddf2; }
+.lema { font-family: var(--font-titulo); font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -0.02em; }
+.lema-corchete { background: #ffffff; border-radius: 8px; padding: 0 5px; }
 .stickers { display: grid; grid-template-columns: repeat(2, 48px); gap: 10px; justify-content: center; align-content: center; }
-.sticker { width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; background: #faf7f2; border: 4px solid #faf7f2; box-shadow: 0 0 0 2px #341509; display: flex; align-items: center; justify-content: center; color: #341509; }
+.sticker { width: 48px; height: 48px; box-sizing: border-box; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; color: #141414; }
 .sticker svg { width: 22px; height: 22px; }
-/* En oscuro, el formulario del login va sobre una superficie que se distingue del fondo */
-:root[data-estilo='editorial'][data-theme='dark'] .card { background: #2a1c15; border-color: #6b5248; }
-:root[data-estilo='editorial'][data-theme='dark'] .input,
-:root[data-estilo='editorial'][data-theme='dark'] .select,
-:root[data-estilo='editorial'][data-theme='dark'] .textarea { background: #1a110d; border-color: #6b5248; }
-:root[data-estilo='editorial'][data-theme='dark'] .tabs { background: #1a110d; border-color: #6b5248; }
+
+/* ---------- Fresco + modo oscuro ---------- */
+:root[data-estilo='fresca'][data-theme='dark'] {
+  --ciruela: #f5f6f8;
+  --ciruela-suave: #a3a6ae;
+  --crema: #1d1e21;
+  --crema-2: #1d1e21;
+  --borde: #2c2d31;
+  --fondo: #121214;
+  --superficie: #26272b;
+  --rosa-viejo: #3a3b40;
+  --ok-fondo: #26301d;
+  --hover-anillo: #121214;
+}
+:root[data-estilo='fresca'][data-theme='dark'] .btn-primario { background: #e8ef9e; color: #141414; }
+:root[data-estilo='fresca'][data-theme='dark'] .btn { color: #141414; }
+:root[data-estilo='fresca'][data-theme='dark'] .btn-suave,
+:root[data-estilo='fresca'][data-theme='dark'] .btn-peligro { color: var(--ciruela); background: var(--superficie); border-color: #3a3b40; }
+:root[data-estilo='fresca'][data-theme='dark'] .tab[aria-pressed='true'] { background: #e8ef9e !important; color: #141414; }
+:root[data-estilo='fresca'][data-theme='dark'] .chip { color: #141414; }
+:root[data-estilo='fresca'][data-theme='dark'] .chip:not(.chip-pendiente):not(.chip-fuimos):not(.chip-instagram) { color: var(--ciruela); }
+:root[data-estilo='fresca'][data-theme='dark'] .chip-cat { background: var(--superficie); box-shadow: none; }
+:root[data-estilo='fresca'][data-theme='dark'] .bottom-nav { background: #1d1e21; box-shadow: inset 0 0 0 1px #2c2d31; }
+:root[data-estilo='fresca'][data-theme='dark'] .bottom-nav a { background: #2c2d31; }
+:root[data-estilo='fresca'][data-theme='dark'] .bottom-nav a[aria-current='page'] { background: #ffffff; }
+:root[data-estilo='fresca'][data-theme='dark'] .fresca-mas { border-color: #3a3b40; }
+:root[data-estilo='fresca'][data-theme='dark'] .brand .logo-texto { color: var(--ciruela); }
+:root[data-estilo='fresca'][data-theme='dark'] .logo-texto { color: #141414; }
+:root[data-estilo='fresca'][data-theme='dark'] .brand .logo-texto { color: #f5f6f8; }
+:root[data-estilo='fresca'][data-theme='dark'] img[src*='ventana.png'],
+:root[data-estilo='fresca'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
+:root[data-estilo='fresca'] .bot-card .muted, :root[data-estilo='fresca'] .bot-card p { color: #3d4046; }

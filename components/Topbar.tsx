@@ -30,22 +30,30 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
           )}
         </div>
       </header>
-      <header className="topbar topbar-saludo topbar-edi solo-editorial">
-        <Pini style={{ width: 60 }} className="saludo-pini" />
-        <div className="saludo-textos">
-          <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
-          <h1 style={{ margin: 0 }}>
-            <LogoTexto className="sobre-lima logo-titulo" />
-          </h1>
-          {groupName && (
-            <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
-              con <strong>{groupName}</strong>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <header className="topbar topbar-fresca solo-editorial">
+        <div className="fresca-fila">
+          <Pini style={{ width: 46 }} className="saludo-pini" />
+          {groupName ? (
+            <Link href="/perfil" className="saludo-grupo fresca-grupo" title="Cambiar de grupo o invitar">
+              <span className="fresca-hola">{first ? `Hola, ${first}` : '¡Hola!'} · con</span> <strong>{groupName}</strong>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </Link>
+          ) : (
+            <span className="fresca-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
           )}
+          <Link href="/lugares/nuevo" className="fresca-mas" aria-label="Pinnear lugar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </Link>
         </div>
+        <h1 className="fresca-titulo">
+          Encontrá tu
+          <br />
+          próximo plan
+        </h1>
       </header>
       </>
     );

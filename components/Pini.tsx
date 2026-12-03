@@ -1,22 +1,22 @@
 /**
- * Pini, la mascota del estilo editorial: un pin de mapa con cara, brazos y piernas,
+ * Pini, la mascota del estilo fresco: un pin de mapa con cara, brazos y piernas,
  * parado sobre el cuadrado que marca el lugar. Brazos y piernas con contorno oscuro y
  * relleno lima, para que se vean sobre fondos claros y oscuros.
  */
 type Props = { saluda?: boolean; className?: string; style?: React.CSSProperties; title?: string };
 
-const INK = '#341509';
-const LIMA = '#D8E036';
+const INK = '#141414';
+const LIMA = '#E8EF9E';
 
 function Miembro({ d }: { d: string }) {
   return (
     <>
-      <path d={d} fill="none" stroke={INK} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} fill="none" stroke={LIMA} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={LIMA} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
     </>
   );
 }
-const Mano = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r={10} fill="#FAF7F2" stroke={INK} strokeWidth={4} />;
+const Mano = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r={10} fill="#FFFFFF" stroke={INK} strokeWidth={4} />;
 
 export default function Pini({ saluda = true, className, style, title }: Props) {
   return (
@@ -28,7 +28,7 @@ export default function Pini({ saluda = true, className, style, title }: Props) 
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
-      <path d="M100 180 L174 205 L100 230 L26 205 Z" fill="#C8B6FF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M100 180 L174 205 L100 230 L26 205 Z" fill="#C7DDF2" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M93 210 L107 216 M107 210 L93 216" stroke={INK} strokeWidth={4} strokeLinecap="round" />
       <Miembro d="M86 160 L80 200" />
       <Miembro d="M114 160 L120 200" />
@@ -49,8 +49,8 @@ export default function Pini({ saluda = true, className, style, title }: Props) 
       <path d="M100 178 C70 146 46 116 46 84 A54 54 0 0 1 154 84 C154 116 130 146 100 178 Z" fill={LIMA} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
       <path d="M78 80 Q86 70 94 80 M106 80 Q114 70 122 80" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
       <path d="M84 100 Q100 116 116 100" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-      <circle cx={70} cy={96} r={7} fill="#C8B6FF" />
-      <circle cx={130} cy={96} r={7} fill="#C8B6FF" />
+      <circle cx={70} cy={96} r={7} fill="#CDE3B6" />
+      <circle cx={130} cy={96} r={7} fill="#CDE3B6" />
     </svg>
   );
 }
