@@ -42,7 +42,10 @@ export default async function ProfilePage() {
       <Topbar seccion="Perfil" titulo={['todo sobre', 'vos']} />
 
       <Link href="/perfil/datos" className="perfil-yo" aria-label="Editar mis datos">
-        <span className="perfil-av">{iniciales}</span>
+        <span className="perfil-av">{profile?.avatar_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={profile.avatar_url} alt="" />
+        ) : iniciales}</span>
         <span className="perfil-yo-txt">
           <b>{nombre}</b>
           <small>{user.email}</small>

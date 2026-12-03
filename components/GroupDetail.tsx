@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import type { Group } from '@/lib/types';
 import Icono from './Icono';
 
-type Member = { id: string; name: string; role: 'admin' | 'miembro'; isMe: boolean };
+type Member = { id: string; name: string; role: 'admin' | 'miembro'; isMe: boolean; foto?: string | null };
 
 /** Pantalla de un grupo: invitar, integrantes, renombrar y salir. */
 export default function GroupDetail({ group, members, isAdmin, inviteToken }: { group: Group; members: Member[]; isAdmin: boolean; inviteToken: string | null }) {
@@ -18,6 +18,7 @@ export default function GroupDetail({ group, members, isAdmin, inviteToken }: { 
   const [name, setName] = useState(group.name);
   const [editing, setEditing] = useState(false);
   const [origen, setOrigen] = useState('');
+  const [abierto, setAbierto] = useState<string | null>(null);
   useEffect(() => setOrigen(window.location.origin), []);
   const inviteUrl = token && origen ? `${origen}/unirse/${token}` : null;
   const ini = (n: string) => n.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -83,6 +84,32 @@ export default function GroupDetail({ group, members, isAdmin, inviteToken }: { 
     router.refresh();
   }
 
+  const ERRORES: Record<string, string> = {
+    solo_admins: 'Solo los admins pueden hacer esto.',
+    ultimo_admin: 'Tiene que quedar al menos un admin en el grupo.',
+    quitar_admin_primero: 'Primero sacale el rol de admin.',
+  };
+  async function cambiarRol(m: Member) {
+    const nuevo = m.role === 'admin' ? 'miembro' : 'admin';
+    setBusy(true);
+    setError(null);
+    const { error } = await createClient().rpc('set_member_role', { p_group: group.id, p_user: m.id, p_role: nuevo });
+    setBusy(false);
+    setAbierto(null);
+    if (error) return setError(ERRORES[error.message] ?? 'No se pudo cambiar el rol.');
+    router.refresh();
+  }
+  async function sacar(m: Member) {
+    if (!window.confirm(`¿Sacar a ${m.name} de "${group.name}"? Va a dejar de ver los lugares y planes del grupo.`)) return;
+    setBusy(true);
+    setError(null);
+    const { error } = await createClient().rpc('remove_member', { p_group: group.id, p_user: m.id });
+    setBusy(false);
+    setAbierto(null);
+    if (error) return setError(ERRORES[error.message] ?? 'No se pudo sacar a esa persona.');
+    router.refresh();
+  }
+
   const yo = members.find((m) => m.isMe);
   return (
     <>
@@ -138,11 +165,33 @@ export default function GroupDetail({ group, members, isAdmin, inviteToken }: { 
         <h2 className="lista-titulo">Integrantes</h2>
         <ul className="lista-ajustes integrantes">
           {members.map((m, i) => (
-            <li key={m.id} className="fila fila-quieta">
-              <span className="fila-ico integrante-av" data-n={i % 3}>{ini(m.name)}</span>
-              <span className="fila-txt"><b>{m.isMe ? `${m.name} (vos)` : m.name}</b></span>
-              {m.role === 'admin' && (
-                <span className="chip"><Icono name="corona" size={13} /> admin</span>
+            <li key={m.id} className="integrante-item">
+              <div className="fila fila-quieta">
+                {m.foto ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="fila-ico integrante-av integrante-foto" src={m.foto} alt="" />
+                ) : (
+                  <span className="fila-ico integrante-av" data-n={i % 3}>{ini(m.name)}</span>
+                )}
+                <span className="fila-txt"><b>{m.isMe ? `${m.name} (vos)` : m.name}</b></span>
+                {m.role === 'admin' && (
+                  <span className="chip"><Icono name="corona" size={13} /> admin</span>
+                )}
+                {isAdmin && !m.isMe && (
+                  <button type="button" className="boton-circulo integrante-mas" aria-label={`Opciones para ${m.name}`} aria-expanded={abierto === m.id} onClick={() => setAbierto(abierto === m.id ? null : m.id)}>
+                    <span aria-hidden="true">⋯</span>
+                  </button>
+                )}
+              </div>
+              {abierto === m.id && (
+                <div className="integrante-acciones">
+                  <button type="button" className="btn btn-chico btn-suave" disabled={busy} onClick={() => cambiarRol(m)}>
+                    <Icono name="corona" size={14} /> {m.role === 'admin' ? 'Quitar admin' : 'Hacer admin'}
+                  </button>
+                  {m.role !== 'admin' && (
+                    <button type="button" className="btn btn-chico btn-peligro" disabled={busy} onClick={() => sacar(m)}>Sacar del grupo</button>
+                  )}
+                </div>
               )}
             </li>
           ))}

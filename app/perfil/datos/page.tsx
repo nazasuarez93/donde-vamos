@@ -2,6 +2,7 @@ import { getSession } from '@/lib/session';
 import Topbar from '@/components/Topbar';
 import BottomNav from '@/components/BottomNav';
 import ProfileForm from '@/components/ProfileForm';
+import FotoPerfil from '@/components/FotoPerfil';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,7 +17,7 @@ export default async function DatosPage() {
       <Topbar backHref="/perfil" backLabel="Perfil" />
       <h1 className="pantalla-titulo">Mis datos</h1>
       <p className="muted" style={{ margin: '2px 0 14px' }}>Con estos datos te ve tu grupo y te reconoce el bot.</p>
-      <div className="perfil-av perfil-av-grande">{iniciales}</div>
+      <FotoPerfil userId={user.id} foto={profile.avatar_url ?? null} iniciales={iniciales} />
       <div className="card" style={{ padding: 18 }}>
         <ProfileForm profile={profile} phone={(phone as string | null) ?? null} />
         <label className="field" style={{ marginTop: 14 }}>

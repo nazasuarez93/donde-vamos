@@ -29,13 +29,15 @@ export default async function GrupoPage({ searchParams }: { searchParams: Promis
       .maybeSingle(),
   ]);
   const ids = (memberRows ?? []).map((m) => m.user_id);
-  const { data: people } = ids.length ? await supabase.from('profiles').select('id, display_name').in('id', ids) : { data: [] };
+  const { data: people } = ids.length ? await supabase.from('profiles').select('id, display_name, avatar_url').in('id', ids) : { data: [] };
   const nameOf = new Map((people ?? []).map((p) => [p.id, p.display_name ?? 'Sin nombre']));
+  const fotoOf = new Map((people ?? []).map((p) => [p.id, (p.avatar_url as string | null) ?? null]));
   const members = (memberRows ?? []).map((m) => ({
     id: m.user_id,
     name: nameOf.get(m.user_id) ?? 'Sin nombre',
     role: m.role as 'admin' | 'miembro',
     isMe: m.user_id === user.id,
+    foto: fotoOf.get(m.user_id) ?? null,
   }));
   const isAdmin = members.some((m) => m.isMe && m.role === 'admin');
 

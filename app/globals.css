@@ -1064,3 +1064,15 @@ details[open] > .desplegable::after { transform: rotate(-135deg); margin-bottom:
 .titulo-seccion { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave, #6e7179); margin: 26px 0 10px; padding-top: 18px; border-top: 1px solid rgba(127,127,127,.22); }
 .perfil-salir { display: block !important; text-align: left; }
 .perfil-salir .lista-ajustes { width: 100%; }
+/* Foto de perfil */
+.perfil-av { overflow: hidden; }
+.perfil-av img, .integrante-foto { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.integrante-foto { width: 38px; height: 38px; flex-shrink: 0; padding: 0; }
+.foto-perfil { text-align: center; margin-bottom: 16px; }
+.foto-boton { position: relative; border: none; cursor: pointer; overflow: visible; padding: 0; margin-bottom: 10px; }
+.foto-boton img { position: absolute; inset: 0; }
+.foto-camara { position: absolute; right: -2px; bottom: -2px; width: 30px; height: 30px; border-radius: 50%; background: #e8ec9b; color: #141414; display: flex; align-items: center; justify-content: center; border: 3px solid var(--fondo, #fff); }
+/* Acciones sobre integrantes */
+.integrante-item { list-style: none; }
+.integrante-mas { margin-left: 6px; font-size: 20px; line-height: 1; }
+.integrante-acciones { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 14px 12px 64px; }
