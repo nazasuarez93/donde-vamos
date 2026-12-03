@@ -353,7 +353,8 @@ html, body { overflow-x: hidden; }
 :root[data-estilo='fresca'][data-theme='dark'] img[src$='/img/saludo.png'] { border-radius: 0; }
 :root[data-estilo='fresca'] .bot-card .muted, :root[data-estilo='fresca'] .bot-card p { color: #3d4046; }
 :root[data-estilo='fresca'][data-theme='dark'] .logo-titulo { color: var(--ciruela); }
-:root[data-estilo='fresca'] .saludo-hola { font-weight: 500; color: var(--ciruela-suave); }
+:root[data-estilo='fresca'] .saludo-hola { font-size: 15px; font-weight: 600; color: #3d4046; -webkit-text-fill-color: #3d4046; opacity: 1; position: relative; z-index: 1; }
+:root[data-estilo='fresca'][data-theme='dark'] .saludo-hola { color: #d4d6db; -webkit-text-fill-color: #d4d6db; }
 
 /* ---------- Manual v2: pills con borde sutil, botones circulares ---------- */
 :root[data-estilo='fresca'] .chip-cat,
@@ -441,9 +442,9 @@ html, body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { .pp-reaccion, .pp-reaccion .pinpin, .pp-chispas i, .pp-burbuja-chica { animation: none !important; } .pp-chispas { display: none; } }
 
 /* Inicio: "¿Dónde vamos hoy?" en lugar del nombre de la app */
-.titulo-hoy { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ciruela); }
-.hoy-resaltado { background: #e8ec9b; color: #141414; border-radius: 8px; padding: 0 5px; white-space: nowrap; }
-@media (max-width: 350px) { .titulo-hoy { font-size: 22px; } }
+.titulo-hoy { margin: 0; font-family: var(--font-titulo); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ciruela); text-transform: lowercase; }
+.hoy-resaltado { background: #e8ec9b; color: #141414; border-radius: 8px; padding: 0 5px; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (max-width: 350px) { .titulo-hoy { font-size: 24px; } }
 
 /* ---------- Pin Pin del ingreso: mira, se acerca y vuela ---------- */
 .pp-login { position: relative; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 5; }
@@ -600,3 +601,7 @@ html, body { overflow-x: hidden; }
 .pp-login-vuela .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda) { animation: none; }
 @media (prefers-reduced-motion: reduce) { .pinpin :is(.pp-accion, .pp-mano-der, .pp-golpe, .pp-dice, .pp-cara, .pp-onda, .pp-sombra, .pp-prop) { animation: none !important; } }
 :root[data-theme='dark'] .pinpin .pp-golpe { stroke: #f5f6f8; }
+/* Modo oscuro: brazos, tenedor y globito oscuro de Pin Pin con contorno claro para que se vean */
+:root[data-theme='dark'] .pinpin :is(.pp-mano-der, .pp-prop) path { stroke: #f5f6f8; }
+:root[data-theme='dark'] .pinpin :is(.pp-mano-der, .pp-prop) circle { fill: #f5f6f8; }
+:root[data-theme='dark'] .pinpin .pp-dice-1 rect { stroke: #f5f6f8; stroke-width: 2; }

@@ -35,7 +35,7 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
           <h1 className="titulo-hoy">
-            ¿Dónde vamos <span className="hoy-resaltado">hoy?</span>
+            ¿dónde vamos <span className="hoy-resaltado">hoy?</span>
           </h1>
           {groupName && (
             <Link href="/perfil" className="saludo-grupo" title="Cambiar de grupo o invitar">
