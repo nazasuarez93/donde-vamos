@@ -26,7 +26,7 @@ export default function SorpresaBanner({ placeId, nombre, categoria }: { placeId
       </span>
       <div className="sorpresa-fila">
         <div className="sorpresa-textos">
-          <h2 className="sorpresa-titulo">
+          <h2 className="sorpresa-titulo" data-largo={nombre.length > 28 ? 'mucho' : nombre.length > 16 ? 'medio' : undefined}>
             ¡hoy les toca <span className="hoy-resaltado">{nombre}!</span>
           </h2>
         </div>

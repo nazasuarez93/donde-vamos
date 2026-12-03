@@ -52,7 +52,7 @@ export default function SorpresaIntro({ nombre }: { nombre: string }) {
           <i key={i} style={{ '--i': i } as React.CSSProperties} />
         ))}
       </span>
-      <p className="sorpresa-pantalla-txt">
+      <p className="sorpresa-pantalla-txt" data-largo={nombre.length > 28 ? 'mucho' : nombre.length > 16 ? 'medio' : undefined}>
         ¡hoy les toca<br />
         <span className="hoy-resaltado">{nombre}!</span>
       </p>
