@@ -10,7 +10,7 @@ type Props = {
   saluda?: boolean;
   estado?: PinPinEstado;
   /** Cara: feliz (por defecto), celebra (ojos cerrados y boca abierta) o tilde. */
-  cara?: 'feliz' | 'celebra' | 'tilde';
+  cara?: 'feliz' | 'celebra' | 'tilde' | 'ojos-cerrados';
   className?: string;
   style?: React.CSSProperties;
   title?: string;
@@ -31,6 +31,7 @@ const Destello = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
 export default function Pini({ estado = 'idle', cara, className, style, title }: Props) {
   const visitado = cara === 'tilde' || (!cara && estado === 'visited');
   const celebra = cara === 'celebra';
+  const cerrados = cara === 'ojos-cerrados';
   return (
     <svg
       viewBox="0 0 200 220"
@@ -59,6 +60,11 @@ export default function Pini({ estado = 'idle', cara, className, style, title }:
           <circle cx="100" cy="88" r="31" fill="#FFFFFF" />
           {visitado ? (
             <path d="M86 89 L96 99 L115 78" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          ) : cerrados ? (
+            <>
+              <path d="M83 84 Q89 90 95 84 M105 84 Q111 90 117 84" fill="none" stroke={INK} strokeWidth="3.8" strokeLinecap="round" />
+              <path d="M94 99 Q100 103 106 99" fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
+            </>
           ) : celebra ? (
             <>
               <path d="M83 85 Q89 77 95 85 M105 85 Q111 77 117 85" fill="none" stroke={INK} strokeWidth="3.8" strokeLinecap="round" />
@@ -66,11 +72,13 @@ export default function Pini({ estado = 'idle', cara, className, style, title }:
             </>
           ) : (
             <>
-              <g className="pp-ojos">
-                <circle cx="89" cy="83" r="4.4" fill={INK} />
-                <circle cx="111" cy="83" r="4.4" fill={INK} />
+              <g className="pp-mirada">
+                <g className="pp-ojos">
+                  <circle cx="89" cy="83" r="4.4" fill={INK} />
+                  <circle cx="111" cy="83" r="4.4" fill={INK} />
+                </g>
+                <path d="M91 97 Q100 105 109 97" fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
               </g>
-              <path d="M91 97 Q100 105 109 97" fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
             </>
           )}
         </g>

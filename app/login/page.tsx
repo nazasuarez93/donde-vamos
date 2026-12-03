@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { LogoTexto } from '@/components/Ilus';
-import Pini from '@/components/Pini';
+import PinPinLogin from '@/components/PinPinLogin';
 import Icono from '@/components/Icono';
 
 type Mode = 'ingresar' | 'crear' | 'recuperar';
@@ -98,7 +98,7 @@ export default function LoginPage() {
       </div>
       <div className="solo-editorial login-bento">
         <div className="logo-editorial logo-grande">
-          <Pini style={{ width: 120 }} title="Pini" />
+          <PinPinLogin width={120} />
           <h1 style={{ margin: 0 }}>
             <LogoTexto />
           </h1>

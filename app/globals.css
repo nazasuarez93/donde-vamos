@@ -444,3 +444,30 @@ html, body { overflow-x: hidden; }
 .titulo-hoy { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ciruela); }
 .hoy-resaltado { background: #e8ec9b; color: #141414; border-radius: 8px; padding: 0 5px; white-space: nowrap; }
 @media (max-width: 350px) { .titulo-hoy { font-size: 22px; } }
+
+/* ---------- Pin Pin del ingreso: mira, se acerca y vuela ---------- */
+.pp-login { position: relative; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 5; }
+.pp-login:focus-visible { outline: 2px solid #141414; outline-offset: 6px; border-radius: 16px; }
+.pp-login-cuerpo {
+  display: block; transform-origin: 50% 90%;
+  transform: translateY(var(--pp-dy, 0)) rotate(var(--pp-rot, 0)) scale(var(--pp-esc, 1));
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.pp-login .pp-mirada { transform: translate(var(--pp-ox, 0), var(--pp-oy, 0)); transition: transform .2s ease-out; }
+.pp-login-vuela .pp-login-cuerpo { animation: pp-vuelo 1.7s cubic-bezier(.45, 0, .25, 1); }
+.pp-login-vuela .pp-sombra { animation: pp-sombra-vuelo 1.7s ease-in-out; transform-box: fill-box; transform-origin: center; }
+.pp-login-vuela .pp-prop { animation: pp-tenedor .5s ease-in-out 3; }
+@keyframes pp-vuelo {
+  0%   { transform: translate(0, 0) rotate(0) scale(1); }
+  12%  { transform: translate(0, 10px) scale(1.12, .86); }
+  30%  { transform: translate(40px, -120px) rotate(18deg) scale(1.15); }
+  50%  { transform: translate(-50px, -150px) rotate(-200deg) scale(1.35); }
+  70%  { transform: translate(-30px, -70px) rotate(-360deg) scale(1.25); }
+  86%  { transform: translate(0, 6px) rotate(-360deg) scale(1.08, .9); }
+  100% { transform: translate(0, 0) rotate(-360deg) scale(1); }
+}
+@keyframes pp-sombra-vuelo { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(.4); opacity: .2; } }
+.pp-burbuja-login { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); animation: pp-aparece-c .3s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pp-aparece-c { from { opacity: 0; transform: translate(-50%, 8px) scale(.9); } to { opacity: 1; transform: translate(-50%, 0); } }
+.logo-grande { overflow: visible; position: relative; }
+@media (prefers-reduced-motion: reduce) { .pp-login-cuerpo, .pp-login .pp-mirada { transform: none !important; animation: none !important; } }
