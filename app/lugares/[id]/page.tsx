@@ -11,7 +11,6 @@ import DeletePlace from '@/components/DeletePlace';
 import TagEditor from '@/components/TagEditor';
 import AddToCollection from '@/components/AddToCollection';
 import { CATEGORY_LABEL, SOURCE_LABEL, type Place, type Profile, type Review } from '@/lib/types';
-import Ilus from '@/components/Ilus';
 import SorpresaBanner from '@/components/SorpresaBanner';
 
 export const dynamic = 'force-dynamic';
@@ -70,26 +69,7 @@ export default async function PlacePage({
 
       {sorpresa && <SorpresaBanner placeId={place.id} nombre={place.name} categoria={place.category_id} />}
 
-      {place.photo_url ? (
-        <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />
-      ) : sorpresa ? null : (
-        <div className="hero-photo" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-          <Ilus
-            name="pareja"
-            alt=""
-            style={{ width: 140, marginBottom: 12 }}
-            accion={place.category_id === 'evento' ? 'baila' : 'come'}
-            dice={
-              place.status === 'fuimos'
-                ? place.category_id === 'evento' ? ['♪ ♫', '¡qué noche!'] : ['ñam ñam', '¡qué rico estuvo!']
-                : place.category_id === 'evento' ? ['♪', '¡vamos!']
-                : place.category_id === 'desayuno' ? ['¿un café?', '¡medialunas!']
-                : place.category_id === 'merienda' ? ['ñam ñam', '¿merendamos?']
-                : ['ñam ñam', '¡tengo hambre!']
-            }
-          />
-        </div>
-      )}
+      {place.photo_url && <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />}
 
       <section className="section">
         <div className="chips">
