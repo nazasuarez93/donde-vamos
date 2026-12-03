@@ -64,7 +64,7 @@ export default function Topbar({ backHref, backLabel = 'Volver', groupName, gree
         </div>
       </header>
       <header className="topbar topbar-saludo topbar-edi solo-editorial">
-        <PinPinTocable width={60} className="saludo-pini" />
+        <PinPinTocable width={104} className="saludo-pini" />
         <div className="saludo-textos">
           <span className="saludo-hola">{first ? `Hola, ${first}` : '¡Hola!'}</span>
           <h1 className="titulo-hoy">

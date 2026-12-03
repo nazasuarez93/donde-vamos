@@ -1141,3 +1141,8 @@ input[type='checkbox'] { accent-color: var(--ciruela); }
 :root[data-theme='dark'] .thumb-pinpin .pinpin .pp-cuerpo { stroke: none; }
 :root[data-theme='dark'] .thumb-pinpin .pinpin :is(.pp-mano-der, .pp-prop) path { stroke: #141414; }
 :root[data-theme='dark'] .thumb-pinpin .pinpin :is(.pp-mano-der, .pp-prop) circle { fill: #141414; }
+/* Inicio: encabezado con Pin Pin grande a la derecha (opción B) */
+.topbar-edi { flex-direction: row-reverse; justify-content: space-between !important; align-items: center; gap: 8px; padding-top: 18px; }
+.topbar-edi .titulo-hoy { font-size: 30px; }
+:root[data-estilo='fresca'] .topbar-edi .saludo-hola { font-size: 16px; }
+@media (max-width: 350px) { .topbar-edi .titulo-hoy { font-size: 26px; } .topbar-edi .saludo-pini svg { width: 84px !important; } }
