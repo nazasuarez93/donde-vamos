@@ -11,6 +11,10 @@ export default function VerGuiaDeNuevo() {
   const [busy, setBusy] = useState(false);
   async function reiniciar() {
     setBusy(true);
+    try {
+      sessionStorage.removeItem('dv-intro');
+      sessionStorage.removeItem('dv-guia');
+    } catch {}
     const supabase = createClient();
     const { data } = await supabase.auth.getClaims();
     const id = data?.claims?.sub;

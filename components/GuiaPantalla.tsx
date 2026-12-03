@@ -41,6 +41,16 @@ export default function GuiaPantalla({ esperarIntro }: { esperarIntro: boolean }
     }, 80);
   }, [paso]);
 
+  // Se marca como vista apenas empieza (una sola vez por cuenta)
+  useEffect(() => {
+    if (!activo) return;
+    try {
+      if (sessionStorage.getItem('dv-guia')) return setActivo(false);
+      sessionStorage.setItem('dv-guia', '1');
+    } catch {}
+    marcar('guia_vista_at').catch(() => {});
+  }, [activo]);
+
   useEffect(() => {
     if (!activo) return;
     medir();
@@ -50,10 +60,7 @@ export default function GuiaPantalla({ esperarIntro }: { esperarIntro: boolean }
 
   if (!activo) return null;
   const p = PASOS[paso];
-  const fin = () => {
-    setActivo(false);
-    marcar('guia_vista_at').catch(() => {});
-  };
+  const fin = () => setActivo(false);
   const siguiente = () => (paso < PASOS.length - 1 ? setPaso(paso + 1) : fin());
   const abajo = caja ? caja.y > window.innerHeight / 2 : true;
 

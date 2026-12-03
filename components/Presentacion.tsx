@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Pini from './Pini';
 import Icono from './Icono';
 import { marcar } from '@/lib/perfilFlags';
+import { AnimBot, AnimPlanes } from './PresentacionAnim';
 
 const SLIDES = [
   {
@@ -30,40 +31,30 @@ const SLIDES = [
 export default function Presentacion() {
   const [abierta, setAbierta] = useState(true);
   const [i, setI] = useState(0);
+  // Se marca como vista apenas aparece: una sola vez por cuenta, aunque se cierre a la mitad o se cambie de grupo
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('dv-intro')) return setAbierta(false);
+      sessionStorage.setItem('dv-intro', '1');
+    } catch {}
+    marcar('intro_vista_at').catch(() => {});
+  }, []);
   if (!abierta) return null;
   const s = SLIDES[i];
   const ultima = i === SLIDES.length - 1;
 
   function terminar() {
     setAbierta(false);
-    marcar('intro_vista_at').catch(() => {});
     window.dispatchEvent(new Event('dv-intro-fin'));
   }
 
   return (
     <div className="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a ¿Dónde vamos?">
       <div className="intro-ilus" style={{ background: s.fondo }} key={i}>
-        {i === 1 && (
-          <>
-            <span className="intro-burbuja intro-b1">
-              <span className="intro-bico" style={{ background: '#a9cee8' }}><Icono name="bot" size={17} /></span>
-              <span><b>@dondevamosbot</b><br /><small>maps.app.goo.gl/manolo…</small></span>
-            </span>
-            <span className="intro-burbuja intro-b2">¡Listo! Guardé <b>Manolo</b> en Merienda</span>
-          </>
-        )}
-        {i === 2 && (
-          <>
-            <span className="intro-burbuja intro-b1">
-              <span className="intro-fecha"><small>Sáb</small>12</span>
-              <span><b>Feria de Diseño</b><br /><small>19:00 · 4 van</small></span>
-              <span className="intro-voy">Voy</span>
-            </span>
-            <span className="intro-burbuja intro-b3"><Icono name="azar" size={17} /> Sorprendeme</span>
-          </>
-        )}
+        {i === 1 && <AnimBot />}
+        {i === 2 && <AnimPlanes />}
         <span className={`intro-pin intro-pin-${i}`}>
-          <Pini accion={i === 0 ? 'saluda' : i === 1 ? 'marca' : 'baila'} dice={s.dice} retraso={-6.2} style={{ width: i === 0 ? 190 : 140 }} />
+          <Pini accion={i === 0 ? 'saluda' : i === 1 ? 'marca' : 'baila'} dice={s.dice} retraso={-6.2} style={{ width: i === 0 ? 190 : 84 }} />
         </span>
       </div>
       <h2 className="intro-titulo">
