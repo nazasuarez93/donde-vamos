@@ -108,7 +108,7 @@ export default function AyudantePin() {
         <span className="solo-editorial" style={{ display: 'contents' }}>
           <Pini quieto style={{ width: 40 }} />
         </span>
-        <span className="solo-carpinchos ayudante-carpi" aria-hidden="true">🐞</span>
+        <span className="solo-carpinchos ayudante-carpi" aria-hidden="true"><Icono name="ayuda" size={22} /></span>
       </button>
       {aviso && !abierto && (
         <span className="ayudante-aviso" role="status">

@@ -6,7 +6,7 @@ import { marcar } from '@/lib/perfilFlags';
 
 const PASOS = [
   { sel: '.bottom-nav a.nav-agregar', titulo: 'Acá agregás lugares', texto: 'Tocá el + para guardar un lugar a mano. También podés mandárselo al bot de Telegram.' },
-  { sel: '.busca-fila', titulo: 'Buscá, filtrá y sorprendete', texto: 'Buscá por nombre, usá los filtros o tocá 🎲 y te elijo un lugar pendiente.' },
+  { sel: '.busca-fila', titulo: 'Buscá, filtrá y sorprendete', texto: 'Buscá por nombre, usá los filtros o tocá las flechas cruzadas y te elijo un lugar pendiente.' },
   { sel: '.ayudante', titulo: '¿Algo no anda?', texto: 'Tocame cuando quieras para contarnos un error o una idea.' },
 ];
 

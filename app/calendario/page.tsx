@@ -43,7 +43,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="app">
-      <Topbar seccion="Calendario" titulo={['¿cuándo nos', 'vemos?']} bajada="Los planes del grupo, para que nadie se pierda una salida." />
+      <Topbar seccion="Calendario" titulo={['¿cuándo nos', 'vemos?']} bajada="Los planes del grupo, para que nadie se pierda una salida" />
 
       <section className="section card cal" aria-label={`Calendario de ${nombreMes(mes)}`}>
         <div className="cal-cabecera">

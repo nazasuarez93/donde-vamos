@@ -65,7 +65,7 @@ export default async function ReportesPage({ searchParams }: { searchParams: Pro
       </div>
       {reportes.length === 0 ? (
         <div className="empty card" style={{ marginTop: 12 }}>
-          <p style={{ margin: 0, fontWeight: 600 }}>{estado === 'nuevo' ? 'No hay reportes nuevos 🎉' : 'Nada por acá.'}</p>
+          <p style={{ margin: 0, fontWeight: 600 }}>{estado === 'nuevo' ? 'No hay reportes nuevos' : 'Nada por acá'}</p>
         </div>
       ) : (
         <ul className="lista" style={{ listStyle: 'none', padding: 0 }}>

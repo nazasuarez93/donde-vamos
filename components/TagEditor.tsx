@@ -73,7 +73,7 @@ export default function TagEditor({
                 onClick={() => remove(t.id)}
                 disabled={busy}
                 aria-label={`Quitar etiqueta ${t.name}`}
-                style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '0 4px', minHeight: 24, fontWeight: 700, color: 'var(--ciruela)' }}
+                style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '0 4px', minHeight: 24, fontWeight: 600, color: 'var(--ciruela)' }}
               >
                 ×
               </button>
@@ -81,7 +81,7 @@ export default function TagEditor({
           ))}
         </div>
       ) : (
-        <p className="muted" style={{ margin: 0 }}>Todavía sin etiquetas.</p>
+        <p className="muted" style={{ margin: 0 }}>Todavía sin etiquetas</p>
       )}
       <form
         className="row"

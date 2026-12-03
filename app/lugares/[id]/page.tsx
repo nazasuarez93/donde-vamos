@@ -95,8 +95,13 @@ export default async function PlacePage({
       </section>
 
       {place.opening_hours && place.opening_hours.length > 0 && (
-        <details className="section card" style={{ padding: 16 }}>
-          <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>Horarios</summary>
+        <details className="section card horarios" style={{ padding: 16 }}>
+          <summary>
+            Horarios
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </summary>
           <ul style={{ margin: '8px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
             {place.opening_hours.map((h) => (
               <li key={h}>{h}</li>
@@ -108,7 +113,7 @@ export default async function PlacePage({
       <section className="section card plan-cta">
         <div>
           <h2 style={{ fontSize: 18 }}>¿Lo armamos?</h2>
-          <p className="muted" style={{ margin: 0 }}>Elegí un día y avisale al grupo.</p>
+          <p className="muted" style={{ margin: 0 }}>Elegí un día y avisale al grupo</p>
         </div>
         <Link href={`/calendario/nuevo?lugar=${place.id}`} className="btn btn-primario btn-chico">Armar plan</Link>
       </section>

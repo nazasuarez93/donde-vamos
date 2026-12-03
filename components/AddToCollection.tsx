@@ -59,7 +59,7 @@ export default function AddToCollection({
                 onClick={() => remove(c.id)}
                 disabled={busy}
                 aria-label={`Sacar de ${c.name}`}
-                style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '0 4px', minHeight: 24, fontWeight: 700, color: 'var(--ciruela)' }}
+                style={{ border: 'none', background: 'none', cursor: 'pointer', padding: '0 4px', minHeight: 24, fontWeight: 600, color: 'var(--ciruela)' }}
               >
                 ×
               </button>

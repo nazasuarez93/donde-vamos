@@ -25,12 +25,12 @@ export default async function CollectionsPage() {
 
   return (
     <main className="app">
-      <Topbar seccion="Guardados" titulo={['¿a dónde', 'viajamos?']} bajada="Agrupen lugares por viaje o por plan, y compártanlos con un link." />
+      <Topbar seccion="Guardados" titulo={['¿a dónde', 'viajamos?']} bajada="Agrupen lugares por viaje o por plan y compártanlos con un link" />
 
       {rows.length === 0 ? (
         <div className="empty card">
           <Ilus name="saludo" alt="" />
-          <p style={{ margin: 0, fontWeight: 700 }}>Todavía no armaron ninguna colección.</p>
+          <p style={{ margin: 0, fontWeight: 600 }}>Todavía no armaron ninguna colección</p>
         </div>
       ) : (
         <ul className="lista" style={{ listStyle: 'none', padding: 0 }}>

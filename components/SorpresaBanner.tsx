@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Icono from '@/components/Icono';
 import Ilus from '@/components/Ilus';
 import type { CategoryId } from '@/lib/types';
 
@@ -34,7 +35,8 @@ export default function SorpresaBanner({ placeId, nombre, categoria }: { placeId
         </Link>
         {/* Enlace común (no Link): /sorpresa es una ruta que redirige */}
         <a href={`/sorpresa?no=${placeId}`} className="btn btn-suave btn-chico sorpresa-otro">
-          🎲 Elegir otro
+          <Icono name="azar" size={18} />
+          Elegir otro
         </a>
       </div>
     </section>
