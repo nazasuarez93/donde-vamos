@@ -22,7 +22,6 @@ export default function SorpresaBanner({ placeId, nombre, categoria }: { placeId
       </span>
       <div className="sorpresa-fila">
         <div className="sorpresa-textos">
-          <span className="sorpresa-chip">🎲 Sorprendeme eligió</span>
           <h2 className="sorpresa-titulo">
             ¡hoy les toca <span className="hoy-resaltado">{nombre}!</span>
           </h2>

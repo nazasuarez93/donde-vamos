@@ -72,7 +72,7 @@ export default async function PlacePage({
 
       {place.photo_url ? (
         <img className="hero-photo" src={place.photo_url} alt={`Foto de ${place.name}`} />
-      ) : (
+      ) : sorpresa ? null : (
         <div className="hero-photo" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           <Ilus
             name="pareja"
