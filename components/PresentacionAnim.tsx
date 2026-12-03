@@ -41,7 +41,7 @@ export function AnimBot() {
             </span>
           </div>
         )}
-        {n >= 6 && <div className="msj msj-bot">¡Listo! Guardé <b>Manolo</b> en Merienda 🐾</div>}
+        {n >= 6 && <div className="msj msj-bot">¡Listo! Guardé <b>Manolo</b> en Merienda ✅</div>}
         {n >= 7 && (
           <div className="anim-guardado">
             <span className="anim-guardado-th" />

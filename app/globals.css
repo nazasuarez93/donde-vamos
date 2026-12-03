@@ -1034,3 +1034,10 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 @keyframes dado { to { transform: rotate(360deg); } }
 .anim-res { background: #ffffff; border-radius: 6px; padding: 0 4px; }
 @media (prefers-reduced-motion: reduce) { .msj, .anim-guardado, .anim-gente i, .anim-toast, .anim-sorp, .anim-sorp .anim-dado { animation: none !important; } }
+
+/* ---------- Menos ruido: Pin Pin actúa solo donde es protagonista ---------- */
+/* Los secundarios (mapa, vacíos, tarjetas) solo flotan, sin globitos ni acciones */
+:is(.pp-marcador, .empty, .bot-card, .ayudante, .cargando-tarjeta) .pinpin :is(.pp-dice, .pp-golpe) { display: none; }
+:is(.empty, .bot-card, .ayudante) .pinpin :is(.pp-accion, .pp-mano-der, .pp-cara) { animation: none !important; }
+.ayudante { width: 50px; height: 50px; transition: transform .25s ease, opacity .25s ease; }
+.ayudante[data-escondido] { transform: translateY(24px) scale(.8); opacity: 0; pointer-events: none; }

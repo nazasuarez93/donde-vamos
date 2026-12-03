@@ -25,6 +25,20 @@ export default function AyudantePin() {
   const [texto, setTexto] = useState('');
   const [estado, setEstado] = useState<'listo' | 'enviando' | 'gracias' | 'error'>('listo');
   const area = useRef<HTMLTextAreaElement>(null);
+  const [escondido, setEscondido] = useState(false);
+
+  // Se esconde mientras bajás la pantalla (no tapa los lugares) y vuelve al subir
+  useEffect(() => {
+    let ultimo = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - ultimo) < 8) return;
+      setEscondido(y > ultimo && y > 120);
+      ultimo = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Una vez por sesión, Pin Pin avisa que está para ayudar
   useEffect(() => {
@@ -83,6 +97,7 @@ export default function AyudantePin() {
       <button
         type="button"
         className="ayudante"
+        data-escondido={escondido && !abierto ? '' : undefined}
         aria-label="Reportar un error o mandar una idea"
         aria-expanded={abierto}
         onClick={() => {
@@ -91,7 +106,7 @@ export default function AyudantePin() {
         }}
       >
         <span className="solo-editorial" style={{ display: 'contents' }}>
-          <Pini accion="llama" dice={['toc toc', '¿ayuda?']} retraso={-3} style={{ width: 46 }} />
+          <Pini quieto style={{ width: 40 }} />
         </span>
         <span className="solo-carpinchos ayudante-carpi" aria-hidden="true">🐞</span>
       </button>
