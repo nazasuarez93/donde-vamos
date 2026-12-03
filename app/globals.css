@@ -1097,3 +1097,11 @@ details[open] > .desplegable::after { transform: rotate(-135deg); margin-bottom:
 .horarios[open] summary svg { transform: rotate(90deg); }
 /* Casillas en el color del texto */
 input[type='checkbox'] { accent-color: var(--ciruela); }
+/* Barra de abajo: toda negra, solo se resalta la sección actual */
+:root[data-estilo='fresca'] .bottom-nav,
+:root[data-estilo='fresca'][data-theme='dark'] .bottom-nav { background: #0b0b0c; box-shadow: 0 8px 24px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.06); }
+:root[data-estilo='fresca'] .bottom-nav a,
+:root[data-estilo='fresca'] .bottom-nav a.nav-agregar:not([aria-current='page']) { background: transparent; color: #8d9098; transition: background .2s, color .2s; }
+:root[data-estilo='fresca'] .bottom-nav a:hover { color: #ffffff; }
+:root[data-estilo='fresca'] .bottom-nav a[aria-current='page'],
+:root[data-estilo='fresca'][data-theme='dark'] .bottom-nav a[aria-current='page'] { background: #e8ec9b; color: #141414; }
