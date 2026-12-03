@@ -25,6 +25,11 @@ const PATHS: Record<string, React.ReactNode> = {
   ayuda: <><circle cx="12" cy="12" r="8.5" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   corona: <path d="M4 18h16l-1.5-9-4.5 4-2-6-2 6-4.5-4z" />,
+  cafe: <><path d="M4.5 8.5h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" /><path d="M16.5 10h1.5a2.5 2.5 0 0 1 0 5h-1.5" /><path d="M8.5 3.5v2M12.5 3.5v2" /></>,
+  sol: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></>,
+  luna: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
+  buscar: <><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></>,
+  filtro: <path d="M4 6h16M7 12h10M10 18h4" />,
   pin: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></>,
 };
 
