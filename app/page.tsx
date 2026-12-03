@@ -7,6 +7,9 @@ import BotHomeCard from '@/components/BotHomeCard';
 import type { BotStatus } from '@/lib/bot';
 import type { Group, GroupEvent, Place, PlaceRating, Profile } from '@/lib/types';
 import EventCard from '@/components/EventCard';
+import Presentacion from '@/components/Presentacion';
+import GuiaPantalla from '@/components/GuiaPantalla';
+import PrimerosPasos from '@/components/PrimerosPasos';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +18,7 @@ export default async function HomePage() {
   const { supabase, user, profile, isMember, group } = await getSession();
   if (!isMember) return <NotMember email={user.email} />;
 
-  const [placesRes, ratingsRes, profilesRes, tagsRes, placeTagsRes, botRes, proxRes, gruposRes] = await Promise.all([
+  const [placesRes, ratingsRes, profilesRes, tagsRes, placeTagsRes, botRes, proxRes, gruposRes, miembrosRes, invitesRes] = await Promise.all([
     supabase.from('places').select('*').order('created_at', { ascending: false }),
     supabase.from('place_ratings').select('place_id, avg_rating, ratings_count'),
     supabase.from('profiles').select('id, display_name, avatar_url, is_member'),
@@ -29,7 +32,18 @@ export default async function HomePage() {
       .order('starts_at')
       .limit(1),
     supabase.from('group_members').select('joined_at, groups(id, name)').eq('user_id', user.id).order('joined_at'),
+    supabase.from('group_members').select('user_id', { count: 'exact', head: true }).eq('group_id', group?.id ?? ''),
+    supabase.from('group_invites').select('token', { count: 'exact', head: true }).eq('group_id', group?.id ?? ''),
   ]);
+  const lugares = (placesRes.data ?? []) as Place[];
+  const pasos = {
+    grupo: group?.name ?? '',
+    lugar: lugares.length ? lugares[lugares.length - 1].name : null,
+    invitar: (miembrosRes.count ?? 1) > 1 || (invitesRes.count ?? 0) > 0,
+    bot: Boolean((botRes.data as BotStatus | null)?.linked),
+    instalada: Boolean(profile?.app_instalada_at),
+  };
+  const mostrarPasos = !profile?.pasos_ocultos_at;
   const grupos = (gruposRes.data ?? [])
     .map((r) => (Array.isArray(r.groups) ? r.groups[0] : r.groups) as Group | null)
     .filter((g): g is Group => Boolean(g));
@@ -40,7 +54,9 @@ export default async function HomePage() {
   return (
     <main className="app">
       <Topbar groupName={group?.name} groupId={group?.id} groups={grupos} greetName={profile?.display_name ?? null} />
-      {bot && !bot.linked && <BotHomeCard hasPhone={bot.has_phone} />}
+      {!profile?.intro_vista_at && <Presentacion />}
+      {!profile?.guia_vista_at && <GuiaPantalla esperarIntro={!profile?.intro_vista_at} />}
+      {mostrarPasos ? <PrimerosPasos pasos={pasos} /> : bot && !bot.linked && <BotHomeCard hasPhone={bot.has_phone} />}
       {proximo && (
         <section className="proximo-plan" aria-label="Próximo plan">
           <div className="row spread" style={{ marginBottom: 8 }}>

@@ -921,3 +921,71 @@ input[type='date'].input, input[type='time'].input { max-width: 100%; box-sizing
 .hoja-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .hoja-pill { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--crema); color: var(--ciruela); font-family: var(--font-texto); font-size: 14px; font-weight: 500; cursor: pointer; }
 .hoja-pill[aria-pressed='true'] { background: var(--rosa); border-color: var(--rosa); color: var(--tinta); font-weight: 600; }
+
+/* ---------- Primer ingreso: presentación ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 3000; background: var(--fondo); color: var(--ciruela);
+  display: flex; flex-direction: column; padding: calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  max-width: 520px; margin: 0 auto; animation: cargando-aparece .25s ease-out;
+}
+.intro-ilus { flex: 1; min-height: 240px; border-radius: 32px; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; animation: cargando-aparece .3s ease-out; }
+.intro-pin { position: absolute; bottom: 18px; }
+.intro-pin-0 { bottom: auto; top: 50%; transform: translateY(-45%); }
+.intro-pin-2 { right: 24px; }
+.intro-pin .pinpin .pp-cuerpo { stroke: none !important; }
+.intro-pin .pinpin :is(.pp-mano-der, .pp-prop) path { stroke: #141414 !important; }
+.intro-pin .pinpin :is(.pp-mano-der, .pp-prop) circle { fill: #141414 !important; }
+.intro-burbuja { position: absolute; left: 20px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: #ffffff; color: #141414; font-size: 13px; box-shadow: 0 8px 24px rgba(20, 20, 20, .12); }
+.intro-burbuja small { color: #6e7179; }
+.intro-b1 { top: 28px; right: 20px; }
+.intro-b2 { top: 104px; left: 60px; right: 20px; background: #141414; color: #ffffff; }
+.intro-b3 { top: 108px; background: #e8ec9b; font-weight: 700; }
+.intro-bico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.intro-fecha { width: 46px; height: 52px; border-radius: 14px; background: #c4dfb2; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.intro-fecha small { font-size: 10px; color: #141414; }
+.intro-voy { margin-left: auto; padding: 6px 12px; border-radius: 999px; background: #e8ec9b; font-weight: 700; }
+.intro-titulo { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; margin: 24px 0 0; }
+.intro-texto { font-size: 16px; line-height: 1.5; color: var(--ciruela-suave); margin: 10px 0 0; }
+.intro-puntos { display: flex; gap: 6px; margin-top: 20px; }
+.intro-puntos i { width: 8px; height: 8px; border-radius: 999px; background: var(--borde); transition: width .2s; }
+.intro-puntos i[data-on] { width: 26px; background: var(--ciruela); }
+.intro-pie { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.intro-saltar { border: none; background: none; font-family: var(--font-texto); font-size: 15px; font-weight: 600; color: var(--ciruela-suave); min-height: 44px; cursor: pointer; }
+.intro-pie .btn { min-width: 150px; }
+/* ---------- Primer ingreso: guía en pantalla ---------- */
+.guia { position: fixed; inset: 0; z-index: 2500; }
+.guia-velo { position: absolute; inset: 0; background: rgba(20, 20, 20, .55); }
+.guia-foco { position: absolute; box-shadow: 0 0 0 4px #e8ec9b, 0 0 0 9999px rgba(20, 20, 20, .55); transition: all .3s ease; pointer-events: none; }
+.guia-globo {
+  position: absolute; left: 16px; right: 16px; max-width: 488px; margin: 0 auto; padding: 16px; border-radius: 24px;
+  background: #ffffff; color: #141414; box-shadow: 0 12px 32px rgba(0, 0, 0, .22); animation: pp-aparece .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.guia-globo b { font-size: 17px; }
+.guia-globo p { margin: 4px 0 12px; font-size: 14px; line-height: 1.45; color: #5a5d65; }
+.guia-pie { display: flex; justify-content: space-between; align-items: center; }
+.guia-saltar { border: none; background: none; font-family: var(--font-texto); font-size: 13px; font-weight: 600; color: #6e7179; min-height: 40px; cursor: pointer; }
+.guia .btn-primario { background: #141414 !important; color: #ffffff !important; }
+/* ---------- Primer ingreso: primeros pasos ---------- */
+.pasos { margin: 4px 0 14px; padding: 16px; border-radius: 24px; background: linear-gradient(135deg, #f4f7de, #eaf3e3 60%, #e6f0f8); border: 1px solid #e3eed9; color: #141414; }
+:root[data-theme='dark'] .pasos { background: linear-gradient(135deg, #2a2d1c, #1f2a1d 60%, #1b2530); border-color: #2c3826; color: #f5f6f8; }
+:root[data-estilo='carpinchos'] .pasos { background: var(--crema); border: 2px solid var(--borde); color: var(--ciruela); }
+.pasos-n { font-size: 13px; font-weight: 700; }
+.pasos-barra { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .8); margin: 10px 0 4px; overflow: hidden; }
+:root[data-theme='dark'] .pasos-barra { background: rgba(255, 255, 255, .12); }
+.pasos-barra i { display: block; height: 100%; border-radius: 999px; background: currentColor; transition: width .4s; }
+.pasos-lista { list-style: none; margin: 0; padding: 0; }
+.paso { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+.paso + .paso { border-top: 1px solid rgba(127, 127, 127, .15); }
+.paso-check { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; border: 2px solid rgba(127, 127, 127, .4); display: flex; align-items: center; justify-content: center; color: inherit; opacity: .8; }
+.paso[data-ok] .paso-check { background: currentColor; border-color: currentColor; opacity: 1; }
+.paso[data-ok] .paso-check svg { color: #ffffff; }
+:root[data-theme='dark'] .paso[data-ok] .paso-check svg { color: #141414; }
+.paso-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.paso-txt b { font-size: 15px; }
+.paso-txt small { font-size: 12px; opacity: .7; }
+.paso[data-ok] .paso-txt b { text-decoration: line-through; opacity: .55; }
+.paso-ir { padding: 7px 13px; border-radius: 999px; border: none; background: #ffffff; color: #141414; font-family: var(--font-texto); font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.pasos-instalar { margin-top: 6px; padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, .7); font-size: 13px; line-height: 1.45; color: #141414; }
+.pasos-instalar p { margin: 0; } .pasos-instalar p + p { margin-top: 6px; }
+.pasos-ocultar { display: block; margin: 6px auto 0; border: none; background: none; font-family: var(--font-texto); font-size: 13px; font-weight: 600; color: inherit; opacity: .6; min-height: 36px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .intro, .intro-ilus, .guia-globo, .guia-foco { animation: none; transition: none; } }

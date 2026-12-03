@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
+import Presentacion from '@/components/Presentacion';
 import CreateGroupForm from '@/components/CreateGroupForm';
 import EnterGroupButton from '@/components/EnterGroupButton';
 import SignOutButton from '@/components/SignOutButton';
@@ -19,6 +20,7 @@ export default async function WelcomePage() {
 
   return (
     <main className="app" style={{ paddingTop: 24 }}>
+      {!profile?.intro_vista_at && <Presentacion />}
       <div style={{ textAlign: 'center' }}>
         <Ilus name="logo" alt="¿Dónde vamos?" style={{ width: 170, margin: '0 auto' }} />
         <h1 style={{ fontSize: 30, margin: '16px 0 6px' }}>¡Hola{profile?.display_name ? `, ${profile.display_name}` : ''}!</h1>

@@ -51,6 +51,10 @@ export type Profile = {
   avatar_url: string | null;
   is_member: boolean;
   current_group_id?: string | null;
+  intro_vista_at?: string | null;
+  guia_vista_at?: string | null;
+  pasos_ocultos_at?: string | null;
+  app_instalada_at?: string | null;
 };
 
 export type Group = { id: string; name: string };

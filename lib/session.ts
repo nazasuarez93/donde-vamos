@@ -19,7 +19,7 @@ export async function getSession(opts: { allowNoGroup?: boolean } = {}) {
 
   const { data } = await supabase
     .from('profiles')
-    .select('id, display_name, avatar_url, is_member, current_group_id, grupo_activo:groups!profiles_current_group_id_fkey(id, name)')
+    .select('id, display_name, avatar_url, is_member, current_group_id, intro_vista_at, guia_vista_at, pasos_ocultos_at, app_instalada_at, grupo_activo:groups!profiles_current_group_id_fkey(id, name)')
     .eq('id', user.id)
     .maybeSingle();
   const { grupo_activo, ...profile } = (data ?? {}) as Profile & { grupo_activo?: Group | Group[] | null };
