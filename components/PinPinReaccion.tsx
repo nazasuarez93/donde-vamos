@@ -40,7 +40,7 @@ export default function PinPinReaccion() {
     <div key={r.n} className={`pp-reaccion pp-reaccion-${r.tipo} solo-editorial`} role="status" aria-live="polite">
       <span className="pp-burbuja">{r.texto}</span>
       <span className="pp-reaccion-pin">
-        <Pini estado="selected" cara={r.tipo === 'fuimos' ? 'tilde' : r.tipo === 'pinneado' ? 'celebra' : undefined} style={{ width: 96 }} />
+        <Pini estado="selected" quieto cara={r.tipo === 'fuimos' ? 'tilde' : r.tipo === 'pinneado' ? 'celebra' : undefined} style={{ width: 96 }} />
         {r.tipo !== 'sorpresa' && (
           <span className="pp-chispas" aria-hidden="true">
             {Array.from({ length: 8 }, (_, i) => (

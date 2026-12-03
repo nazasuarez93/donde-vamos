@@ -33,18 +33,18 @@ const PIN_FRESCO = {
   fuimos: renderToStaticMarkup(<Pini estado="visited" style={{ width: 40 }} />),
 };
 
-function iconFresco(fuimos: boolean) {
+function iconFresco(fuimos: boolean, i = 0) {
   return L.divIcon({
     className: 'pp-marcador',
     iconSize: [40, 44],
     iconAnchor: [20, 40],
     popupAnchor: [0, -38],
-    html: PIN_FRESCO[fuimos ? 'fuimos' : 'pendiente'],
+    html: `<span style="--pp-d:-${(i * 3.7) % 11}s;display:block">${PIN_FRESCO[fuimos ? 'fuimos' : 'pendiente'].replace(/--pp-d:[^;"]*;?/, '')}</span>`,
   });
 }
 
-function icon(cat: CategoryId | null, fuimos: boolean) {
-  if (typeof document !== 'undefined' && document.documentElement.dataset.estilo !== 'carpinchos') return iconFresco(fuimos);
+function icon(cat: CategoryId | null, fuimos: boolean, i = 0) {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.estilo !== 'carpinchos') return iconFresco(fuimos, i);
   const fill = cat ? COLOR[cat] : '#FFFFFF';
   return L.divIcon({
     className: '',
@@ -119,11 +119,11 @@ export default function MapView({ places }: { places: MapPlace[] }) {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           <FitBounds places={visible} />
-          {visible.map((p) => (
+          {visible.map((p, i) => (
             <Marker
               key={p.id}
               position={[p.lat, p.lng]}
-              icon={icon(p.category_id, p.status === 'fuimos')}
+              icon={icon(p.category_id, p.status === 'fuimos', i)}
               eventHandlers={{
                 popupopen: (e) => marcar(e.target.getElement(), true),
                 popupclose: (e) => marcar(e.target.getElement(), false),

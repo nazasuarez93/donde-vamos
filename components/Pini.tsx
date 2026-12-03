@@ -14,7 +14,18 @@ type Props = {
   className?: string;
   style?: React.CSSProperties;
   title?: string;
+  /** Segundos de desfase del ciclo de acciones (si no se pasa, sale del tamaño y la clase). */
+  retraso?: number;
+  /** Sin acciones (solo flota). */
+  quieto?: boolean;
 };
+
+const CICLO = 11;
+function desfase(semilla: string) {
+  let h = 0;
+  for (let i = 0; i < semilla.length; i++) h = (h * 31 + semilla.charCodeAt(i)) % 997;
+  return (h % (CICLO * 10)) / 10;
+}
 
 const INK = '#141414';
 const CIELO = '#A9CEE8';
@@ -28,7 +39,8 @@ const Destello = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   />
 );
 
-export default function Pini({ estado = 'idle', cara, className, style, title }: Props) {
+export default function Pini({ estado = 'idle', cara, className, style, title, retraso, quieto }: Props) {
+  const d = retraso ?? desfase(`${className ?? ''}${style?.width ?? ''}${cara ?? ''}`);
   const visitado = cara === 'tilde' || (!cara && estado === 'visited');
   const celebra = cara === 'celebra';
   const cerrados = cara === 'ojos-cerrados';
@@ -37,19 +49,23 @@ export default function Pini({ estado = 'idle', cara, className, style, title }:
       viewBox="0 0 200 220"
       className={['pini', 'pinpin', className].filter(Boolean).join(' ')}
       data-estado={estado}
-      style={{ height: 'auto', overflow: 'visible', ...style }}
+      data-quieto={quieto ? '' : undefined}
+      style={{ height: 'auto', overflow: 'visible', ['--pp-d' as string]: `-${d}s`, ...style }}
       role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >
       {/* Sombra */}
       <ellipse className="pp-sombra" cx="100" cy="204" rx="40" ry="7" fill={CIELO} opacity="0.55" />
+      <g className="pp-accion">
       <g className="pp-flota">
         {/* Órbita, parte de atrás */}
         <path className="pp-orbita" d="M152 92 C176 100 178 118 160 134" fill="none" stroke={LIMA} strokeWidth="6" strokeLinecap="round" strokeDasharray="22 10" />
         {/* Brazo derecho */}
-        <path d="M146 124 C156 130 160 138 158 146" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
-        <circle cx="157" cy="150" r="6" fill={INK} />
+        <g className="pp-mano-der">
+          <path d="M146 124 C156 130 160 138 158 146" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+          <circle cx="157" cy="150" r="7" fill={INK} />
+        </g>
         {/* Cuerpo */}
         <path className="pp-cuerpo" d="M100 196 C78 160 44 128 44 86 A56 56 0 0 1 156 86 C156 128 122 160 100 196 Z" fill={INK} />
         {/* Brillo */}
@@ -105,6 +121,19 @@ export default function Pini({ estado = 'idle', cara, className, style, title }:
         <Destello x={38} y={40} />
         <Destello x={172} y={150} s={0.8} />
         <Destello x={168} y={44} s={0.6} />
+        {/* Golpecitos en la pantalla */}
+        <g className="pp-golpe" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round">
+          <path d="M178 86 l10 -6 M181 100 l12 0 M178 114 l10 6" />
+        </g>
+        <g className="pp-dice pp-dice-toc">
+          <rect x="120" y="-6" width="78" height="30" rx="15" fill={INK} />
+          <text x="159" y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-texto), sans-serif">toc toc</text>
+        </g>
+        <g className="pp-dice pp-dice-ey">
+          <rect x="132" y="-6" width="56" height="30" rx="15" fill={LIMA} stroke={INK} strokeWidth="2" />
+          <text x="160" y="14" textAnchor="middle" fontSize="15" fontWeight="700" fill={INK} fontFamily="var(--font-texto), sans-serif">¡ey!</text>
+        </g>
+      </g>
       </g>
     </svg>
   );
