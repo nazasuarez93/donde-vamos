@@ -17,11 +17,18 @@ export async function getSession(opts: { allowNoGroup?: boolean } = {}) {
   if (!claims?.sub) redirect('/login');
   const user = { id: claims.sub as string, email: (claims.email as string | undefined) ?? undefined };
 
-  const { data } = await supabase
+  const BASE = 'id, display_name, avatar_url, is_member, current_group_id, grupo_activo:groups!profiles_current_group_id_fkey(id, name)';
+  let { data, error } = await supabase
     .from('profiles')
-    .select('id, display_name, avatar_url, is_member, current_group_id, intro_vista_at, guia_vista_at, pasos_ocultos_at, app_instalada_at, grupo_activo:groups!profiles_current_group_id_fkey(id, name)')
+    .select(`${BASE}, intro_vista_at, guia_vista_at, pasos_ocultos_at, app_instalada_at`)
     .eq('id', user.id)
     .maybeSingle();
+  // Red de seguridad: si las columnas del primer ingreso fallan, se lee lo básico para no dejar a nadie afuera
+  if (error) {
+    console.error('getSession perfil', error.message);
+    ({ data, error } = await supabase.from('profiles').select(BASE).eq('id', user.id).maybeSingle());
+    if (data) Object.assign(data, { intro_vista_at: 'x', guia_vista_at: 'x', pasos_ocultos_at: 'x' });
+  }
   const { grupo_activo, ...profile } = (data ?? {}) as Profile & { grupo_activo?: Group | Group[] | null };
   const group = (Array.isArray(grupo_activo) ? grupo_activo[0] : grupo_activo) ?? null;
   if (!group && !opts.allowNoGroup) redirect('/bienvenida');

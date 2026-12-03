@@ -5,3 +5,5 @@ alter table public.profiles
   add column pasos_ocultos_at timestamptz,
   add column app_instalada_at timestamptz;
 grant update (intro_vista_at, guia_vista_at, pasos_ocultos_at, app_instalada_at) on public.profiles to authenticated;
+-- profiles usa permisos por columna: las columnas nuevas también necesitan permiso de lectura
+grant select (intro_vista_at, guia_vista_at, pasos_ocultos_at, app_instalada_at) on public.profiles to authenticated;
