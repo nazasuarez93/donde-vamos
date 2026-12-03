@@ -98,13 +98,13 @@ export default function Pini({ estado = 'idle', cara, className, style, title, r
       <g className="pp-flota">
         {/* Órbita, parte de atrás */}
         <path className="pp-orbita" d="M152 92 C176 100 178 118 160 134" fill="none" stroke={LIMA} strokeWidth="6" strokeLinecap="round" strokeDasharray="22 10" />
+        {/* Cuerpo */}
+        <path className="pp-cuerpo" d="M100 196 C78 160 44 128 44 86 A56 56 0 0 1 156 86 C156 128 122 160 100 196 Z" fill={INK} />
         {/* Brazo derecho */}
         <g className="pp-mano-der">
           <path d="M146 124 C156 130 160 138 158 146" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
           <circle cx="157" cy="150" r="7" fill={INK} />
         </g>
-        {/* Cuerpo */}
-        <path className="pp-cuerpo" d="M100 196 C78 160 44 128 44 86 A56 56 0 0 1 156 86 C156 128 122 160 100 196 Z" fill={INK} />
         {/* Brillo */}
         <path d="M66 58 A44 44 0 0 1 118 38" fill="none" stroke={CIELO} strokeWidth="6" strokeLinecap="round" />
         <circle cx="61" cy="68" r="3.2" fill={CIELO} />

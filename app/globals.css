@@ -605,3 +605,5 @@ html, body { overflow-x: hidden; }
 :root[data-theme='dark'] .pinpin :is(.pp-mano-der, .pp-prop) path { stroke: #f5f6f8; }
 :root[data-theme='dark'] .pinpin :is(.pp-mano-der, .pp-prop) circle { fill: #f5f6f8; }
 :root[data-theme='dark'] .pinpin .pp-dice-1 rect { stroke: #f5f6f8; stroke-width: 2; }
+:root[data-theme='dark'] .pinpin .pp-sombra { opacity: .35; }
+:root[data-theme='dark'] .pinpin .pp-cuerpo { stroke-width: 2.5; }
