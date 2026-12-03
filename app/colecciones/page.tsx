@@ -25,7 +25,7 @@ export default async function CollectionsPage() {
 
   return (
     <main className="app">
-      <Topbar titulo={['¿a dónde', 'viajamos?']} bajada="Agrupen lugares por viaje o por plan, y compártanlos con un link." />
+      <Topbar seccion="Guardados" titulo={['¿a dónde', 'viajamos?']} bajada="Agrupen lugares por viaje o por plan, y compártanlos con un link." />
 
       {rows.length === 0 ? (
         <div className="empty card">

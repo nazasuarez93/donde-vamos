@@ -17,15 +17,18 @@ type Props = {
   titulo?: [string, string];
   /** Línea chica debajo del título. */
   bajada?: string;
+  /** Nombre de la sección, arriba del título (como el "Hola, …" del inicio). */
+  seccion?: string;
 };
 
-export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada, groups, groupId }: Props) {
+export default function Topbar({ backHref, backLabel = 'Volver', groupName, greetName, titulo, bajada, groups, groupId, seccion }: Props) {
   if (titulo && !backHref) {
     return (
       <header className="topbar topbar-saludo topbar-titulo">
         <Ilus name="logo" className="saludo-logo solo-carpinchos" alt="" />
         <PinPinTocable width={56} className="saludo-pini solo-editorial" />
         <div className="saludo-textos">
+          {seccion && <span className="saludo-hola">{seccion}</span>}
           <h1 className="titulo-hoy">
             {titulo[0]} <span className="hoy-resaltado">{titulo[1]}</span>
           </h1>

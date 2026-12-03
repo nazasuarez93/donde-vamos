@@ -23,7 +23,7 @@ export default async function MapPage() {
 
   return (
     <main className="app">
-      <Topbar titulo={['¿qué queda', 'cerca?']} groupName={group?.name} />
+      <Topbar seccion="Mapa" titulo={['¿qué queda', 'cerca?']} groupName={group?.name} />
       <MapLoader places={places} />
       {missing > 0 && (
         <p className="muted" style={{ marginTop: 0 }}>
