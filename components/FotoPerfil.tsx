@@ -43,7 +43,7 @@ export default function FotoPerfil({ userId, foto, iniciales }: { userId: string
       const blob = await achicar(archivo);
       const supabase = createClient();
       const ruta = `${userId}/foto-${Date.now()}.jpg`;
-      const { error: errSubir } = await supabase.storage.from('avatars').upload(ruta, blob, { contentType: 'image/jpeg', upsert: true });
+      const { error: errSubir } = await supabase.storage.from('avatars').upload(ruta, blob, { contentType: 'image/jpeg', upsert: false });
       if (errSubir) throw errSubir;
       const url = supabase.storage.from('avatars').getPublicUrl(ruta).data.publicUrl;
       const { error: errPerfil } = await supabase.from('profiles').update({ avatar_url: url }).eq('id', userId);
